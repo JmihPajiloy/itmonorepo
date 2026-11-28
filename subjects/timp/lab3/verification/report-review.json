@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-25",
+  "pdf_sha256": "883496ec54f08a0ac2353f807a5ac2f98864efbb255d5579679c0299f3a9f7c8",
+  "pages": 18,
+  "visually_reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "result": "Все страницы просмотрены; обрезки, наложения и оторванные подписи не обнаружены.",
+  "task_preserved_byte_for_byte": true,
+  "local_document_links_valid": true,
+  "full_checks_passed": 30,
+  "core_checks_passed": 27
+}

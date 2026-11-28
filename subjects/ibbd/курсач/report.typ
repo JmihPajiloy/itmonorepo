@@ -3,18 +3,18 @@
 #import "forms.typ": title-page, assignment-page, schedule-page, abstract-page
 
 #set document(title: [#topic], author: authors.map(author => author.text))
-#show: gost.with(hide-title: true, margin: (left: 30mm, right: 10mm, top: 20mm, bottom: 20mm))
-#set text(font: "Times New Roman")
-#show raw: set text(font: "Courier New", size: 10pt)
-#show table: set text(size: 12pt)
-#show table.cell: set par(justify: false, first-line-indent: 0pt, leading: .45em)
-#show figure.caption: set par(first-line-indent: 0pt, leading: .45em)
-#show figure.where(kind: raw): set block(breakable: true)
-#show figure.where(kind: table): it => block(breakable: false, it)
-#show outline.entry: set par(first-line-indent: 0pt, leading: .45em, spacing: .6em)
-#show outline.entry: set block(above: .6em, below: .6em)
-#set outline(depth: 2)
-#set ref(supplement: auto)
+#show: gost.with(hide-title: true)
+//#set text(font: "Times New Roman")
+//#show raw: set text(font: "Courier New", size: 10pt)
+//#show table: set text(size: 12pt)
+//#show table.cell: set par(justify: false, first-line-indent: 0pt, leading: .45em)
+//#show figure.caption: set par(first-line-indent: 0pt, leading: .45em)
+//#show figure.where(kind: raw): set block(breakable: true)
+//#show figure.where(kind: table): it => block(breakable: false, it)
+//#show outline.entry: set par(first-line-indent: 0pt, leading: .45em, spacing: .6em)
+//#show outline.entry: set block(above: .6em, below: .6em)
+//#set outline(depth: 2)
+//#set ref(supplement: auto)
 
 #title-page
 #assignment-page

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>executable</key>
+	<string>/Users/ivan/Projects/itmonorepo/subjects/timp/lab2/test/starts/bin/itmo-timp-trial</string>
+	<key>first_installed</key>
+	<real>1795854252.0894048</real>
+	<key>installed</key>
+	<true/>
+	<key>last_seen</key>
+	<real>1795854258.539999</real>
+	<key>starts</key>
+	<integer>1</integer>
+</dict>
+</plist>

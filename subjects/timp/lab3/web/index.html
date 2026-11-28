@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТИМП · учебный сбор системной информации</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <p class="eyebrow">ИТМО · ТИМП · лабораторная 3</p>
+  <h1>Системная информация клиента</h1>
+  <p>Учебный стенд сохранит сведения браузера и IP соединения на диск сервера.
+    Для передачи имени пользователя, имени компьютера, процессора, памяти и ОС
+    выберите файл локального сборщика. Данные передаются только по кнопке.</p>
+  <form id="form">
+    <label>Токен участника <input id="token" type="password" required autocomplete="off"></label>
+    <label>Файл локального сборщика client-info.json <input id="native" type="file" accept="application/json,.json"></label>
+    <p>Без файла будут переданы только доступные браузеру сведения. Такой сеанс
+      не содержит всех полей задания.</p>
+    <label class="consent"><input id="consent" type="checkbox" required> Согласен передать указанные сведения на учебный сервер</label>
+    <button type="submit">Передать сведения</button>
+  </form>
+  <p id="status" role="status" aria-live="polite">Данные ещё не передавались.</p>
+  <details><summary>Сведения, подготовленные к передаче</summary><pre id="preview"></pre></details>
+</main>
+<script src="/app.js" defer></script>
+</html>

@@ -1,0 +1,82 @@
+{
+  "document": "report.docx",
+  "sha256": "96577142c5df0676e5a314c5072bf06af42e537d3497a1408eeb4baf5fcf527b",
+  "checked_on": "2026-11-23",
+  "pages_total": 4,
+  "title_pages": 1,
+  "content_pages": 3,
+  "rendered_fonts": [
+    "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPS-ItalicMT",
+    "TimesNewRomanPSMT"
+  ],
+  "body_font": "Times New Roman",
+  "body_size_pt": 14,
+  "line_spacing_multiple": 1.5,
+  "first_line_indent_cm": 1.25,
+  "margins_mm": {
+    "left": 30,
+    "right": 10,
+    "top": 15,
+    "bottom": 15
+  },
+  "external_hyperlinks": 0,
+  "render_tool": "documents skill render_docx.py; bundled LibreOffice and Poppler; runtime 26.1112.11217",
+  "render_font_configuration": "System Times New Roman enabled through temporary FONTCONFIG_FILE and SAL_FONTPATH",
+  "visual_review": "All four final page PNGs inspected; hanging dash paragraphs aligned, table wholly on page 3, no clipping, overlap or missing glyphs; conclusion stays together",
+  "experiment_performed": false,
+  "source_images_sha256": {
+    "context.png": "ae3bd097da79b0944b6d608df69620cd7a288d853d678d89182c8b35b3558598",
+    "feedback.png": "88b9f73feab85419cf5f3e41edf4a502197c122d1216156f34522e675150cf58",
+    "requirements.png": "1d06e652e8a4dc64bfbe428307d3e557ddb25124fe2f554195a5a911af136209"
+  },
+  "body_comparison": "Only introduction replaced; cover, all other body elements and all other DOCX package parts preserved byte for byte or canonical XML comparison",
+  "example_documents_sha256": {
+    "lyuchinsha.docx": "e2ab398ee050b587239ff593d61c25b5337fe07a1203ece5dbc98efbdfc7712a",
+    "malyshev.docx": "775185863b303b58ec8efedc907bedbb7f102fedf6a3168cc586281796c85bf6",
+    "sukhotskaya.docx": "5e4fe05cf6082954e632d94eb6400fcd89bb647e7fea0facaeda7e8671d88172",
+    "svirzhevsky.docx": "547fa7960d5b0ab90ca2149227233d3412ea50d73b4291375028af495789c7aa"
+  },
+  "authoring_method": "documents skill; python-docx paragraphs inserted into the existing DOCX with a local OOXML package patch",
+  "arrow_symbols": 0,
+  "title_source": "task/examples/malyshev.docx",
+  "title_method": "Copied all 32 source cover paragraphs and inherited formatting; replaced only topic and author; converted populated controls to formatted text",
+  "secret_net_source": {
+    "title": "Secret Net 7. Руководство администратора. Настройка механизмов защиты",
+    "year": 2018,
+    "pages": [
+      29,
+      47,
+      213
+    ],
+    "url": "https://internet-lab.ru/sites/internet-lab.ru/files/inline-files/Secret_Net_Admin_Guide_Security_Settings.pdf",
+    "accessed_on": "2026-11-14"
+  },
+  "bibliography_present": false,
+  "inline_source_references": false,
+  "tables": [
+    {
+      "caption": "Таблица 1 — Смена паролей на технических средствах",
+      "columns": 3,
+      "data_rows": 5,
+      "header_repeats": true,
+      "rows_do_not_split": true,
+      "font_size_pt": 14,
+      "line_spacing_multiple": 1.5
+    }
+  ],
+  "changed_package_parts": [
+    "word/document.xml"
+  ],
+  "introduction_matches_screenshot": true,
+  "manual_dash_paragraphs": {
+    "count": 3,
+    "native_word_numbering": false,
+    "marker_position_cm": 1.25,
+    "text_position_cm": 1.75,
+    "hanging_indent_cm": 0.5,
+    "alignment": "left",
+    "line_spacing_multiple": 1.5
+  },
+  "original_docx_sha256": "907bd7e2a817c22f5ae67f65a167bb573e630594c02f4bbc4a6f300f44fdcc75"
+}

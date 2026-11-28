@@ -1,0 +1,40 @@
+{
+  "browser": "Chromium 158.0.8127.38",
+  "execution": "four browser contexts on one physical host",
+  "clients": [
+    {
+      "client": 1,
+      "client_id": "1e92d815-456a-464f-90a7-175ec29a139b",
+      "result": "saved",
+      "same_host": true
+    },
+    {
+      "client": 2,
+      "client_id": "23145ca5-11a0-4f47-8eaf-0d645344c1e0",
+      "result": "saved",
+      "same_host": true
+    },
+    {
+      "client": 3,
+      "client_id": "06dc1405-095b-42c4-82a7-9f0d829bc755",
+      "result": "saved",
+      "same_host": true
+    },
+    {
+      "client": 4,
+      "client_id": "9f1cbd9b-c42f-41b2-8db9-1837bac7c5cd",
+      "result": "saved",
+      "same_host": true
+    }
+  ],
+  "checks": [
+    "four_isolated_contexts",
+    "consent_required",
+    "real_native_file_upload",
+    "repeat_submission",
+    "wrong_token_rejected",
+    "mobile_no_overflow",
+    "no_javascript_errors"
+  ],
+  "actual_hardware_profiles": 1
+}

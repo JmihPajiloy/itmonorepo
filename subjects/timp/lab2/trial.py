@@ -3,9 +3,11 @@
 
 import argparse
 import fcntl
+import math
 import os
 from pathlib import Path
 import plistlib
+import signal
 import sys
 import tempfile
 import time
@@ -14,6 +16,10 @@ import time
 MAX_STARTS = 5
 MAX_SECONDS = 90
 APP_NAME = "itmo-timp-trial"
+
+
+class TrialExpired(Exception):
+    """The trial deadline was reached while waiting for input."""
 
 
 def paths():
@@ -45,7 +51,7 @@ def save_registry(path, state):
 
 def limits(state, now):
     remaining_starts = max(0, MAX_STARTS - state["starts"])
-    remaining_seconds = max(0, int(MAX_SECONDS - (now - state["first_installed"])))
+    remaining_seconds = max(0, min(MAX_SECONDS, math.ceil(MAX_SECONDS - (now - state["first_installed"]))))
     rollback = now + 1 < state["last_seen"]
     return remaining_starts, remaining_seconds, rollback
 
@@ -66,6 +72,22 @@ def normalize_name(value):
     return result
 
 
+def read_name(deadline):
+    def expired(_signum, _frame):
+        raise TrialExpired
+
+    previous_handler = signal.signal(signal.SIGALRM, expired)
+    try:
+        remaining = deadline - time.time()
+        if remaining <= 0:
+            raise TrialExpired
+        signal.setitimer(signal.ITIMER_REAL, remaining)
+        return input("Введите ФИО: ")
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous_handler)
+
+
 def run(name=None):
     executable, registry, data = paths()
     if not registry.exists():
@@ -84,26 +106,41 @@ def run(name=None):
         if not starts or not seconds or rollback:
             show_limits(state, now)
             return 2
-        if name is None:
-            name = input("Введите ФИО: ")
-        try:
-            name = normalize_name(name)
-        except ValueError as exc:
-            print(exc, file=sys.stderr)
-            return 1
+        # Reserve the start before input, so errors and cancellation cannot refund it.
         state["starts"] += 1
         state["last_seen"] = now
         save_registry(registry, state)
-        names_file = data / "names.txt"
-        previous = set(names_file.read_text(encoding="utf-8").splitlines()) if names_file.exists() else set()
-        if name in previous:
-            print(f"ФИО уже есть в файле: {name}")
-        else:
-            with names_file.open("a", encoding="utf-8") as file:
-                file.write(name + "\n")
-            os.chmod(names_file, 0o600)
-            print(f"ФИО записано: {name}")
-        show_limits(state, now)
+        try:
+            if name is None:
+                name = read_name(state["first_installed"] + MAX_SECONDS)
+            name = normalize_name(name)
+            names_file = data / "names.txt"
+            previous = set(names_file.read_text(encoding="utf-8").splitlines()) if names_file.exists() else set()
+            # The fifth reserved start is still valid; only time is rechecked here.
+            _, seconds, rollback = limits(state, time.time())
+            if not seconds or rollback:
+                return 2
+            if name in previous:
+                print(f"ФИО уже есть в файле: {name}")
+            else:
+                with names_file.open("a", encoding="utf-8") as file:
+                    file.write(name + "\n")
+                os.chmod(names_file, 0o600)
+                print(f"ФИО записано: {name}")
+        except TrialExpired:
+            print("\nВремя пробного периода истекло. Ввод прекращён.")
+            return 2
+        except (EOFError, KeyboardInterrupt) as exc:
+            print("\nВвод отменён. Запуск учтён.", file=sys.stderr)
+            return 130 if isinstance(exc, KeyboardInterrupt) else 1
+        except ValueError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        finally:
+            now = time.time()
+            state["last_seen"] = max(state["last_seen"], now)
+            save_registry(registry, state)
+            show_limits(state, now)
     return 0
 
 
