@@ -6,6 +6,6 @@
 #let group = [N3352]
 #let authors = ([Шибаев Иван Дмитриевич], [Малышев Григорий Игоревич])
 #let short-authors = [Шибаев И. Д., Малышев Г. И.]
-#let examiner = [Ярцева Наталия Андреевна]
-#let supervisor = [Ярцева Н. А.]
+#let examiner = [Салихов Максим Русланович]
+#let supervisor = [Салихов М. Р.]
 #let year = 2026
