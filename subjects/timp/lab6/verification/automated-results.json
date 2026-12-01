@@ -1,0 +1,493 @@
+{
+  "generatedAt": "2026-12-01T13:50:13.213Z",
+  "publicUrl": "https://todomvc.com/examples/javascript-es5/dist/",
+  "checkedUrl": "http://todomvc.test/examples/javascript-es5/dist/",
+  "chrome": "158.0.8127.38",
+  "playwright": "1.62.1",
+  "platform": {
+    "name": "darwin",
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050",
+    "arch": "arm64"
+  },
+  "viewport": {
+    "width": 1100,
+    "height": 720
+  },
+  "totals": {
+    "PASS": 14,
+    "FAIL": 2,
+    "ERROR": 0
+  },
+  "results": [
+    {
+      "id": "T01",
+      "name": "Пустой список и добавление с обрезкой пробелов",
+      "status": "PASS",
+      "expected": {
+        "main": false,
+        "footer": false,
+        "focused": true,
+        "rows": [
+          [
+            "Купить чай",
+            false
+          ]
+        ],
+        "input": "",
+        "counter": "1 item left"
+      },
+      "actual": {
+        "main": false,
+        "footer": false,
+        "focused": true,
+        "rows": [
+          [
+            "Купить чай",
+            false
+          ]
+        ],
+        "input": "",
+        "counter": "1 item left"
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T02",
+      "name": "Строка из пробелов не создаёт задачу",
+      "status": "PASS",
+      "expected": [],
+      "actual": [],
+      "pageErrors": []
+    },
+    {
+      "id": "T03",
+      "name": "Поштучное завершение и возврат в активные",
+      "status": "PASS",
+      "expected": {
+        "completed": [
+          [
+            "Купить чай",
+            true
+          ]
+        ],
+        "completedCounter": "0 items left",
+        "reopened": [
+          [
+            "Купить чай",
+            false
+          ]
+        ],
+        "reopenedCounter": "1 item left"
+      },
+      "actual": {
+        "completed": [
+          [
+            "Купить чай",
+            true
+          ]
+        ],
+        "completedCounter": "0 items left",
+        "reopened": [
+          [
+            "Купить чай",
+            false
+          ]
+        ],
+        "reopenedCounter": "1 item left"
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T04",
+      "name": "Фильтры и переход задачи из Active в Completed",
+      "status": "PASS",
+      "expected": {
+        "active": [
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ],
+        "activeAfterToggle": [],
+        "completed": [
+          [
+            "Купить чай",
+            true
+          ],
+          [
+            "Сдать отчёт",
+            true
+          ]
+        ],
+        "all": [
+          [
+            "Купить чай",
+            true
+          ],
+          [
+            "Сдать отчёт",
+            true
+          ]
+        ]
+      },
+      "actual": {
+        "active": [
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ],
+        "activeAfterToggle": [],
+        "completed": [
+          [
+            "Купить чай",
+            true
+          ],
+          [
+            "Сдать отчёт",
+            true
+          ]
+        ],
+        "all": [
+          [
+            "Купить чай",
+            true
+          ],
+          [
+            "Сдать отчёт",
+            true
+          ]
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T05",
+      "name": "Редактирование и сохранение по Enter",
+      "status": "PASS",
+      "expected": {
+        "rows": [
+          [
+            "Купить кофе",
+            false
+          ]
+        ],
+        "editing": false
+      },
+      "actual": {
+        "rows": [
+          [
+            "Купить кофе",
+            false
+          ]
+        ],
+        "editing": false
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T06",
+      "name": "Сохранение при уходе из поля редактирования",
+      "status": "PASS",
+      "expected": {
+        "rows": [
+          [
+            "Купить кофе",
+            false
+          ]
+        ],
+        "editing": false
+      },
+      "actual": {
+        "rows": [
+          [
+            "Купить кофе",
+            false
+          ]
+        ],
+        "editing": false
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T07",
+      "name": "Отмена редактирования по Escape",
+      "status": "PASS",
+      "expected": {
+        "rows": [
+          [
+            "Купить чай",
+            false
+          ]
+        ],
+        "editing": false
+      },
+      "actual": {
+        "rows": [
+          [
+            "Купить чай",
+            false
+          ]
+        ],
+        "editing": false
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T08",
+      "name": "Пустое название при редактировании удаляет задачу",
+      "status": "PASS",
+      "expected": {
+        "rows": [],
+        "main": false,
+        "footer": false
+      },
+      "actual": {
+        "rows": [],
+        "main": false,
+        "footer": false
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T09",
+      "name": "Удаление выбранной задачи кнопкой ×",
+      "status": "PASS",
+      "expected": [
+        [
+          "Сдать отчёт",
+          false
+        ]
+      ],
+      "actual": [
+        [
+          "Сдать отчёт",
+          false
+        ]
+      ],
+      "pageErrors": []
+    },
+    {
+      "id": "T10",
+      "name": "Очистка только выполненных задач",
+      "status": "PASS",
+      "expected": {
+        "before": false,
+        "rows": [
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ],
+        "after": false,
+        "counter": "1 item left"
+      },
+      "actual": {
+        "before": false,
+        "rows": [
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ],
+        "after": false,
+        "counter": "1 item left"
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T11",
+      "name": "Два массовых переключения из исходного активного состояния",
+      "status": "PASS",
+      "expected": {
+        "completed": [
+          [
+            "Купить чай",
+            true
+          ],
+          [
+            "Сдать отчёт",
+            true
+          ]
+        ],
+        "reopened": [
+          [
+            "Купить чай",
+            false
+          ],
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ]
+      },
+      "actual": {
+        "completed": [
+          [
+            "Купить чай",
+            true
+          ],
+          [
+            "Сдать отчёт",
+            true
+          ]
+        ],
+        "reopened": [
+          [
+            "Купить чай",
+            false
+          ],
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T12",
+      "name": "Массовый переключатель после поштучного завершения",
+      "status": "FAIL",
+      "expected": {
+        "checkedBeforeClick": true,
+        "afterFirstClick": [
+          [
+            "Купить чай",
+            false
+          ],
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ]
+      },
+      "actual": {
+        "checkedBeforeClick": false,
+        "afterFirstClick": [
+          [
+            "Купить чай",
+            true
+          ],
+          [
+            "Сдать отчёт",
+            true
+          ]
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "T13",
+      "name": "Сохранение списка и маршрута после перезагрузки",
+      "status": "FAIL",
+      "expected": {
+        "before": [
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ],
+        "activeAfterReload": [
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ],
+        "activeSelected": true,
+        "allAfterReload": [
+          [
+            "Купить чай",
+            true
+          ],
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ]
+      },
+      "actual": {
+        "before": [
+          [
+            "Сдать отчёт",
+            false
+          ]
+        ],
+        "activeAfterReload": [],
+        "activeSelected": true,
+        "allAfterReload": []
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "W01",
+      "name": "Ветви контроллера addItem",
+      "status": "PASS",
+      "expected": {
+        "blank": [],
+        "normal": [
+          [
+            "Купить чай",
+            false
+          ]
+        ]
+      },
+      "actual": {
+        "blank": [],
+        "normal": [
+          [
+            "Купить чай",
+            false
+          ]
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "W02",
+      "name": "Ветви контроллера editItemSave",
+      "status": "PASS",
+      "expected": {
+        "renamed": [
+          "Купить кофе"
+        ],
+        "removed": []
+      },
+      "actual": {
+        "renamed": [
+          "Купить кофе"
+        ],
+        "removed": []
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "W03",
+      "name": "Создание и повторное использование именованного Store",
+      "status": "PASS",
+      "expected": {
+        "fresh": [],
+        "sameName": [
+          [
+            "Купить чай",
+            true
+          ]
+        ],
+        "otherName": [],
+        "persistentKeys": []
+      },
+      "actual": {
+        "fresh": [],
+        "sameName": [
+          [
+            "Купить чай",
+            true
+          ]
+        ],
+        "otherName": [],
+        "persistentKeys": []
+      },
+      "pageErrors": []
+    }
+  ]
+}
