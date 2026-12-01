@@ -2,13 +2,6 @@
 #import "/templates/comp-seti-title-page.typ": comp-seti-title-page
 
 #show: gost.with(hide-title: true)
-//#set text(font: "Times New Roman")
-//#set par(spacing: 0.7em)
-//#show raw: set text(font: "Courier New", size: 14pt)
-//#set table(inset: 0pt, column-gutter: 0.7em, row-gutter: 0.5em, stroke: none)
-//#show table: set par(justify: false, first-line-indent: 0pt, leading: 0.35em, spacing: 0pt)
-//#show figure.where(kind: table): it => block(breakable: false, it)
-//#show figure: set par(first-line-indent: 0pt)
 
 #comp-seti-title-page(
   2,
