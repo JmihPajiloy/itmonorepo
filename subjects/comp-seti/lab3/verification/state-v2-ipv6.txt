@@ -1,0 +1,200 @@
+=== pc1, IPv6 ===
+$ ip netns exec pc1 ip -6 -br addr
+lo               UNKNOWN        fd78:60a5:5b2e:6::406:fa01/128 ::1/128 
+to2              UP             fd78:60a5:5b2e:6::406:c00/127 fe80::9082:f1ff:fe00:1073/64 
+to3@to2          UP             fd78:60a5:5b2e:6::406:d00/127 fe80::187f:57ff:fe7b:dbb2/64 
+to4@to2          UP             fd78:60a5:5b2e:6::406:e00/127 fe80::1c11:24ff:fe72:2501/64 
+
+$ ip netns exec pc1 ip -6 rule show
+0:	from all lookup local
+101:	from fd78:60a5:5b2e:6::406:fa01 lookup 101
+102:	from fd78:60a5:5b2e:6::406:fa02 lookup 102
+103:	from fd78:60a5:5b2e:6::406:fa03 lookup 103
+104:	from fd78:60a5:5b2e:6::406:fa04 lookup 104
+32766:	from all lookup main
+
+$ ip netns exec pc1 ip -6 route show table all
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:d01 dev to3 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:c01 dev to2 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:c01 dev to2 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:e01 dev to4 table 102 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:d01 dev to3 table 102 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:c01 dev to2 table 103 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:e01 dev to4 table 103 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:c01 dev to2 table 104 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:c01 dev to2 table 104 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:c00/127 dev to2 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:d00/127 dev to3 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:e00/127 dev to4 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:fa01 dev lo proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:c01 dev to2 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:d01 dev to3 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:e01 dev to4 metric 1024 pref medium
+fe80::/64 dev to2 proto kernel metric 256 pref medium
+fe80::/64 dev to3 proto kernel metric 256 pref medium
+fe80::/64 dev to4 proto kernel metric 256 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:c00 dev to2 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:d00 dev to3 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:e00 dev to4 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:fa01 dev lo table local proto kernel metric 0 pref medium
+anycast fe80:: dev to2 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to3 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to4 table local proto kernel metric 0 pref medium
+local fe80::187f:57ff:fe7b:dbb2 dev to3 table local proto kernel metric 0 pref medium
+local fe80::1c11:24ff:fe72:2501 dev to4 table local proto kernel metric 0 pref medium
+local fe80::9082:f1ff:fe00:1073 dev to2 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev to2 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to3 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to4 table local proto kernel metric 256 pref medium
+
+=== pc2, IPv6 ===
+$ ip netns exec pc2 ip -6 -br addr
+lo               UNKNOWN        fd78:60a5:5b2e:6::406:fa02/128 ::1/128 
+to1              UP             fd78:60a5:5b2e:6::406:c01/127 fe80::f812:cdff:fe3c:4ffb/64 
+to3              UP             fd78:60a5:5b2e:6::406:1700/127 fe80::4828:35ff:fe15:fcb6/64 
+to4@to3          UP             fd78:60a5:5b2e:6::406:1800/127 fe80::4c44:b6ff:fefe:4f99/64 
+
+$ ip netns exec pc2 ip -6 rule show
+0:	from all lookup local
+101:	from fd78:60a5:5b2e:6::406:fa01 lookup 101
+102:	from fd78:60a5:5b2e:6::406:fa02 lookup 102
+103:	from fd78:60a5:5b2e:6::406:fa03 lookup 103
+104:	from fd78:60a5:5b2e:6::406:fa04 lookup 104
+32766:	from all lookup main
+
+$ ip netns exec pc2 ip -6 route show table all
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:1801 dev to4 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:1701 dev to3 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:1801 dev to4 table 102 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:c00 dev to1 table 102 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:c00 dev to1 table 102 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:c00 dev to1 table 103 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:c00 dev to1 table 103 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:c00 dev to1 table 104 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:1701 dev to3 table 104 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:c00/127 dev to1 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:1700/127 dev to3 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:1800/127 dev to4 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:c00 dev to1 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa02 dev lo proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:1701 dev to3 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:1801 dev to4 metric 1024 pref medium
+fe80::/64 dev to1 proto kernel metric 256 pref medium
+fe80::/64 dev to3 proto kernel metric 256 pref medium
+fe80::/64 dev to4 proto kernel metric 256 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:c01 dev to1 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:1700 dev to3 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:1800 dev to4 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:fa02 dev lo table local proto kernel metric 0 pref medium
+anycast fe80:: dev to1 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to3 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to4 table local proto kernel metric 0 pref medium
+local fe80::4828:35ff:fe15:fcb6 dev to3 table local proto kernel metric 0 pref medium
+local fe80::4c44:b6ff:fefe:4f99 dev to4 table local proto kernel metric 0 pref medium
+local fe80::f812:cdff:fe3c:4ffb dev to1 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev to1 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to3 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to4 table local proto kernel metric 256 pref medium
+
+=== pc3, IPv6 ===
+$ ip netns exec pc3 ip -6 -br addr
+lo               UNKNOWN        fd78:60a5:5b2e:6::406:fa03/128 ::1/128 
+to1@to2          UP             fd78:60a5:5b2e:6::406:d01/127 fe80::c83f:9fff:fef0:b080/64 
+to2              UP             fd78:60a5:5b2e:6::406:1701/127 fe80::4405:9ff:fe43:2bd/64 
+to4              UP             fd78:60a5:5b2e:6::406:2200/127 fe80::a8b2:8fff:fe0a:a544/64 
+
+$ ip netns exec pc3 ip -6 rule show
+0:	from all lookup local
+101:	from fd78:60a5:5b2e:6::406:fa01 lookup 101
+102:	from fd78:60a5:5b2e:6::406:fa02 lookup 102
+103:	from fd78:60a5:5b2e:6::406:fa03 lookup 103
+104:	from fd78:60a5:5b2e:6::406:fa04 lookup 104
+32766:	from all lookup main
+
+$ ip netns exec pc3 ip -6 route show table all
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:2201 dev to4 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:2201 dev to4 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:d00 dev to1 table 102 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:2201 dev to4 table 102 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:2201 dev to4 table 103 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:2201 dev to4 table 103 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:1700 dev to2 table 103 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:1700 dev to2 table 104 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:d00 dev to1 table 104 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:d00/127 dev to1 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:1700/127 dev to2 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:2200/127 dev to4 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:d00 dev to1 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:1700 dev to2 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 dev lo proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:fa04 via fd78:60a5:5b2e:6::406:2201 dev to4 metric 1024 pref medium
+fe80::/64 dev to1 proto kernel metric 256 pref medium
+fe80::/64 dev to2 proto kernel metric 256 pref medium
+fe80::/64 dev to4 proto kernel metric 256 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:d01 dev to1 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:1701 dev to2 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:2200 dev to4 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:fa03 dev lo table local proto kernel metric 0 pref medium
+anycast fe80:: dev to1 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to2 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to4 table local proto kernel metric 0 pref medium
+local fe80::4405:9ff:fe43:2bd dev to2 table local proto kernel metric 0 pref medium
+local fe80::a8b2:8fff:fe0a:a544 dev to4 table local proto kernel metric 0 pref medium
+local fe80::c83f:9fff:fef0:b080 dev to1 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev to1 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to2 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to4 table local proto kernel metric 256 pref medium
+
+=== pc4, IPv6 ===
+$ ip netns exec pc4 ip -6 -br addr
+lo               UNKNOWN        fd78:60a5:5b2e:6::406:fa04/128 ::1/128 
+to1@to3          UP             fd78:60a5:5b2e:6::406:e01/127 fe80::7040:55ff:fe95:4547/64 
+to2@to3          UP             fd78:60a5:5b2e:6::406:1801/127 fe80::3cba:f6ff:fe86:8c00/64 
+to3              UP             fd78:60a5:5b2e:6::406:2201/127 fe80::1c7c:10ff:fe18:4aa3/64 
+
+$ ip netns exec pc4 ip -6 rule show
+0:	from all lookup local
+101:	from fd78:60a5:5b2e:6::406:fa01 lookup 101
+102:	from fd78:60a5:5b2e:6::406:fa02 lookup 102
+103:	from fd78:60a5:5b2e:6::406:fa03 lookup 103
+104:	from fd78:60a5:5b2e:6::406:fa04 lookup 104
+32766:	from all lookup main
+
+$ ip netns exec pc4 ip -6 route show table all
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:1800 dev to2 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:2200 dev to3 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:2200 dev to3 table 102 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:2200 dev to3 table 102 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:1800 dev to2 table 103 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:e00 dev to1 table 103 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:2200 dev to3 table 104 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:2200 dev to3 table 104 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:e00 dev to1 table 104 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:e00/127 dev to1 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:1800/127 dev to2 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:2200/127 dev to3 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:6::406:fa01 via fd78:60a5:5b2e:6::406:e00 dev to1 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa02 via fd78:60a5:5b2e:6::406:1800 dev to2 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa03 via fd78:60a5:5b2e:6::406:2200 dev to3 metric 1024 pref medium
+fd78:60a5:5b2e:6::406:fa04 dev lo proto kernel metric 256 pref medium
+fe80::/64 dev to1 proto kernel metric 256 pref medium
+fe80::/64 dev to2 proto kernel metric 256 pref medium
+fe80::/64 dev to3 proto kernel metric 256 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:e01 dev to1 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:1801 dev to2 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:2201 dev to3 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:6::406:fa04 dev lo table local proto kernel metric 0 pref medium
+anycast fe80:: dev to1 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to2 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to3 table local proto kernel metric 0 pref medium
+local fe80::1c7c:10ff:fe18:4aa3 dev to3 table local proto kernel metric 0 pref medium
+local fe80::3cba:f6ff:fe86:8c00 dev to2 table local proto kernel metric 0 pref medium
+local fe80::7040:55ff:fe95:4547 dev to1 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev to1 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to2 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to3 table local proto kernel metric 256 pref medium
+

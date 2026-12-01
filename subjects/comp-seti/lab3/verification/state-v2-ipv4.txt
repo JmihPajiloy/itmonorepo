@@ -1,0 +1,168 @@
+=== pc1, IPv4 ===
+$ ip netns exec pc1 ip -4 -br addr
+lo               UNKNOWN        127.0.0.1/8 4.6.250.1/32 
+to2@if11         UP             4.6.12.0/31 
+to3@if11         UP             4.6.13.0/31 
+to4@if11         UP             4.6.14.0/31 
+
+$ ip netns exec pc1 ip -4 rule show
+0:	from all lookup local
+101:	from 4.6.250.1 lookup 101
+102:	from 4.6.250.2 lookup 102
+103:	from 4.6.250.3 lookup 103
+104:	from 4.6.250.4 lookup 104
+32766:	from all lookup main
+32767:	from all lookup default
+
+$ ip netns exec pc1 ip -4 route show table all
+4.6.250.2 via 4.6.13.1 dev to3 table 101 
+4.6.250.3 via 4.6.12.1 dev to2 table 101 
+4.6.250.4 via 4.6.12.1 dev to2 table 101 
+4.6.250.3 via 4.6.14.1 dev to4 table 102 
+4.6.250.4 via 4.6.13.1 dev to3 table 102 
+4.6.250.2 via 4.6.12.1 dev to2 table 103 
+4.6.250.4 via 4.6.14.1 dev to4 table 103 
+4.6.250.2 via 4.6.12.1 dev to2 table 104 
+4.6.250.3 via 4.6.12.1 dev to2 table 104 
+4.6.12.0/31 dev to2 proto kernel scope link src 4.6.12.0 
+4.6.13.0/31 dev to3 proto kernel scope link src 4.6.13.0 
+4.6.14.0/31 dev to4 proto kernel scope link src 4.6.14.0 
+4.6.250.2 via 4.6.12.1 dev to2 
+4.6.250.3 via 4.6.13.1 dev to3 
+4.6.250.4 via 4.6.14.1 dev to4 
+local 4.6.12.0 dev to2 table local proto kernel scope host src 4.6.12.0 
+local 4.6.13.0 dev to3 table local proto kernel scope host src 4.6.13.0 
+local 4.6.14.0 dev to4 table local proto kernel scope host src 4.6.14.0 
+local 4.6.250.1 dev lo table local proto kernel scope host src 4.6.250.1 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+
+$ ip netns exec pc1 iptables-save
+
+=== pc2, IPv4 ===
+$ ip netns exec pc2 ip -4 -br addr
+lo               UNKNOWN        127.0.0.1/8 4.6.250.2/32 
+to1@if11         UP             4.6.12.1/31 
+to3@if12         UP             4.6.23.0/31 
+to4@if12         UP             4.6.24.0/31 
+
+$ ip netns exec pc2 ip -4 rule show
+0:	from all lookup local
+101:	from 4.6.250.1 lookup 101
+102:	from 4.6.250.2 lookup 102
+103:	from 4.6.250.3 lookup 103
+104:	from 4.6.250.4 lookup 104
+32766:	from all lookup main
+32767:	from all lookup default
+
+$ ip netns exec pc2 ip -4 route show table all
+4.6.250.3 via 4.6.24.1 dev to4 table 101 
+4.6.250.4 via 4.6.23.1 dev to3 table 101 
+4.6.250.1 via 4.6.24.1 dev to4 table 102 
+4.6.250.3 via 4.6.12.0 dev to1 table 102 
+4.6.250.4 via 4.6.12.0 dev to1 table 102 
+4.6.250.1 via 4.6.12.0 dev to1 table 103 
+4.6.250.4 via 4.6.12.0 dev to1 table 103 
+4.6.250.1 via 4.6.12.0 dev to1 table 104 
+4.6.250.3 via 4.6.23.1 dev to3 table 104 
+4.6.12.0/31 dev to1 proto kernel scope link src 4.6.12.1 
+4.6.23.0/31 dev to3 proto kernel scope link src 4.6.23.0 
+4.6.24.0/31 dev to4 proto kernel scope link src 4.6.24.0 
+4.6.250.1 via 4.6.12.0 dev to1 
+4.6.250.3 via 4.6.23.1 dev to3 
+4.6.250.4 via 4.6.24.1 dev to4 
+local 4.6.12.1 dev to1 table local proto kernel scope host src 4.6.12.1 
+local 4.6.23.0 dev to3 table local proto kernel scope host src 4.6.23.0 
+local 4.6.24.0 dev to4 table local proto kernel scope host src 4.6.24.0 
+local 4.6.250.2 dev lo table local proto kernel scope host src 4.6.250.2 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+
+$ ip netns exec pc2 iptables-save
+
+=== pc3, IPv4 ===
+$ ip netns exec pc3 ip -4 -br addr
+lo               UNKNOWN        127.0.0.1/8 4.6.250.3/32 
+to1@if12         UP             4.6.13.1/31 
+to2@if12         UP             4.6.23.1/31 
+to4@if13         UP             4.6.34.0/31 
+
+$ ip netns exec pc3 ip -4 rule show
+0:	from all lookup local
+101:	from 4.6.250.1 lookup 101
+102:	from 4.6.250.2 lookup 102
+103:	from 4.6.250.3 lookup 103
+104:	from 4.6.250.4 lookup 104
+32766:	from all lookup main
+32767:	from all lookup default
+
+$ ip netns exec pc3 ip -4 route show table all
+4.6.250.2 via 4.6.34.1 dev to4 table 101 
+4.6.250.4 via 4.6.34.1 dev to4 table 101 
+4.6.250.1 via 4.6.13.0 dev to1 table 102 
+4.6.250.4 via 4.6.34.1 dev to4 table 102 
+4.6.250.1 via 4.6.34.1 dev to4 table 103 
+4.6.250.2 via 4.6.34.1 dev to4 table 103 
+4.6.250.4 via 4.6.23.0 dev to2 table 103 
+4.6.250.1 via 4.6.23.0 dev to2 table 104 
+4.6.250.2 via 4.6.13.0 dev to1 table 104 
+4.6.13.0/31 dev to1 proto kernel scope link src 4.6.13.1 
+4.6.23.0/31 dev to2 proto kernel scope link src 4.6.23.1 
+4.6.34.0/31 dev to4 proto kernel scope link src 4.6.34.0 
+4.6.250.1 via 4.6.13.0 dev to1 
+4.6.250.2 via 4.6.23.0 dev to2 
+4.6.250.4 via 4.6.34.1 dev to4 
+local 4.6.13.1 dev to1 table local proto kernel scope host src 4.6.13.1 
+local 4.6.23.1 dev to2 table local proto kernel scope host src 4.6.23.1 
+local 4.6.34.0 dev to4 table local proto kernel scope host src 4.6.34.0 
+local 4.6.250.3 dev lo table local proto kernel scope host src 4.6.250.3 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+
+$ ip netns exec pc3 iptables-save
+
+=== pc4, IPv4 ===
+$ ip netns exec pc4 ip -4 -br addr
+lo               UNKNOWN        127.0.0.1/8 4.6.250.4/32 
+to1@if13         UP             4.6.14.1/31 
+to2@if13         UP             4.6.24.1/31 
+to3@if13         UP             4.6.34.1/31 
+
+$ ip netns exec pc4 ip -4 rule show
+0:	from all lookup local
+101:	from 4.6.250.1 lookup 101
+102:	from 4.6.250.2 lookup 102
+103:	from 4.6.250.3 lookup 103
+104:	from 4.6.250.4 lookup 104
+32766:	from all lookup main
+32767:	from all lookup default
+
+$ ip netns exec pc4 ip -4 route show table all
+4.6.250.2 via 4.6.24.0 dev to2 table 101 
+4.6.250.3 via 4.6.34.0 dev to3 table 101 
+4.6.250.1 via 4.6.34.0 dev to3 table 102 
+4.6.250.3 via 4.6.34.0 dev to3 table 102 
+4.6.250.1 via 4.6.24.0 dev to2 table 103 
+4.6.250.2 via 4.6.14.0 dev to1 table 103 
+4.6.250.1 via 4.6.34.0 dev to3 table 104 
+4.6.250.2 via 4.6.34.0 dev to3 table 104 
+4.6.250.3 via 4.6.14.0 dev to1 table 104 
+4.6.14.0/31 dev to1 proto kernel scope link src 4.6.14.1 
+4.6.24.0/31 dev to2 proto kernel scope link src 4.6.24.1 
+4.6.34.0/31 dev to3 proto kernel scope link src 4.6.34.1 
+4.6.250.1 via 4.6.14.0 dev to1 
+4.6.250.2 via 4.6.24.0 dev to2 
+4.6.250.3 via 4.6.34.0 dev to3 
+local 4.6.14.1 dev to1 table local proto kernel scope host src 4.6.14.1 
+local 4.6.24.1 dev to2 table local proto kernel scope host src 4.6.24.1 
+local 4.6.34.1 dev to3 table local proto kernel scope host src 4.6.34.1 
+local 4.6.250.4 dev lo table local proto kernel scope host src 4.6.250.4 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+
+$ ip netns exec pc4 iptables-save
+

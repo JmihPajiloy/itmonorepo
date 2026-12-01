@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 232">
+<g fill="#111" font-family="Arial, sans-serif" text-anchor="middle" font-size="18">
+<path d="M64 43 248 109" stroke="#303030" stroke-width="2"/>
+<path d="M64 175 248 109" stroke="#303030" stroke-width="2"/>
+<path d="M248 109 451 109" stroke="#303030" stroke-width="2"/>
+<text x="141" y="63">К13</text>
+<text x="141" y="161">К23</text>
+<text x="349" y="96">К34</text>
+<rect x="29" y="26" width="70" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="64" y="49">ПК1</text>
+<rect x="29" y="158" width="70" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="64" y="181">ПК2</text>
+<rect x="213" y="92" width="70" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="248" y="115">ПК3</text>
+<rect x="416" y="92" width="70" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="451" y="115">ПК4</text>
+</g></svg>

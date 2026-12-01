@@ -1,0 +1,114 @@
+$ ip netns exec pc1 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa01 fd78:60a5:5b2e:6::406:fa02
+PING fd78:60a5:5b2e:6::406:fa02(fd78:60a5:5b2e:6::406:fa02) from fd78:60a5:5b2e:6::406:fa01 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa02: icmp_seq=1 ttl=62 time=0.265 ms
+
+--- fd78:60a5:5b2e:6::406:fa02 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.265/0.265/0.265/0.000 ms
+
+$ ip netns exec pc1 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa01 fd78:60a5:5b2e:6::406:fa03
+PING fd78:60a5:5b2e:6::406:fa03(fd78:60a5:5b2e:6::406:fa03) from fd78:60a5:5b2e:6::406:fa01 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa03: icmp_seq=1 ttl=62 time=0.116 ms
+
+--- fd78:60a5:5b2e:6::406:fa03 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.116/0.116/0.116/0.000 ms
+
+$ ip netns exec pc1 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa01 fd78:60a5:5b2e:6::406:fa04
+PING fd78:60a5:5b2e:6::406:fa04(fd78:60a5:5b2e:6::406:fa04) from fd78:60a5:5b2e:6::406:fa01 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa04: icmp_seq=1 ttl=62 time=0.114 ms
+
+--- fd78:60a5:5b2e:6::406:fa04 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.114/0.114/0.114/0.000 ms
+
+$ ip netns exec pc2 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa02 fd78:60a5:5b2e:6::406:fa01
+PING fd78:60a5:5b2e:6::406:fa01(fd78:60a5:5b2e:6::406:fa01) from fd78:60a5:5b2e:6::406:fa02 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa01: icmp_seq=1 ttl=62 time=0.083 ms
+
+--- fd78:60a5:5b2e:6::406:fa01 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.083/0.083/0.083/0.000 ms
+
+$ ip netns exec pc2 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa02 fd78:60a5:5b2e:6::406:fa03
+PING fd78:60a5:5b2e:6::406:fa03(fd78:60a5:5b2e:6::406:fa03) from fd78:60a5:5b2e:6::406:fa02 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa03: icmp_seq=1 ttl=62 time=0.179 ms
+
+--- fd78:60a5:5b2e:6::406:fa03 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.179/0.179/0.179/0.000 ms
+
+$ ip netns exec pc2 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa02 fd78:60a5:5b2e:6::406:fa04
+PING fd78:60a5:5b2e:6::406:fa04(fd78:60a5:5b2e:6::406:fa04) from fd78:60a5:5b2e:6::406:fa02 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa04: icmp_seq=1 ttl=62 time=0.106 ms
+
+--- fd78:60a5:5b2e:6::406:fa04 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.106/0.106/0.106/0.000 ms
+
+$ ip netns exec pc3 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa03 fd78:60a5:5b2e:6::406:fa01
+PING fd78:60a5:5b2e:6::406:fa01(fd78:60a5:5b2e:6::406:fa01) from fd78:60a5:5b2e:6::406:fa03 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa01: icmp_seq=1 ttl=62 time=0.062 ms
+
+--- fd78:60a5:5b2e:6::406:fa01 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.062/0.062/0.062/0.000 ms
+
+$ ip netns exec pc3 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa03 fd78:60a5:5b2e:6::406:fa02
+PING fd78:60a5:5b2e:6::406:fa02(fd78:60a5:5b2e:6::406:fa02) from fd78:60a5:5b2e:6::406:fa03 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa02: icmp_seq=1 ttl=62 time=0.042 ms
+
+--- fd78:60a5:5b2e:6::406:fa02 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.042/0.042/0.042/0.000 ms
+
+$ ip netns exec pc3 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa03 fd78:60a5:5b2e:6::406:fa04
+PING fd78:60a5:5b2e:6::406:fa04(fd78:60a5:5b2e:6::406:fa04) from fd78:60a5:5b2e:6::406:fa03 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa04: icmp_seq=1 ttl=62 time=0.036 ms
+
+--- fd78:60a5:5b2e:6::406:fa04 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.036/0.036/0.036/0.000 ms
+
+$ ip netns exec pc4 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa04 fd78:60a5:5b2e:6::406:fa01
+PING fd78:60a5:5b2e:6::406:fa01(fd78:60a5:5b2e:6::406:fa01) from fd78:60a5:5b2e:6::406:fa04 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa01: icmp_seq=1 ttl=62 time=0.028 ms
+
+--- fd78:60a5:5b2e:6::406:fa01 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.028/0.028/0.028/0.000 ms
+
+$ ip netns exec pc4 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa04 fd78:60a5:5b2e:6::406:fa02
+PING fd78:60a5:5b2e:6::406:fa02(fd78:60a5:5b2e:6::406:fa02) from fd78:60a5:5b2e:6::406:fa04 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa02: icmp_seq=1 ttl=62 time=0.054 ms
+
+--- fd78:60a5:5b2e:6::406:fa02 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.054/0.054/0.054/0.000 ms
+
+$ ip netns exec pc4 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:6::406:fa04 fd78:60a5:5b2e:6::406:fa03
+PING fd78:60a5:5b2e:6::406:fa03(fd78:60a5:5b2e:6::406:fa03) from fd78:60a5:5b2e:6::406:fa04 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:6::406:fa03: icmp_seq=1 ttl=62 time=0.037 ms
+
+--- fd78:60a5:5b2e:6::406:fa03 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.037/0.037/0.037/0.000 ms
+
+$ ip netns exec pc3 traceroute -6 -n -I -q 1 -w 1 -m 5 -s fd78:60a5:5b2e:6::406:fa03 fd78:60a5:5b2e:6::406:fa01
+traceroute to fd78:60a5:5b2e:6::406:fa01 (fd78:60a5:5b2e:6::406:fa01), 5 hops max, 80 byte packets
+ 1  fd78:60a5:5b2e:6::406:2201  0.120 ms
+ 2  fd78:60a5:5b2e:6::406:1800  0.072 ms
+ 3  fd78:60a5:5b2e:6::406:fa01  0.049 ms
+
+$ ip netns exec pc3 traceroute -6 -n -I -q 1 -w 1 -m 5 -s fd78:60a5:5b2e:6::406:fa03 fd78:60a5:5b2e:6::406:fa02
+traceroute to fd78:60a5:5b2e:6::406:fa02 (fd78:60a5:5b2e:6::406:fa02), 5 hops max, 80 byte packets
+ 1  fd78:60a5:5b2e:6::406:2201  0.034 ms
+ 2  fd78:60a5:5b2e:6::406:e00  0.021 ms
+ 3  fd78:60a5:5b2e:6::406:fa02  0.011 ms
+
+$ ip netns exec pc3 traceroute -6 -n -I -q 1 -w 1 -m 5 -s fd78:60a5:5b2e:6::406:fa03 fd78:60a5:5b2e:6::406:fa04
+traceroute to fd78:60a5:5b2e:6::406:fa04 (fd78:60a5:5b2e:6::406:fa04), 5 hops max, 80 byte packets
+ 1  fd78:60a5:5b2e:6::406:1700  0.027 ms
+ 2  fd78:60a5:5b2e:6::406:c00  0.012 ms
+ 3  fd78:60a5:5b2e:6::406:fa04  0.007 ms
+

@@ -5,6 +5,7 @@
   student,
   instructor,
   group: "N3352",
+  work-kind: "ЛАБОРАТОРНОЙ",
   coauthors: (),
   footer: none,
 ) = page(footer: footer)[
@@ -20,7 +21,7 @@
     *Дисциплина:*\
     «#discipline»
     #v(2em)
-    *ОТЧЁТ ПО ЛАБОРАТОРНОЙ РАБОТЕ №#number*\
+    *ОТЧЁТ ПО #work-kind РАБОТЕ №#number*\
     «#title»
   ]
   #v(8em)

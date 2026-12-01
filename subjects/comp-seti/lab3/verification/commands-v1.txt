@@ -1,0 +1,130 @@
+$ ip netns add pc1
+
+$ ip netns exec pc1 ip link set lo up
+
+$ ip netns exec pc1 sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv6.conf.default.accept_dad=0
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.conf.default.rp_filter = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.default.accept_dad = 0
+
+$ ip netns add pc2
+
+$ ip netns exec pc2 ip link set lo up
+
+$ ip netns exec pc2 sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv6.conf.default.accept_dad=0
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.conf.default.rp_filter = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.default.accept_dad = 0
+
+$ ip netns add pc3
+
+$ ip netns exec pc3 ip link set lo up
+
+$ ip netns exec pc3 sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv6.conf.default.accept_dad=0
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.conf.default.rp_filter = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.default.accept_dad = 0
+
+$ ip netns add pc4
+
+$ ip netns exec pc4 ip link set lo up
+
+$ ip netns exec pc4 sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv6.conf.default.accept_dad=0
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.conf.default.rp_filter = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.default.accept_dad = 0
+
+$ ip link add to3 netns pc1 type veth peer name to1 netns pc3
+
+$ ip netns exec pc1 ip link set to3 up
+
+$ ip netns exec pc1 ip -4 addr add 4.6.13.0/31 dev to3
+
+$ ip netns exec pc1 ip -6 addr add fd78:60a5:5b2e:1::406:d00/127 dev to3 nodad
+
+$ ip netns exec pc3 ip link set to1 up
+
+$ ip netns exec pc3 ip -4 addr add 4.6.13.1/31 dev to1
+
+$ ip netns exec pc3 ip -6 addr add fd78:60a5:5b2e:1::406:d01/127 dev to1 nodad
+
+$ ip link add to3 netns pc2 type veth peer name to2 netns pc3
+
+$ ip netns exec pc2 ip link set to3 up
+
+$ ip netns exec pc2 ip -4 addr add 4.6.23.0/31 dev to3
+
+$ ip netns exec pc2 ip -6 addr add fd78:60a5:5b2e:1::406:1700/127 dev to3 nodad
+
+$ ip netns exec pc3 ip link set to2 up
+
+$ ip netns exec pc3 ip -4 addr add 4.6.23.1/31 dev to2
+
+$ ip netns exec pc3 ip -6 addr add fd78:60a5:5b2e:1::406:1701/127 dev to2 nodad
+
+$ ip link add to4 netns pc3 type veth peer name to3 netns pc4
+
+$ ip netns exec pc3 ip link set to4 up
+
+$ ip netns exec pc3 ip -4 addr add 4.6.34.0/31 dev to4
+
+$ ip netns exec pc3 ip -6 addr add fd78:60a5:5b2e:1::406:2200/127 dev to4 nodad
+
+$ ip netns exec pc4 ip link set to3 up
+
+$ ip netns exec pc4 ip -4 addr add 4.6.34.1/31 dev to3
+
+$ ip netns exec pc4 ip -6 addr add fd78:60a5:5b2e:1::406:2201/127 dev to3 nodad
+
+$ ip netns exec pc1 ip -4 route add default via 4.6.13.1 dev to3
+
+$ ip netns exec pc2 ip -4 route add default via 4.6.23.1 dev to3
+
+$ ip netns exec pc4 ip -4 route add default via 4.6.34.0 dev to3
+
+$ ip netns exec pc1 ip -6 route add default via fd78:60a5:5b2e:1::406:d01 dev to3
+
+$ ip netns exec pc2 ip -6 route add default via fd78:60a5:5b2e:1::406:1701 dev to3
+
+$ ip netns exec pc4 ip -6 route add default via fd78:60a5:5b2e:1::406:2200 dev to3
+
+$ ip netns exec pc4 ip -4 addr add 4.6.200.4/32 dev lo
+
+$ ip netns exec pc3 ip -4 route add 4.6.200.4/32 via 4.6.34.1 dev to4
+
+$ ip netns exec pc2 ip -4 addr add 4.6.200.2/32 dev lo
+
+$ ip netns exec pc3 ip -4 route add 4.6.200.2/32 via 4.6.23.0 dev to2
+
+$ ip netns exec pc3 ip -4 rule add priority 101 from 4.6.34.1/32 iif to4 lookup 101
+
+$ ip netns exec pc3 ip -4 route add 4.6.23.0/32 via 4.6.13.0 dev to1 table 101
+
+$ ip netns exec pc3 ip -6 rule add priority 101 from fd78:60a5:5b2e:1::406:2201/128 iif to4 lookup 101
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:1::406:1700/128 via fd78:60a5:5b2e:1::406:d00 dev to1 table 101
+
+$ ip netns delete pc1
+
+$ ip netns delete pc2
+
+$ ip netns delete pc3
+
+$ ip netns delete pc4
+

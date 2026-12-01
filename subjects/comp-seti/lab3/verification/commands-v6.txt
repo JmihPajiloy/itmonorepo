@@ -1,0 +1,408 @@
+$ ip netns add pc1
+
+$ ip netns exec pc1 ip link set lo up
+
+$ ip netns exec pc1 sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv6.conf.default.accept_dad=0
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.conf.default.rp_filter = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.default.accept_dad = 0
+
+$ ip netns add pc2
+
+$ ip netns exec pc2 ip link set lo up
+
+$ ip netns exec pc2 sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv6.conf.default.accept_dad=0
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.conf.default.rp_filter = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.default.accept_dad = 0
+
+$ ip netns add pc3
+
+$ ip netns exec pc3 ip link set lo up
+
+$ ip netns exec pc3 sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv6.conf.default.accept_dad=0
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.conf.default.rp_filter = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.default.accept_dad = 0
+
+$ ip netns add pc4
+
+$ ip netns exec pc4 ip link set lo up
+
+$ ip netns exec pc4 sysctl -w net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1 net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.default.rp_filter=0 net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv6.conf.default.accept_dad=0
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.conf.default.rp_filter = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv6.conf.default.accept_dad = 0
+
+$ ip link add to2 netns pc1 type veth peer name to1 netns pc2
+
+$ ip netns exec pc1 ip link set to2 up
+
+$ ip netns exec pc1 ip -4 addr add 4.6.12.0/31 dev to2
+
+$ ip netns exec pc1 ip -6 addr add fd78:60a5:5b2e:6::406:c00/127 dev to2 nodad
+
+$ ip netns exec pc2 ip link set to1 up
+
+$ ip netns exec pc2 ip -4 addr add 4.6.12.1/31 dev to1
+
+$ ip netns exec pc2 ip -6 addr add fd78:60a5:5b2e:6::406:c01/127 dev to1 nodad
+
+$ ip link add to3 netns pc1 type veth peer name to1 netns pc3
+
+$ ip netns exec pc1 ip link set to3 up
+
+$ ip netns exec pc1 ip -4 addr add 4.6.13.0/31 dev to3
+
+$ ip netns exec pc1 ip -6 addr add fd78:60a5:5b2e:6::406:d00/127 dev to3 nodad
+
+$ ip netns exec pc3 ip link set to1 up
+
+$ ip netns exec pc3 ip -4 addr add 4.6.13.1/31 dev to1
+
+$ ip netns exec pc3 ip -6 addr add fd78:60a5:5b2e:6::406:d01/127 dev to1 nodad
+
+$ ip link add to4 netns pc1 type veth peer name to1 netns pc4
+
+$ ip netns exec pc1 ip link set to4 up
+
+$ ip netns exec pc1 ip -4 addr add 4.6.14.0/31 dev to4
+
+$ ip netns exec pc1 ip -6 addr add fd78:60a5:5b2e:6::406:e00/127 dev to4 nodad
+
+$ ip netns exec pc4 ip link set to1 up
+
+$ ip netns exec pc4 ip -4 addr add 4.6.14.1/31 dev to1
+
+$ ip netns exec pc4 ip -6 addr add fd78:60a5:5b2e:6::406:e01/127 dev to1 nodad
+
+$ ip link add to3 netns pc2 type veth peer name to2 netns pc3
+
+$ ip netns exec pc2 ip link set to3 up
+
+$ ip netns exec pc2 ip -4 addr add 4.6.23.0/31 dev to3
+
+$ ip netns exec pc2 ip -6 addr add fd78:60a5:5b2e:6::406:1700/127 dev to3 nodad
+
+$ ip netns exec pc3 ip link set to2 up
+
+$ ip netns exec pc3 ip -4 addr add 4.6.23.1/31 dev to2
+
+$ ip netns exec pc3 ip -6 addr add fd78:60a5:5b2e:6::406:1701/127 dev to2 nodad
+
+$ ip link add to4 netns pc2 type veth peer name to2 netns pc4
+
+$ ip netns exec pc2 ip link set to4 up
+
+$ ip netns exec pc2 ip -4 addr add 4.6.24.0/31 dev to4
+
+$ ip netns exec pc2 ip -6 addr add fd78:60a5:5b2e:6::406:1800/127 dev to4 nodad
+
+$ ip netns exec pc4 ip link set to2 up
+
+$ ip netns exec pc4 ip -4 addr add 4.6.24.1/31 dev to2
+
+$ ip netns exec pc4 ip -6 addr add fd78:60a5:5b2e:6::406:1801/127 dev to2 nodad
+
+$ ip link add to4 netns pc3 type veth peer name to3 netns pc4
+
+$ ip netns exec pc3 ip link set to4 up
+
+$ ip netns exec pc3 ip -4 addr add 4.6.34.0/31 dev to4
+
+$ ip netns exec pc3 ip -6 addr add fd78:60a5:5b2e:6::406:2200/127 dev to4 nodad
+
+$ ip netns exec pc4 ip link set to3 up
+
+$ ip netns exec pc4 ip -4 addr add 4.6.34.1/31 dev to3
+
+$ ip netns exec pc4 ip -6 addr add fd78:60a5:5b2e:6::406:2201/127 dev to3 nodad
+
+$ ip netns exec pc1 ip -4 addr add 4.6.250.1/32 dev lo
+
+$ ip netns exec pc1 ip -4 rule add priority 101 from 4.6.250.1/32 lookup 101
+
+$ ip netns exec pc1 ip -4 rule add priority 102 from 4.6.250.2/32 lookup 102
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.2/32 via 4.6.12.1 dev to2
+
+$ ip netns exec pc1 ip -4 rule add priority 103 from 4.6.250.3/32 lookup 103
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.3/32 via 4.6.13.1 dev to3
+
+$ ip netns exec pc1 ip -4 rule add priority 104 from 4.6.250.4/32 lookup 104
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.4/32 via 4.6.14.1 dev to4
+
+$ ip netns exec pc2 ip -4 addr add 4.6.250.2/32 dev lo
+
+$ ip netns exec pc2 ip -4 rule add priority 101 from 4.6.250.1/32 lookup 101
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.1/32 via 4.6.12.0 dev to1
+
+$ ip netns exec pc2 ip -4 rule add priority 102 from 4.6.250.2/32 lookup 102
+
+$ ip netns exec pc2 ip -4 rule add priority 103 from 4.6.250.3/32 lookup 103
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.3/32 via 4.6.23.1 dev to3
+
+$ ip netns exec pc2 ip -4 rule add priority 104 from 4.6.250.4/32 lookup 104
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.4/32 via 4.6.24.1 dev to4
+
+$ ip netns exec pc3 ip -4 addr add 4.6.250.3/32 dev lo
+
+$ ip netns exec pc3 ip -4 rule add priority 101 from 4.6.250.1/32 lookup 101
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.1/32 via 4.6.13.0 dev to1
+
+$ ip netns exec pc3 ip -4 rule add priority 102 from 4.6.250.2/32 lookup 102
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.2/32 via 4.6.23.0 dev to2
+
+$ ip netns exec pc3 ip -4 rule add priority 103 from 4.6.250.3/32 lookup 103
+
+$ ip netns exec pc3 ip -4 rule add priority 104 from 4.6.250.4/32 lookup 104
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.4/32 via 4.6.34.1 dev to4
+
+$ ip netns exec pc4 ip -4 addr add 4.6.250.4/32 dev lo
+
+$ ip netns exec pc4 ip -4 rule add priority 101 from 4.6.250.1/32 lookup 101
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.1/32 via 4.6.14.0 dev to1
+
+$ ip netns exec pc4 ip -4 rule add priority 102 from 4.6.250.2/32 lookup 102
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.2/32 via 4.6.24.0 dev to2
+
+$ ip netns exec pc4 ip -4 rule add priority 103 from 4.6.250.3/32 lookup 103
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.3/32 via 4.6.34.0 dev to3
+
+$ ip netns exec pc4 ip -4 rule add priority 104 from 4.6.250.4/32 lookup 104
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.1/32 via 4.6.34.1 dev to4 table 103
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.1/32 via 4.6.24.0 dev to2 table 103
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.1/32 via 4.6.12.0 dev to1 table 103
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.3/32 via 4.6.12.1 dev to2 table 101
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.3/32 via 4.6.24.1 dev to4 table 101
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.3/32 via 4.6.34.0 dev to3 table 101
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.2/32 via 4.6.34.1 dev to4 table 103
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.2/32 via 4.6.14.0 dev to1 table 103
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.2/32 via 4.6.12.1 dev to2 table 103
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.3/32 via 4.6.12.0 dev to1 table 102
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.3/32 via 4.6.14.1 dev to4 table 102
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.3/32 via 4.6.34.0 dev to3 table 102
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.4/32 via 4.6.23.0 dev to2 table 103
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.4/32 via 4.6.12.0 dev to1 table 103
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.4/32 via 4.6.14.1 dev to4 table 103
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.3/32 via 4.6.14.0 dev to1 table 104
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.3/32 via 4.6.12.1 dev to2 table 104
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.3/32 via 4.6.23.1 dev to3 table 104
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.2/32 via 4.6.13.1 dev to3 table 101
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.2/32 via 4.6.34.1 dev to4 table 101
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.2/32 via 4.6.24.0 dev to2 table 101
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.1/32 via 4.6.24.1 dev to4 table 102
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.1/32 via 4.6.34.0 dev to3 table 102
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.1/32 via 4.6.13.0 dev to1 table 102
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.4/32 via 4.6.12.1 dev to2 table 101
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.4/32 via 4.6.23.1 dev to3 table 101
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.4/32 via 4.6.34.1 dev to4 table 101
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.1/32 via 4.6.34.0 dev to3 table 104
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.1/32 via 4.6.23.0 dev to2 table 104
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.1/32 via 4.6.12.0 dev to1 table 104
+
+$ ip netns exec pc2 ip -4 route add 4.6.250.4/32 via 4.6.12.0 dev to1 table 102
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.4/32 via 4.6.13.1 dev to3 table 102
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.4/32 via 4.6.34.1 dev to4 table 102
+
+$ ip netns exec pc4 ip -4 route add 4.6.250.2/32 via 4.6.34.0 dev to3 table 104
+
+$ ip netns exec pc3 ip -4 route add 4.6.250.2/32 via 4.6.13.0 dev to1 table 104
+
+$ ip netns exec pc1 ip -4 route add 4.6.250.2/32 via 4.6.12.1 dev to2 table 104
+
+$ ip netns exec pc1 ip -6 addr add fd78:60a5:5b2e:6::406:fa01/128 dev lo
+
+$ ip netns exec pc1 ip -6 rule add priority 101 from fd78:60a5:5b2e:6::406:fa01/128 lookup 101
+
+$ ip netns exec pc1 ip -6 rule add priority 102 from fd78:60a5:5b2e:6::406:fa02/128 lookup 102
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:c01 dev to2
+
+$ ip netns exec pc1 ip -6 rule add priority 103 from fd78:60a5:5b2e:6::406:fa03/128 lookup 103
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:d01 dev to3
+
+$ ip netns exec pc1 ip -6 rule add priority 104 from fd78:60a5:5b2e:6::406:fa04/128 lookup 104
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:e01 dev to4
+
+$ ip netns exec pc2 ip -6 addr add fd78:60a5:5b2e:6::406:fa02/128 dev lo
+
+$ ip netns exec pc2 ip -6 rule add priority 101 from fd78:60a5:5b2e:6::406:fa01/128 lookup 101
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:c00 dev to1
+
+$ ip netns exec pc2 ip -6 rule add priority 102 from fd78:60a5:5b2e:6::406:fa02/128 lookup 102
+
+$ ip netns exec pc2 ip -6 rule add priority 103 from fd78:60a5:5b2e:6::406:fa03/128 lookup 103
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:1701 dev to3
+
+$ ip netns exec pc2 ip -6 rule add priority 104 from fd78:60a5:5b2e:6::406:fa04/128 lookup 104
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:1801 dev to4
+
+$ ip netns exec pc3 ip -6 addr add fd78:60a5:5b2e:6::406:fa03/128 dev lo
+
+$ ip netns exec pc3 ip -6 rule add priority 101 from fd78:60a5:5b2e:6::406:fa01/128 lookup 101
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:d00 dev to1
+
+$ ip netns exec pc3 ip -6 rule add priority 102 from fd78:60a5:5b2e:6::406:fa02/128 lookup 102
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:1700 dev to2
+
+$ ip netns exec pc3 ip -6 rule add priority 103 from fd78:60a5:5b2e:6::406:fa03/128 lookup 103
+
+$ ip netns exec pc3 ip -6 rule add priority 104 from fd78:60a5:5b2e:6::406:fa04/128 lookup 104
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:2201 dev to4
+
+$ ip netns exec pc4 ip -6 addr add fd78:60a5:5b2e:6::406:fa04/128 dev lo
+
+$ ip netns exec pc4 ip -6 rule add priority 101 from fd78:60a5:5b2e:6::406:fa01/128 lookup 101
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:e00 dev to1
+
+$ ip netns exec pc4 ip -6 rule add priority 102 from fd78:60a5:5b2e:6::406:fa02/128 lookup 102
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:1800 dev to2
+
+$ ip netns exec pc4 ip -6 rule add priority 103 from fd78:60a5:5b2e:6::406:fa03/128 lookup 103
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:2200 dev to3
+
+$ ip netns exec pc4 ip -6 rule add priority 104 from fd78:60a5:5b2e:6::406:fa04/128 lookup 104
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:2201 dev to4 table 103
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:1800 dev to2 table 103
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:c00 dev to1 table 103
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:c01 dev to2 table 101
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:1801 dev to4 table 101
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:2200 dev to3 table 101
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:2201 dev to4 table 103
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:e00 dev to1 table 103
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:c01 dev to2 table 103
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:c00 dev to1 table 102
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:e01 dev to4 table 102
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:2200 dev to3 table 102
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:1700 dev to2 table 103
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:c00 dev to1 table 103
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:e01 dev to4 table 103
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:e00 dev to1 table 104
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:c01 dev to2 table 104
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa03/128 via fd78:60a5:5b2e:6::406:1701 dev to3 table 104
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:d01 dev to3 table 101
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:2201 dev to4 table 101
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:1800 dev to2 table 101
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:1801 dev to4 table 102
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:2200 dev to3 table 102
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:d00 dev to1 table 102
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:c01 dev to2 table 101
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:1701 dev to3 table 101
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:2201 dev to4 table 101
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:2200 dev to3 table 104
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:1700 dev to2 table 104
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa01/128 via fd78:60a5:5b2e:6::406:c00 dev to1 table 104
+
+$ ip netns exec pc2 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:c00 dev to1 table 102
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:d01 dev to3 table 102
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa04/128 via fd78:60a5:5b2e:6::406:2201 dev to4 table 102
+
+$ ip netns exec pc4 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:2200 dev to3 table 104
+
+$ ip netns exec pc3 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:d00 dev to1 table 104
+
+$ ip netns exec pc1 ip -6 route add fd78:60a5:5b2e:6::406:fa02/128 via fd78:60a5:5b2e:6::406:c01 dev to2 table 104
+

@@ -1,0 +1,5 @@
+$ ip netns exec pc3 tcpdump --immediate-mode -U -s 0 -n -i to4 -w /evidence/captures/basic-34.pcap ip
+tcpdump: listening on to4, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+30 packets captured
+30 packets received by filter
+0 packets dropped by kernel

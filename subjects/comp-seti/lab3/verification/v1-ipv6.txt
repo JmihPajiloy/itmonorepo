@@ -1,0 +1,15 @@
+$ ip netns exec pc4 ping -6 -n -c 1 -W 2 -t 64 -s 56 -I fd78:60a5:5b2e:1::406:2201 fd78:60a5:5b2e:1::406:1700
+PING fd78:60a5:5b2e:1::406:1700(fd78:60a5:5b2e:1::406:1700) from fd78:60a5:5b2e:1::406:2201 : 56 data bytes
+64 bytes from fd78:60a5:5b2e:1::406:1700: icmp_seq=1 ttl=63 time=0.233 ms
+
+--- fd78:60a5:5b2e:1::406:1700 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.233/0.233/0.233/0.000 ms
+
+$ ip netns exec pc4 traceroute -6 -n -I -q 1 -w 1 -m 5 -s fd78:60a5:5b2e:1::406:2201 fd78:60a5:5b2e:1::406:1700
+traceroute to fd78:60a5:5b2e:1::406:1700 (fd78:60a5:5b2e:1::406:1700), 5 hops max, 80 byte packets
+ 1  fd78:60a5:5b2e:1::406:2200  0.066 ms
+ 2  fd78:60a5:5b2e:1::406:d00  0.021 ms
+ 3  fd78:60a5:5b2e:1::406:d01  0.009 ms
+ 4  fd78:60a5:5b2e:1::406:1700  0.010 ms
+

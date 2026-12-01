@@ -1,0 +1,968 @@
+{
+  "firewall": [
+    {
+      "packets": 1,
+      "bytes": 60
+    },
+    {
+      "packets": 1,
+      "bytes": 37
+    },
+    {
+      "packets": 1,
+      "bytes": 84
+    },
+    {
+      "packets": 1,
+      "bytes": 84
+    },
+    {
+      "packets": 1,
+      "bytes": 1001
+    },
+    {
+      "packets": 1,
+      "bytes": 1001
+    }
+  ],
+  "v1-ipv4": {
+    "request": [
+      {
+        "link": "34",
+        "frame": 1,
+        "limit": 64
+      },
+      {
+        "link": "13",
+        "frame": 1,
+        "limit": 63
+      },
+      {
+        "link": "13",
+        "frame": 2,
+        "limit": 62
+      },
+      {
+        "link": "23",
+        "frame": 1,
+        "limit": 61
+      }
+    ],
+    "reply": [
+      {
+        "link": "23",
+        "frame": 2,
+        "limit": 64
+      },
+      {
+        "link": "34",
+        "frame": 2,
+        "limit": 63
+      }
+    ]
+  },
+  "v2-ipv4": {
+    "3-1": {
+      "request": [
+        {
+          "link": "34",
+          "frame": 13,
+          "limit": 64
+        },
+        {
+          "link": "24",
+          "frame": 7,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 9,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "12",
+          "frame": 10,
+          "limit": 64
+        },
+        {
+          "link": "24",
+          "frame": 8,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 14,
+          "limit": 62
+        }
+      ]
+    },
+    "1-3": {
+      "request": [
+        {
+          "link": "12",
+          "frame": 1,
+          "limit": 64
+        },
+        {
+          "link": "24",
+          "frame": 3,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 3,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "34",
+          "frame": 4,
+          "limit": 64
+        },
+        {
+          "link": "24",
+          "frame": 4,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 2,
+          "limit": 62
+        }
+      ]
+    },
+    "3-2": {
+      "request": [
+        {
+          "link": "34",
+          "frame": 15,
+          "limit": 64
+        },
+        {
+          "link": "14",
+          "frame": 3,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 11,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "12",
+          "frame": 12,
+          "limit": 64
+        },
+        {
+          "link": "14",
+          "frame": 4,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 16,
+          "limit": 62
+        }
+      ]
+    },
+    "2-3": {
+      "request": [
+        {
+          "link": "12",
+          "frame": 5,
+          "limit": 64
+        },
+        {
+          "link": "14",
+          "frame": 1,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 9,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "34",
+          "frame": 10,
+          "limit": 64
+        },
+        {
+          "link": "14",
+          "frame": 2,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 6,
+          "limit": 62
+        }
+      ]
+    },
+    "3-4": {
+      "request": [
+        {
+          "link": "23",
+          "frame": 3,
+          "limit": 64
+        },
+        {
+          "link": "12",
+          "frame": 13,
+          "limit": 63
+        },
+        {
+          "link": "14",
+          "frame": 5,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "14",
+          "frame": 6,
+          "limit": 64
+        },
+        {
+          "link": "12",
+          "frame": 14,
+          "limit": 63
+        },
+        {
+          "link": "23",
+          "frame": 4,
+          "limit": 62
+        }
+      ]
+    },
+    "4-3": {
+      "request": [
+        {
+          "link": "14",
+          "frame": 7,
+          "limit": 64
+        },
+        {
+          "link": "12",
+          "frame": 19,
+          "limit": 63
+        },
+        {
+          "link": "23",
+          "frame": 7,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "23",
+          "frame": 8,
+          "limit": 64
+        },
+        {
+          "link": "12",
+          "frame": 20,
+          "limit": 63
+        },
+        {
+          "link": "14",
+          "frame": 8,
+          "limit": 62
+        }
+      ]
+    },
+    "1-2": {
+      "request": [
+        {
+          "link": "13",
+          "frame": 1,
+          "limit": 64
+        },
+        {
+          "link": "34",
+          "frame": 1,
+          "limit": 63
+        },
+        {
+          "link": "24",
+          "frame": 1,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "24",
+          "frame": 2,
+          "limit": 64
+        },
+        {
+          "link": "34",
+          "frame": 2,
+          "limit": 63
+        },
+        {
+          "link": "13",
+          "frame": 2,
+          "limit": 62
+        }
+      ]
+    },
+    "2-1": {
+      "request": [
+        {
+          "link": "24",
+          "frame": 5,
+          "limit": 64
+        },
+        {
+          "link": "34",
+          "frame": 7,
+          "limit": 63
+        },
+        {
+          "link": "13",
+          "frame": 3,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "13",
+          "frame": 4,
+          "limit": 64
+        },
+        {
+          "link": "34",
+          "frame": 8,
+          "limit": 63
+        },
+        {
+          "link": "24",
+          "frame": 6,
+          "limit": 62
+        }
+      ]
+    },
+    "1-4": {
+      "request": [
+        {
+          "link": "12",
+          "frame": 3,
+          "limit": 64
+        },
+        {
+          "link": "23",
+          "frame": 1,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 5,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "34",
+          "frame": 6,
+          "limit": 64
+        },
+        {
+          "link": "23",
+          "frame": 2,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 4,
+          "limit": 62
+        }
+      ]
+    },
+    "4-1": {
+      "request": [
+        {
+          "link": "34",
+          "frame": 17,
+          "limit": 64
+        },
+        {
+          "link": "23",
+          "frame": 5,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 15,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "12",
+          "frame": 16,
+          "limit": 64
+        },
+        {
+          "link": "23",
+          "frame": 6,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 18,
+          "limit": 62
+        }
+      ]
+    },
+    "2-4": {
+      "request": [
+        {
+          "link": "12",
+          "frame": 7,
+          "limit": 64
+        },
+        {
+          "link": "13",
+          "frame": 5,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 11,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "34",
+          "frame": 12,
+          "limit": 64
+        },
+        {
+          "link": "13",
+          "frame": 6,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 8,
+          "limit": 62
+        }
+      ]
+    },
+    "4-2": {
+      "request": [
+        {
+          "link": "34",
+          "frame": 19,
+          "limit": 64
+        },
+        {
+          "link": "13",
+          "frame": 7,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 17,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "12",
+          "frame": 18,
+          "limit": 64
+        },
+        {
+          "link": "13",
+          "frame": 8,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 20,
+          "limit": 62
+        }
+      ]
+    }
+  },
+  "v1-ipv6": {
+    "request": [
+      {
+        "link": "34",
+        "frame": 3,
+        "limit": 64
+      },
+      {
+        "link": "13",
+        "frame": 3,
+        "limit": 63
+      },
+      {
+        "link": "13",
+        "frame": 6,
+        "limit": 62
+      },
+      {
+        "link": "23",
+        "frame": 3,
+        "limit": 61
+      }
+    ],
+    "reply": [
+      {
+        "link": "23",
+        "frame": 6,
+        "limit": 64
+      },
+      {
+        "link": "34",
+        "frame": 4,
+        "limit": 63
+      }
+    ]
+  },
+  "v2-ipv6": {
+    "3-1": {
+      "request": [
+        {
+          "link": "34",
+          "frame": 17,
+          "limit": 64
+        },
+        {
+          "link": "24",
+          "frame": 11,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 13,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "12",
+          "frame": 14,
+          "limit": 64
+        },
+        {
+          "link": "24",
+          "frame": 12,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 18,
+          "limit": 62
+        }
+      ]
+    },
+    "1-3": {
+      "request": [
+        {
+          "link": "12",
+          "frame": 3,
+          "limit": 64
+        },
+        {
+          "link": "24",
+          "frame": 7,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 7,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "34",
+          "frame": 8,
+          "limit": 64
+        },
+        {
+          "link": "24",
+          "frame": 8,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 6,
+          "limit": 62
+        }
+      ]
+    },
+    "3-2": {
+      "request": [
+        {
+          "link": "34",
+          "frame": 19,
+          "limit": 64
+        },
+        {
+          "link": "14",
+          "frame": 7,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 15,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "12",
+          "frame": 16,
+          "limit": 64
+        },
+        {
+          "link": "14",
+          "frame": 8,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 20,
+          "limit": 62
+        }
+      ]
+    },
+    "2-3": {
+      "request": [
+        {
+          "link": "12",
+          "frame": 9,
+          "limit": 64
+        },
+        {
+          "link": "14",
+          "frame": 3,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 13,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "34",
+          "frame": 14,
+          "limit": 64
+        },
+        {
+          "link": "14",
+          "frame": 6,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 10,
+          "limit": 62
+        }
+      ]
+    },
+    "3-4": {
+      "request": [
+        {
+          "link": "23",
+          "frame": 7,
+          "limit": 64
+        },
+        {
+          "link": "12",
+          "frame": 17,
+          "limit": 63
+        },
+        {
+          "link": "14",
+          "frame": 9,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "14",
+          "frame": 10,
+          "limit": 64
+        },
+        {
+          "link": "12",
+          "frame": 18,
+          "limit": 63
+        },
+        {
+          "link": "23",
+          "frame": 8,
+          "limit": 62
+        }
+      ]
+    },
+    "4-3": {
+      "request": [
+        {
+          "link": "14",
+          "frame": 11,
+          "limit": 64
+        },
+        {
+          "link": "12",
+          "frame": 23,
+          "limit": 63
+        },
+        {
+          "link": "23",
+          "frame": 11,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "23",
+          "frame": 12,
+          "limit": 64
+        },
+        {
+          "link": "12",
+          "frame": 24,
+          "limit": 63
+        },
+        {
+          "link": "14",
+          "frame": 12,
+          "limit": 62
+        }
+      ]
+    },
+    "1-2": {
+      "request": [
+        {
+          "link": "13",
+          "frame": 3,
+          "limit": 64
+        },
+        {
+          "link": "34",
+          "frame": 3,
+          "limit": 63
+        },
+        {
+          "link": "24",
+          "frame": 3,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "24",
+          "frame": 6,
+          "limit": 64
+        },
+        {
+          "link": "34",
+          "frame": 6,
+          "limit": 63
+        },
+        {
+          "link": "13",
+          "frame": 6,
+          "limit": 62
+        }
+      ]
+    },
+    "2-1": {
+      "request": [
+        {
+          "link": "24",
+          "frame": 9,
+          "limit": 64
+        },
+        {
+          "link": "34",
+          "frame": 11,
+          "limit": 63
+        },
+        {
+          "link": "13",
+          "frame": 7,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "13",
+          "frame": 8,
+          "limit": 64
+        },
+        {
+          "link": "34",
+          "frame": 12,
+          "limit": 63
+        },
+        {
+          "link": "24",
+          "frame": 10,
+          "limit": 62
+        }
+      ]
+    },
+    "1-4": {
+      "request": [
+        {
+          "link": "12",
+          "frame": 7,
+          "limit": 64
+        },
+        {
+          "link": "23",
+          "frame": 3,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 9,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "34",
+          "frame": 10,
+          "limit": 64
+        },
+        {
+          "link": "23",
+          "frame": 6,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 8,
+          "limit": 62
+        }
+      ]
+    },
+    "4-1": {
+      "request": [
+        {
+          "link": "34",
+          "frame": 21,
+          "limit": 64
+        },
+        {
+          "link": "23",
+          "frame": 9,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 19,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "12",
+          "frame": 20,
+          "limit": 64
+        },
+        {
+          "link": "23",
+          "frame": 10,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 22,
+          "limit": 62
+        }
+      ]
+    },
+    "2-4": {
+      "request": [
+        {
+          "link": "12",
+          "frame": 11,
+          "limit": 64
+        },
+        {
+          "link": "13",
+          "frame": 9,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 15,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "34",
+          "frame": 16,
+          "limit": 64
+        },
+        {
+          "link": "13",
+          "frame": 10,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 12,
+          "limit": 62
+        }
+      ]
+    },
+    "4-2": {
+      "request": [
+        {
+          "link": "34",
+          "frame": 23,
+          "limit": 64
+        },
+        {
+          "link": "13",
+          "frame": 11,
+          "limit": 63
+        },
+        {
+          "link": "12",
+          "frame": 21,
+          "limit": 62
+        }
+      ],
+      "reply": [
+        {
+          "link": "12",
+          "frame": 22,
+          "limit": 64
+        },
+        {
+          "link": "13",
+          "frame": 12,
+          "limit": 63
+        },
+        {
+          "link": "34",
+          "frame": 24,
+          "limit": 62
+        }
+      ]
+    }
+  }
+}

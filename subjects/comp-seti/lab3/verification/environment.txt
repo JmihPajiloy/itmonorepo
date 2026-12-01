@@ -1,0 +1,29 @@
+$ ip -j link show up
+[{"ifindex":1,"ifname":"lo","flags":["LOOPBACK","UP","LOWER_UP"],"mtu":65536,"qdisc":"noqueue","operstate":"UNKNOWN","linkmode":"DEFAULT","group":"default","txqlen":1000,"link_type":"loopback","address":"00:00:00:00:00:00","broadcast":"00:00:00:00:00:00"},{},{},{},{},{},{},{},{},{}]
+
+$ date -Iseconds
+2026-11-29T16:40:11+03:00
+
+$ uname -srmo
+Linux 7.0.14-linuxkit aarch64 GNU/Linux
+
+$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+$ dpkg-query -W iproute2 iptables iputils-ping netcat-openbsd procps tcpdump traceroute
+iproute2	6.1.0-3
+iptables	1.8.9-2
+iputils-ping	3:20221126-1+deb12u1
+netcat-openbsd	1.219-1
+procps	2:4.0.2-3
+tcpdump	4.99.3-1
+traceroute	1:2.1.2-1
+

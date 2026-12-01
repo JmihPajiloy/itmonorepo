@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 232">
+<g fill="#111" font-family="Arial, sans-serif" text-anchor="middle" font-size="18">
+<path d="M83 38 83 200" stroke="#303030" stroke-width="2"/>
+<path d="M83 38 433 200" stroke="#303030" stroke-width="2"/>
+<path d="M83 38 433 38" stroke="#303030" stroke-width="2"/>
+<path d="M83 200 433 200" stroke="#303030" stroke-width="2"/>
+<path d="M83 200 433 38" stroke="#303030" stroke-width="2"/>
+<path d="M433 200 433 38" stroke="#303030" stroke-width="2"/>
+<text x="59" y="125">К12</text>
+<text x="153" y="105">К13</text>
+<text x="258" y="25">К14</text>
+<text x="258" y="219">К23</text>
+<text x="153" y="143">К24</text>
+<text x="457" y="125">К34</text>
+<rect x="48" y="21" width="70" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="83" y="44">ПК1</text>
+<text x="83" y="71" font-size="15">lo1</text>
+<rect x="48" y="183" width="70" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="83" y="206">ПК2</text>
+<text x="83" y="175" font-size="15">lo2</text>
+<rect x="398" y="183" width="70" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="433" y="206">ПК3</text>
+<text x="433" y="175" font-size="15">lo3</text>
+<rect x="398" y="21" width="70" height="34" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="433" y="44">ПК4</text>
+<text x="433" y="71" font-size="15">lo4</text>
+</g></svg>

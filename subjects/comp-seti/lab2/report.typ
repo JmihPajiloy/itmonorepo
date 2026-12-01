@@ -1,5 +1,5 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/title-page.typ": title-page
+#import "/templates/comp-seti-title-page.typ": comp-seti-title-page
 
 #show: gost.with(hide-title: true)
 //#set text(font: "Times New Roman")
@@ -10,14 +10,10 @@
 //#show figure.where(kind: table): it => block(breakable: false, it)
 //#show figure: set par(first-line-indent: 0pt)
 
-#title-page(
-  "Компьютерные сети",
-  "2",
+#comp-seti-title-page(
+  2,
   "Анализ трафика компьютерных сетей утилитой Wireshark",
-  "Шибаев Иван Дмитриевич",
-  "Есипов Дмитрий Андреевич",
-  group: "N3352",
-  footer: align(center)[Санкт-Петербург\ 2026],
+  2026,
 )
 
 #outline(depth: 2)

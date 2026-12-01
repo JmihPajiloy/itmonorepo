@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 258" role="img" aria-labelledby="title description">
+  <title id="title">Семантическая сеть по тексту о Порфирии</title>
+  <desc id="description">Из узла S₁ Порфирий идут три стрелки. R₁ писать ведёт к S₂ Картина, R₂ пить ведёт к S₃ Алкоголь, R₃ давать ведёт к S₄ Деньги.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#192733"/>
+    </marker>
+  </defs>
+
+  <g fill="none" stroke="#192733" stroke-width="1.65" marker-end="url(#arrow)">
+    <path d="M 280 71 L 130 179"/>
+    <path d="M 330 79 V 176"/>
+    <path d="M 380 71 L 530 179"/>
+  </g>
+
+  <g stroke="#192733" stroke-width="1.65">
+    <ellipse cx="330" cy="43" rx="78" ry="36" fill="#e8eef2"/>
+    <g fill="#f5f7f8">
+      <ellipse cx="103" cy="212" rx="76" ry="35"/>
+      <ellipse cx="330" cy="212" rx="76" ry="35"/>
+      <ellipse cx="557" cy="212" rx="76" ry="35"/>
+    </g>
+  </g>
+
+  <g fill="#192733" text-anchor="middle" font-family="Times New Roman" font-size="22">
+    <text x="330" y="35" font-weight="bold">S₁</text>
+    <text x="330" y="60">Порфирий</text>
+    <text x="103" y="203" font-weight="bold">S₂</text>
+    <text x="103" y="228">Картина</text>
+    <text x="330" y="203" font-weight="bold">S₃</text>
+    <text x="330" y="228">Алкоголь</text>
+    <text x="557" y="203" font-weight="bold">S₄</text>
+    <text x="557" y="228">Деньги</text>
+    <text x="149" y="123">R₁ писать</text>
+    <text x="378" y="134">R₂ пить</text>
+    <text x="519" y="123">R₃ давать</text>
+  </g>
+</svg>

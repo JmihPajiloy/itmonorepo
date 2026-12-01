@@ -1,11 +1,13 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/title-page.typ": title-page
+#import "/templates/comp-seti-title-page.typ": comp-seti-title-page
 
 #show: gost.with(hide-title: true)
-#[
-  #set page(margin: 0mm)
-  #image("title.pdf")
-]
+
+#comp-seti-title-page(
+  1,
+  "Кодирование данных в телекоммуникационных сетях",
+  2026,
+)
 
 #outline()
 

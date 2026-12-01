@@ -1,0 +1,91 @@
+=== pc1, IPv6 ===
+$ ip netns exec pc1 ip -6 -br addr
+lo               UNKNOWN        ::1/128 
+to3              UP             fd78:60a5:5b2e:1::406:d00/127 fe80::bc9f:7aff:fed9:725a/64 
+
+$ ip netns exec pc1 ip -6 rule show
+0:	from all lookup local
+32766:	from all lookup main
+
+$ ip netns exec pc1 ip -6 route show table all
+fd78:60a5:5b2e:1::406:d00/127 dev to3 proto kernel metric 256 pref medium
+fe80::/64 dev to3 proto kernel metric 256 pref medium
+default via fd78:60a5:5b2e:1::406:d01 dev to3 metric 1024 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:1::406:d00 dev to3 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to3 table local proto kernel metric 0 pref medium
+local fe80::bc9f:7aff:fed9:725a dev to3 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev to3 table local proto kernel metric 256 pref medium
+
+=== pc2, IPv6 ===
+$ ip netns exec pc2 ip -6 -br addr
+lo               UNKNOWN        ::1/128 
+to3@if12         UP             fd78:60a5:5b2e:1::406:1700/127 fe80::584e:dbff:fe76:668/64 
+
+$ ip netns exec pc2 ip -6 rule show
+0:	from all lookup local
+32766:	from all lookup main
+
+$ ip netns exec pc2 ip -6 route show table all
+fd78:60a5:5b2e:1::406:1700/127 dev to3 proto kernel metric 256 pref medium
+fe80::/64 dev to3 proto kernel metric 256 pref medium
+default via fd78:60a5:5b2e:1::406:1701 dev to3 metric 1024 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:1::406:1700 dev to3 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to3 table local proto kernel metric 0 pref medium
+local fe80::584e:dbff:fe76:668 dev to3 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev to3 table local proto kernel metric 256 pref medium
+
+=== pc3, IPv6 ===
+$ ip netns exec pc3 ip -6 -br addr
+lo               UNKNOWN        ::1/128 
+to1              UP             fd78:60a5:5b2e:1::406:d01/127 fe80::2082:c8ff:feab:17ae/64 
+to2@to1          UP             fd78:60a5:5b2e:1::406:1701/127 fe80::b8bc:e9ff:feac:b46c/64 
+to4@to1          UP             fd78:60a5:5b2e:1::406:2200/127 fe80::bcef:fbff:fe66:b25e/64 
+
+$ ip netns exec pc3 ip -6 rule show
+0:	from all lookup local
+101:	from fd78:60a5:5b2e:1::406:2201 iif to4 lookup 101
+32766:	from all lookup main
+
+$ ip netns exec pc3 ip -6 route show table all
+fd78:60a5:5b2e:1::406:1700 via fd78:60a5:5b2e:1::406:d00 dev to1 table 101 metric 1024 pref medium
+fd78:60a5:5b2e:1::406:d00/127 dev to1 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:1::406:1700/127 dev to2 proto kernel metric 256 pref medium
+fd78:60a5:5b2e:1::406:2200/127 dev to4 proto kernel metric 256 pref medium
+fe80::/64 dev to1 proto kernel metric 256 pref medium
+fe80::/64 dev to2 proto kernel metric 256 pref medium
+fe80::/64 dev to4 proto kernel metric 256 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:1::406:d01 dev to1 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:1::406:1701 dev to2 table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:1::406:2200 dev to4 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to1 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to2 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to4 table local proto kernel metric 0 pref medium
+local fe80::2082:c8ff:feab:17ae dev to1 table local proto kernel metric 0 pref medium
+local fe80::b8bc:e9ff:feac:b46c dev to2 table local proto kernel metric 0 pref medium
+local fe80::bcef:fbff:fe66:b25e dev to4 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev to1 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to2 table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev to4 table local proto kernel metric 256 pref medium
+
+=== pc4, IPv6 ===
+$ ip netns exec pc4 ip -6 -br addr
+lo               UNKNOWN        ::1/128 
+to3@if13         UP             fd78:60a5:5b2e:1::406:2201/127 fe80::7c37:36ff:fe95:c88e/64 
+
+$ ip netns exec pc4 ip -6 rule show
+0:	from all lookup local
+32766:	from all lookup main
+
+$ ip netns exec pc4 ip -6 route show table all
+fd78:60a5:5b2e:1::406:2200/127 dev to3 proto kernel metric 256 pref medium
+fe80::/64 dev to3 proto kernel metric 256 pref medium
+default via fd78:60a5:5b2e:1::406:2200 dev to3 metric 1024 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fd78:60a5:5b2e:1::406:2201 dev to3 table local proto kernel metric 0 pref medium
+anycast fe80:: dev to3 table local proto kernel metric 0 pref medium
+local fe80::7c37:36ff:fe95:c88e dev to3 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev to3 table local proto kernel metric 256 pref medium
+

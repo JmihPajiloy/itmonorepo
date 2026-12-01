@@ -1,0 +1,5 @@
+$ ip netns exec pc1 tcpdump --immediate-mode -U -s 0 -n -i to4 -w /evidence/captures/v2-ipv4-14.pcap 'icmp or icmp6'
+tcpdump: listening on to4, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel
