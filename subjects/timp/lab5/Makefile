@@ -1,9 +1,9 @@
-NODE ?= node
+PYTHON ?= python3
 TYPST ?= typst
 
 .PHONY: check report
 check:
-	$(NODE) check.cjs
+	$(PYTHON) check.py
 
 report:
 	$(TYPST) compile --root ../../.. report.typ report.pdf
