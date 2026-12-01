@@ -1,5 +1,5 @@
 #import "@preview/modern-g7-32:0.2.0": abstract, appendix-heading, appendixes, enum-numbering, gost
-#import "/templates/title-page.typ": title-page
+#import "../../title-page.typ": title-page
 // Предполагаем, что скрипт для таблиц лежит в той же папке
 
 #show: gost.with(
@@ -7,11 +7,10 @@
 )
 
 #title-page(
-  "Алгоритмы и структуры данных",
   5,
   [Решение алгебраического уравнения Риккати (CARE) методом POD и неточным методом Ньютона-Клеймана],
   "Головин Семён Андреевич",
-  "Ерофеев Сергей Анатольевич",
+  instructor: "Ерофеев Сергей Анатольевич",
   group: "N3249",
 )
 // Содержание
@@ -183,13 +182,13 @@ $ ε_k = η_k * ||F(X_k)||_F, η_k = min(0.1 * ||F(X_k)||_F, 0.5) $
 = Тестирование алгоритма
 
 #figure(
-  image("figures/ss/success.png", width: 80%), // Замените на реальные пути к скриншотам
+  image("assets/figures/ss/success.png", width: 80%), // Замените на реальные пути к скриншотам
   caption: [Успешное нахождение редуцированного решения и малая невязка CARE],
 )
 
 
 #figure(
-  image("figures/ss/no_file.png", width: 80%),
+  image("assets/figures/ss/no_file.png", width: 80%),
   caption: [Обработка ошибки отсутствия файлов матриц (`A.dat`, `B.dat`)],
 )
 
@@ -205,7 +204,7 @@ $ ε_k = η_k * ||F(X_k)||_F, η_k = min(0.1 * ||F(X_k)||_F, 0.5) $
 
 = ИСХОДНЫЙ КОД АЛГОРИТМА
 
-#let text = read("../main.c")
+#let text = read("../artifacts/main.c")
 #raw(text, block: true, lang: "none")
 
 #pagebreak()
@@ -227,27 +226,27 @@ $ ε_k = η_k * ||F(X_k)||_F, η_k = min(0.1 * ||F(X_k)||_F, 0.5) $
 =
 
 #figure(
-  image("figures/bs/main.png", height: 92%), // Замените на реальные файлы
+  image("assets/figures/bs/main.png", height: 92%), // Замените на реальные файлы
 )
 
 #set page(flipped: true)
 
 #figure(
-  image("figures/bs/pod_lyapunov.png", fit: "contain", width: 100%),
+  image("assets/figures/bs/pod_lyapunov.png", fit: "contain", width: 100%),
 )
 
 #set page(flipped: false)
 
 #figure(
-  image("figures/bs/care.png", fit: "contain", width: 100%),
+  image("assets/figures/bs/care.png", fit: "contain", width: 100%),
 )
 
 #figure(
-  image("figures/bs/matrix_math.png", fit: "contain", width: 100%),
+  image("assets/figures/bs/matrix_math.png", fit: "contain", width: 100%),
 )
 
 #figure(
-  image("figures/bs/hz.png", fit: "contain", width: 100%),
+  image("assets/figures/bs/hz.png", fit: "contain", width: 100%),
 )
 
 
@@ -256,23 +255,23 @@ $ ε_k = η_k * ||F(X_k)||_F, η_k = min(0.1 * ||F(X_k)||_F, 0.5) $
 
 
 #figure(
-  image("figures/ss/6x6.png", fit: "contain", width: 99%),
+  image("assets/figures/ss/6x6.png", fit: "contain", width: 99%),
 )
 
 #figure(
-  image("figures/ss/10x10.png", fit: "contain", width: 100%),
+  image("assets/figures/ss/10x10.png", fit: "contain", width: 100%),
 )
 
 #figure(
-  image("figures/ss/40x40.png", fit: "contain", width: 100%),
+  image("assets/figures/ss/40x40.png", fit: "contain", width: 100%),
 )
 
 #figure(
-  image("figures/ss/60x60.png", fit: "contain", width: 100%),
+  image("assets/figures/ss/60x60.png", fit: "contain", width: 100%),
 )
 
 #set page(flipped: true)
 
 #figure(
-  image("figures/ss/100x100.png", fit: "contain", width: 100%),
+  image("assets/figures/ss/100x100.png", fit: "contain", width: 100%),
 )
