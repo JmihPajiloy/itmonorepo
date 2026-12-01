@@ -95,11 +95,11 @@
 
 ## Где смотреть и что показать
 
-- `../artifacts/diagrams/er.svg` — ER-диаграмма.
-- `../artifacts/sql/01_schema.sql` — таблицы, ключи и ограничения.
-- `../artifacts/sql/02_views.sql` — четыре представления.
-- `../artifacts/sql/03_demo.sql` — демонстрационные данные.
-- `../artifacts/verify.py` — автоматическая проверка.
+- `artifacts/diagrams/er.svg` — ER-диаграмма.
+- `artifacts/sql/01_schema.sql` — таблицы, ключи и ограничения.
+- `artifacts/sql/02_views.sql` — четыре представления.
+- `artifacts/sql/03_demo.sql` — демонстрационные данные.
+- `artifacts/verify.py` — автоматическая проверка.
 
 Команда проверки из корня репозитория:
 
