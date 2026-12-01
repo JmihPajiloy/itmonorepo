@@ -1,8 +1,13 @@
-.PHONY: help check report
+.PHONY: help check report run
 
 help:
-	@printf '%s\n' 'make check SUBJECT=ibbd LAB=lab1' 'make report SUBJECT=ibbd LAB=lab1'
+ifeq ($(strip $(SUBJECT)$(LAB)),)
+	@printf '%s\n' 'make help SUBJECT=ibbd LAB=lab1' 'make check SUBJECT=ibbd LAB=lab1' 'make report SUBJECT=ibbd LAB=lab1' 'make run SUBJECT=timp LAB=lab5'
+else
+	$(if $(and $(SUBJECT),$(LAB)),,$(error Укажите SUBJECT и LAB. См. make help))
+	$(MAKE) -C "subjects/$(SUBJECT)/$(LAB)" $@
+endif
 
-check report:
-	$(if $(and $(SUBJECT),$(LAB)),,$(error Specify SUBJECT and LAB; see make help))
+check report run:
+	$(if $(and $(SUBJECT),$(LAB)),,$(error Укажите SUBJECT и LAB. См. make help))
 	$(MAKE) -C "subjects/$(SUBJECT)/$(LAB)" $@
