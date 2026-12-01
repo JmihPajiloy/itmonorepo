@@ -1,9 +1,9 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/timp-title-page.typ": timp-title-page
+#import "/subjects/timp/title-page.typ": timp-title-page
 
 #show: gost.with(hide-title: true)
 
-#let evidence = json("verification/automated-results.json")
+#let evidence = json("../artifacts/verification/automated-results.json")
 #let verdict(id) = {
   let result = evidence.results.find(test => test.id == id).status
   if result == "PASS" [Пройден] else if result == "FAIL" [Не пройден] else [Ошибка]
@@ -94,7 +94,7 @@
 ) <tab:functional>
 
 #figure(
-  image("verification/filters-active.png", width: 83%),
+  image("../artifacts/verification/filters-active.png", width: 83%),
   caption: [Задача «Сдать отчёт» в фильтре Active до перезагрузки],
 ) <fig:active>
 
@@ -148,7 +148,7 @@
 *Получено.* После перезагрузки остаётся адрес #text("#/active"), интерфейс пуст (см. @fig:reload). При переходе на All задач также нет. В автоматическом прогоне внутренний маркер выбранного фильтра указывал на Active, пока открыта страница с этим маршрутом.
 
 #figure(
-  image("verification/after-reload.png", width: 83%),
+  image("../artifacts/verification/after-reload.png", width: 83%),
   caption: [Пустой список после перезагрузки в T13],
 ) <fig:reload>
 

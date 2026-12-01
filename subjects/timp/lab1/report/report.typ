@@ -1,5 +1,5 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/timp-title-page.typ": timp-title-page
+#import "/subjects/timp/title-page.typ": timp-title-page
 
 #show: gost.with(hide-title: true)
 

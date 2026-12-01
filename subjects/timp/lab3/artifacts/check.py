@@ -178,7 +178,7 @@ def main():
                       "browser_executed": args.browser, "windows_executed": os.name == "nt",
                       "os_open_registration_executed": False, "reboot_executed": False,
                       "network_statistics": stats,
-                      "task_sha256": hashlib.sha256((ROOT / "task.docx").read_bytes()).hexdigest()}
+                      "task_sha256": hashlib.sha256((ROOT.parent / "task" / "task.docx").read_bytes()).hexdigest()}
             result_file = "checks.json" if args.browser else "core-checks.json"
             (OUTPUT / result_file).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
         finally:

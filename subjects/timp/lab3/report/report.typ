@@ -1,10 +1,10 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/timp-title-page.typ": timp-title-page
+#import "/subjects/timp/title-page.typ": timp-title-page
 
 #show: gost.with(hide-title: true)
-#let result = json("verification/checks.json")
-#let stats = json("verification/network-statistics.json")
-#let browser = json("verification/browser-results.json")
+#let result = json("../artifacts/verification/checks.json")
+#let stats = json("../artifacts/verification/network-statistics.json")
+#let browser = json("../artifacts/verification/browser-results.json")
 #assert(result.browser_executed, message: "Сначала выполните check-browser")
 #let node(body) = block(width: 100%, stroke: 0.6pt, inset: 9pt, align(center, body))
 
@@ -159,7 +159,7 @@
 Успешная передача через фактическую форму показана на рисунке @fig:browser. Токен скрыт полем пароля, персональные сведения находятся в свёрнутом блоке предварительного просмотра.
 
 #figure(
-  image("verification/browser.png", width: 100%),
+  image("../artifacts/verification/browser.png", width: 100%),
   caption: [Страница после успешной передачи сведений],
 ) <fig:browser>
 

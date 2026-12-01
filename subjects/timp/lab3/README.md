@@ -1,6 +1,8 @@
 # Лабораторная работа № 3 — защита системной информации и сетевой сбор
 
-[Исходное задание](task.docx) сохранено без изменений. [Отчёт](report.pdf), [исходник Typst](report.typ), [результаты проверки](verification/checks.json).
+[Команды](Makefile) · [Задание](task/) · [Отчёт](report/) · [Решение и результаты](artifacts/) · [Сценарий показа](demo/README.md)
+
+[Исходное задание](task/task.docx) сохранено без изменений. [Отчёт](report/report.pdf), [исходник Typst](report/report.typ), [результаты проверки](artifacts/verification/checks.json).
 
 ## Что сделано
 
@@ -10,31 +12,31 @@
 
 Своя формулировка задания: исследовать защиту системного отчёта и согласованную инвентаризацию клиентов. Установка обозначена как учебное обновление просмотрщика; она не маскируется под обновление чужой программы. Скрытый сбор заменён явным экспортом и подтверждением в браузере. Эти изменения также описаны в отчёте.
 
-Основная проверенная платформа — macOS. Windows-ветка использует настоящий `HKEY_CURRENT_USER\Software\<фамилия>` и ProgID, а `build_windows.ps1` собирает требуемые имена `sys_doc.exe` и `secur.exe` **на Windows**. Windows-сборка и запуск здесь не выполнялись; готовых EXE в этой папке нет.
+Основная проверенная платформа — macOS. Windows-ветка использует настоящий `HKEY_CURRENT_USER\Software\<фамилия>` и ProgID, а `artifacts/build_windows.ps1` собирает требуемые имена `sys_doc.exe` и `secur.exe` **на Windows**. Windows-сборка и запуск здесь не выполнялись; готовых EXE в этой папке нет.
 
 ## Состав
 
 | Файл | Назначение |
 | --- | --- |
-| `sys_doc.py` | Выбор папки, установка, прогресс, сбор, шифрование и подпись |
-| `secur.py` | Проверка подписи и просмотр после ввода пароля, CLI и GUI |
-| `common.py` | Криптография, сбор сведений, хранилище подписи, атрибуты защиты |
-| `open_binding.py` | Приложение macOS с обработчиком Open и регистрация ProgID Windows |
-| `unlock.py` | Снятие атрибутов защиты после проверки подписи и пароля |
-| `client.py` | Экспорт реальных сведений клиента с явным согласием |
-| `collector.py`, `web/` | Страница, сервер сбора и административная статистика |
-| `check.py`, `check_browser.cjs` | Проверки криптографии, защиты, API и четырёх браузерных клиентов |
-| `build_windows.ps1` | Сборка двух EXE через PyInstaller в Windows |
+| `artifacts/sys_doc.py` | Выбор папки, установка, прогресс, сбор, шифрование и подпись |
+| `artifacts/secur.py` | Проверка подписи и просмотр после ввода пароля, CLI и GUI |
+| `artifacts/common.py` | Криптография, сбор сведений, хранилище подписи, атрибуты защиты |
+| `artifacts/open_binding.py` | Приложение macOS с обработчиком Open и регистрация ProgID Windows |
+| `artifacts/unlock.py` | Снятие атрибутов защиты после проверки подписи и пароля |
+| `artifacts/client.py` | Экспорт реальных сведений клиента с явным согласием |
+| `artifacts/collector.py`, `artifacts/web/` | Страница, сервер сбора и административная статистика |
+| `artifacts/check.py`, `artifacts/check_browser.cjs` | Проверки криптографии, защиты, API и четырёх браузерных клиентов |
+| `artifacts/build_windows.ps1` | Сборка двух EXE через PyInstaller в Windows |
 
 ## Зависимости
 
-Для программы: Python 3.9+ и пакеты из `requirements.txt`. Для macOS-приложения нужны штатные `osacompile` и `osascript`; приложение использует тот Python, которым выполнена установка. Не удаляйте и не переносите `.venv`, пока используете установленный просмотрщик. Для отчёта нужны Typst CLI с пакетом `@preview/modern-g7-32:0.2.0` (Typst Gost) и шрифт Times New Roman для титульного листа. Для браузерной проверки дополнительно нужны Node.js 20+, Playwright и Chrome либо Chromium.
+Для программы: Python 3.9+ и пакеты из `artifacts/requirements.txt`. Для macOS-приложения нужны штатные `osacompile` и `osascript`; приложение использует тот Python, которым выполнена установка. Не удаляйте и не переносите `.venv`, пока используете установленный просмотрщик. Для отчёта нужны Typst CLI с пакетом `@preview/modern-g7-32:0.2.0` (Typst Gost) и шрифт Times New Roman для титульного листа. Для браузерной проверки дополнительно нужны Node.js 20+, Playwright и Chrome либо Chromium.
 
 Из корня репозитория:
 
 ```sh
 python3 -m venv subjects/timp/lab3/.venv
-subjects/timp/lab3/.venv/bin/python -m pip install -r subjects/timp/lab3/requirements.txt
+subjects/timp/lab3/.venv/bin/python -m pip install -r subjects/timp/lab3/artifacts/requirements.txt
 make check SUBJECT=timp LAB=lab3
 make report SUBJECT=timp LAB=lab3
 ```
@@ -56,7 +58,7 @@ NODE_PATH="$PWD/.tools/node_modules" BROWSER_CHANNEL=chrome make check-browser
 ```sh
 mkdir -p work
 export TIMP_SYS_HOME="$PWD/work/state"
-.venv/bin/python sys_doc.py --destination "$PWD/work/protected" --create --section Шибаев --no-register-open
+.venv/bin/python artifacts/sys_doc.py --destination "$PWD/work/protected" --create --section Шибаев --no-register-open
 .venv/bin/python work/protected/secur.py work/protected/sys.tat --section Шибаев
 .venv/bin/python work/protected/secur.py work/protected/sys.tat --section НевернаяФамилия
 ```
@@ -80,15 +82,15 @@ export TIMP_SYS_HOME="$PWD/work/state"
 ```sh
 ls -lO work/protected/sys.tat
 # Запись, удаление и переименование файла отклоняются атрибутом uchg.
-.venv/bin/python unlock.py work/protected/sys.tat --section Шибаев
+.venv/bin/python artifacts/unlock.py work/protected/sys.tat --section Шибаев
 ```
 
-`unlock.py` не удаляет данные и не меняет ассоциации. После снятия атрибутов можно намеренно изменить файл для демонстрации отказа подписи. Владельцу macOS также доступен обход `chflags nouchg`; не применяйте его к чужим файлам. Для возврата ассоциации используйте Finder → «Свойства» → «Открывать в программе» или настройки приложений Windows, ориентируясь на сохранённое прежнее значение. Перед удалением учебной установки восстановите нужную ассоциацию.
+`artifacts/unlock.py` не удаляет данные и не меняет ассоциации. После снятия атрибутов можно намеренно изменить файл для демонстрации отказа подписи. Владельцу macOS также доступен обход `chflags nouchg`; не применяйте его к чужим файлам. Для возврата ассоциации используйте Finder → «Свойства» → «Открывать в программе» или настройки приложений Windows, ориентируясь на сохранённое прежнее значение. Перед удалением учебной установки восстановите нужную ассоциацию.
 
 Сборка в PowerShell **на Windows**, из папки лабораторной:
 
 ```powershell
-.\build_windows.ps1
+.\artifacts\build_windows.ps1
 .\dist\sys_doc.exe --destination "$env:USERPROFILE\TimpLab3" --create --section Шибаев
 ```
 
@@ -99,7 +101,7 @@ ls -lO work/protected/sys.tat
 Сервер из папки лабораторной:
 
 ```sh
-.venv/bin/python collector.py --storage "$PWD/work/network-share"
+.venv/bin/python artifacts/collector.py --storage "$PWD/work/network-share"
 ```
 
 Он создаст отдельные `work/collect.token` и `work/admin.token`, затем покажет адрес страницы. Откройте [локальную страницу](http://127.0.0.1:8763/). Введите токен участника, выберите локальный JSON, поставьте флажок согласия и нажмите «Передать сведения». Токен администратора участникам не передаётся.
@@ -107,7 +109,7 @@ ls -lO work/protected/sys.tat
 На каждом клиенте перед открытием страницы:
 
 ```sh
-.venv/bin/python client.py --output client-info.json --consent
+.venv/bin/python artifacts/client.py --output client-info.json --consent
 ```
 
 Без этого файла страница передаёт только строку User-Agent, платформу браузера, язык, часовой пояс, доступное число логических процессоров и приблизительную память, если API поддерживается. Недоступные значения сохраняются как `null`. Username, hostname, модель CPU и точная RAM поступают только из добровольно выбранного файла. MAC-адрес браузер не определяет; папка именуется по IP **TCP-соединения**, а не значению, заявленному клиентом.
@@ -117,7 +119,7 @@ ls -lO work/protected/sys.tat
 Для 3–5 отдельных ПК/ВМ используйте адрес сервера в учебной сети, сертификат, доверенный клиентами, и **заранее смонтированную** сетевую папку:
 
 ```sh
-.venv/bin/python collector.py --bind 0.0.0.0 --port 8763 --cert work/server.crt --key work/server.key --storage /Volumes/LabShare/timp-lab3
+.venv/bin/python artifacts/collector.py --bind 0.0.0.0 --port 8763 --cert work/server.crt --key work/server.key --storage /Volumes/LabShare/timp-lab3
 ```
 
 Windows-пример хранилища: `--storage Z:\timp-lab3`. Программа не подключает сетевой диск сама. Для доступа по сети HTTPS обязателен в серверной CLI; для loopback разрешён HTTP. В отчёте выполненный опыт — четыре отдельных контекста Chrome на **одном физическом компьютере** и loopback-адресе. Подключение SMB/NFS и испытание четырёх независимых ОС не выполнялись.
@@ -138,6 +140,6 @@ PY
 
 ## Проверка и ограничения
 
-`verification/checks.json` фиксирует полный прогон, `verification/core-checks.json` — отдельный запуск основных проверок без браузера. Он не перезаписывает результаты полного опыта, на которых основан отчёт. `verification/browser-results.json` содержит четыре реально созданных браузерных контекста; `verification/network-statistics.json` — их статистику без имён пользователей и компьютера. Исходные персональные записи создаются во временной папке и удаляются после проверки. Снимки страницы оставлены как иллюстрации опыта. Во время теста не меняются ассоциации пользовательской ОС и не используется реальный раздел подписи.
+`artifacts/verification/checks.json` фиксирует полный прогон, `artifacts/verification/core-checks.json` — отдельный запуск основных проверок без браузера. Он не перезаписывает результаты полного опыта, на которых основан отчёт. `artifacts/verification/browser-results.json` содержит четыре реально созданных браузерных контекста; `artifacts/verification/network-statistics.json` — их статистику без имён пользователей и компьютера. Исходные персональные записи создаются во временной папке и удаляются после проверки. Снимки страницы оставлены как иллюстрации опыта. Во время теста не меняются ассоциации пользовательской ОС и не используется реальный раздел подписи.
 
 Подпись обеспечивает обнаружение изменения при сохранённом доверии к коду и открытому ключу; шифрование закрывает просмотр без пароля. Администратор и владелец файлов могут изменить программу, регистрацию, ключи и снять атрибуты. На macOS `uchg` блокирует обычные операции с файлом; на Windows атрибут read-only не равнозначен запрету удаления или изменения ACL. Реализация не является драйвером файлового фильтра. Проверки системной регистрации Open, перезагрузки, Windows и нескольких физических машин не выдаются за выполненные.

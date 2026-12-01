@@ -1,5 +1,5 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/timp-title-page.typ": timp-title-page
+#import "/subjects/timp/title-page.typ": timp-title-page
 
 #show: gost.with(hide-title: true)
 
@@ -88,7 +88,7 @@ python3 app.py
 На рисунке @fig:fixed-encrypt показано шифрование первого встроенного текста. В схеме видны два полных блока и последняя строка из двух символов. Поле результата содержит «ВААБВБАГАБ».
 
 #figure(
-  image("screenshots/fixed-encrypt.png", width: 100%),
+  image("../artifacts/screenshots/fixed-encrypt.png", width: 100%),
   caption: [Шифрование фиксированной перестановкой],
 ) <fig:fixed-encrypt>
 
@@ -97,7 +97,7 @@ python3 app.py
 На рисунке @fig:fixed-decrypt показан результат нажатия кнопки «Проверить обратный ход». Левое поле содержит шифротекст. Справа получен исходный текст «АБВАБГВААБ».
 
 #figure(
-  image("screenshots/fixed-decrypt.png", width: 100%),
+  image("../artifacts/screenshots/fixed-decrypt.png", width: 100%),
   caption: [Дешифрование фиксированной перестановкой],
 ) <fig:fixed-decrypt>
 
@@ -107,7 +107,7 @@ python3 app.py
 На рисунке @fig:table-encrypt показано шифрование строки из 13 различных букв при пяти столбцах. В последней строке таблицы видны три заполненные и две пустые ячейки.
 
 #figure(
-  image("screenshots/table-encrypt.png", width: 100%),
+  image("../artifacts/screenshots/table-encrypt.png", width: 100%),
   caption: [Шифрование простой табличной перестановкой],
 ) <fig:table-encrypt>
 
@@ -116,7 +116,7 @@ python3 app.py
 На рисунке @fig:table-decrypt шифротекст «AFLBGMCHNDIEK» возвращён в поле ввода. При той же ширине таблицы восстановлена строка «ABCDEFGHIKLMN».
 
 #figure(
-  image("screenshots/table-decrypt.png", width: 100%),
+  image("../artifacts/screenshots/table-decrypt.png", width: 100%),
   caption: [Дешифрование простой табличной перестановкой],
 ) <fig:table-decrypt>
 
