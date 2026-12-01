@@ -1,5 +1,5 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/comp-seti-title-page.typ": comp-seti-title-page
+#import "/subjects/comp-seti/title-page.typ": comp-seti-title-page
 
 #show: gost.with(hide-title: true)
 
@@ -57,7 +57,7 @@
 - *Дифференциальный манчестерский код:* переход в середине такта обязателен; нуль создаёт дополнительный переход в начале такта, единица сохраняет начальный уровень.
 
 #figure(
-  image("generated/source-waveforms.svg", width: 100%),
+  image("../artifacts/generated/source-waveforms.svg", width: 100%),
   caption: [Временные диаграммы первых четырёх байт исходного сообщения],
 ) <fig:source-waveforms>
 
@@ -148,7 +148,7 @@ $ (110 - 88) / 88 = 0,25 = 25% $ <eq:redundancy>
 Полезная доля линейной скорости после 4B/5B равна $4/5 = 0,8$, поэтому при линейной скорости 1 Гбит/с полезная скорость составляет 800 Мбит/с. Для сохранения полезной скорости 1 Гбит/с потребовалась бы символьная скорость 1,25 Гбит/с, и все частоты таблицы @tab:4b5b-frequencies следовало бы умножить на 1,25.
 
 #figure(
-  image("generated/4b5b-waveforms.svg", width: 100%),
+  image("../artifacts/generated/4b5b-waveforms.svg", width: 100%),
   caption: [Физическое кодирование первых 32 бит сообщения 4B/5B],
 ) <fig:4b5b-waveforms>
 
@@ -204,7 +204,7 @@ B15=A15⊕B12⊕B10=0⊕1⊕0=1; B16=A16⊕B13⊕B11=0⊕1⊕0=1.
 Шестнадцатеричная запись: *C6 1B 51 42 A4 49 42 8D FE EE 8B*. Обратное соотношение $A_i = B_i xor B_(i-3) xor B_(i-5)$ программно восстановило все 88 исходных бит без расхождений.
 
 #figure(
-  image("generated/scrambled-waveforms.svg", width: 100%),
+  image("../artifacts/generated/scrambled-waveforms.svg", width: 100%),
   caption: [Физическое кодирование первых 32 бит скремблированного сообщения],
 ) <fig:scrambled-waveforms>
 

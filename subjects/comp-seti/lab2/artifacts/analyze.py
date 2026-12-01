@@ -219,7 +219,7 @@ results = {
 if not all(x['passed'] for x in checks):
     raise SystemExit(f'Capture verification failed: see {RUN_ROOT / "verification/check.txt"}')
 
-os.environ.setdefault('MPLCONFIGDIR', str(ROOT / '.venv' / 'matplotlib-cache'))
+os.environ.setdefault('MPLCONFIGDIR', str(ROOT.parent / '.venv' / 'matplotlib-cache'))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

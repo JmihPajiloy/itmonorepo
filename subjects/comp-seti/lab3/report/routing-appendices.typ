@@ -19,7 +19,7 @@
 #let entries(variant, node, family: none) = {
   let node-prefix = "$ ip netns exec pc" + str(node) + " "
   let ip-prefix = if family == none { "ip -" } else { "ip -" + str(family) + " " }
-  read("verification/commands-v" + str(variant) + ".txt").split("\n")
+  read("../artifacts/verification/commands-v" + str(variant) + ".txt").split("\n")
     .filter(line => line.starts-with(node-prefix + ip-prefix)
       and (line.contains(" route add ") or line.contains(" rule add ")))
     .map(line => wrap-command(line.slice(node-prefix.len())))

@@ -141,7 +141,7 @@ $ N = ceil((S + 8) / 1480). $ <eq:fragmentation>
   caption: [Наблюдаемая зависимость фрагментации от размера Echo Request],
 ) <tab:fragmentation>
 
-#figure(image("generated/fragmentation.svg", width: 100%), caption: [Число IPv4-пакетов для одного Echo Request при MTU 1500 байт]) <fig:fragmentation>
+#figure(image("../artifacts/generated/fragmentation.svg", width: 100%), caption: [Число IPv4-пакетов для одного Echo Request при MTU 1500 байт]) <fig:fragmentation>
 
 Для $S$ = 2000 байт кадры 11 и 12 имеют общий Identification 0x8b13 и длины IPv4 1500 и 548 байт. У первого фрагмента MF=1 и смещение 0; у последнего MF=0 и смещение 185, то есть 185 × 8 = 1480 байт. Суммарная нагрузка равна 1480 + 528 = 2008 байт. После вычитания заголовка Echo остаются заданные 2000 байт. На рисунке @fig:icmp-blocks показано разбиение этого запроса по реально захваченным полям.
 
@@ -163,14 +163,14 @@ $ N = ceil((S + 8) / 1480). $ <eq:fragmentation>
 Поля первого и последнего фрагментов в Wireshark сопоставлены на рисунках @fig:ping и @fig:ping-last. GUI показывает смещение последнего фрагмента сразу в байтах — 1480, тогда как поле TShark ip.frag_offset содержит исходное значение 185 в восьмибайтовых единицах. Это два представления одного и того же смещения.
 
 #figure(
-  image("screenshots/wireshark-ping.jpg", width: 100%),
+  image("../artifacts/screenshots/wireshark-ping.jpg", width: 100%),
   caption: [Первый IPv4-фрагмент запроса: кадр 11, Identification 0x8b13],
 ) <fig:ping>
 
 В кадре 12 на рисунке @fig:ping-last флаг More Fragments снят. Совпадение Identification с первым фрагментом и ненулевой Fragment Offset подтверждают принадлежность к тому же запросу и положение в его конце.
 
 #figure(
-  image("screenshots/wireshark-ping-last.jpg", width: 100%),
+  image("../artifacts/screenshots/wireshark-ping-last.jpg", width: 100%),
   caption: [Последний IPv4-фрагмент запроса: кадр 12, смещение 1480 байт],
 ) <fig:ping-last>
 
@@ -219,7 +219,7 @@ traceroute -n -q 1 -w 1 -m 5 \
 
 На рисунке @fig:traceroute отобраны ответы двух маршрутизаторов и конечного узла. В кадре 2 раскрыты внешний ICMP Time Exceeded с Type=11, Code=0 и вложенная исходная Echo-проба с Type=8. Это позволяет отличить ошибку доставки от самого проверочного запроса.
 
-#figure(image("screenshots/wireshark-traceroute.jpg", width: 100%), caption: [ICMP-ответы маршрутизаторов и назначения в Wireshark]) <fig:traceroute>
+#figure(image("../artifacts/screenshots/wireshark-traceroute.jpg", width: 100%), caption: [ICMP-ответы маршрутизаторов и назначения в Wireshark]) <fig:traceroute>
 
 Каждый маршрутизатор уменьшает TTL. При исчерпании значения пакет не передаётся дальше, а источнику возвращается ICMP Time Exceeded. Постепенное увеличение начального TTL даёт ответы от последовательно более удалённых узлов. В конечном узле ICMP-вариант получает Echo Reply; UDP-вариант получает Destination Unreachable, Port Unreachable, поскольку целевой UDP-порт не обслуживается @rfc792.
 
@@ -283,7 +283,7 @@ curl --noproxy '*' \
 
 Развёрнутый запрос кадра 19 показан на рисунке @fig:http. Поле If-Modified-Since содержит дату версии файла; анализатор связывает этот запрос с ответом в кадре 21.
 
-#figure(image("screenshots/wireshark-http.jpg", width: 100%), caption: [Условный HTTP GET с полем If-Modified-Since в Wireshark]) <fig:http>
+#figure(image("../artifacts/screenshots/wireshark-http.jpg", width: 100%), caption: [Условный HTTP GET с полем If-Modified-Since в Wireshark]) <fig:http>
 
 Фильтр «http» показывает прикладные сообщения; «tcp.port == 8000» позволяет также проследить установку, подтверждения и завершение TCP-соединений. На открытом HTTP заголовки читаемы в Wireshark. У HTTPS без ключей расшифрования наблюдаются TCP и TLS, но текст GET и содержимое личного кабинета недоступны.
 
@@ -291,7 +291,7 @@ curl --noproxy '*' \
 
 === DNS-запрос браузера после очистки кэша
 
-4 ноября 2026 года выполнен отдельный браузерный DNS-опыт. Системный кэш macOS очищен командой dscacheutil -flushcache (код завершения 0); в Chrome использована команда Clear host cache, затем корень ИСУ открыт в новом окне инкогнито. Условия сохранены в verification/browser-dns.json. На интерфейсе utun4 записан обмен с резолвером 172.19.0.2; в итоговой трассе оставлены только пакеты имени isu.ifmo.ru.
+4 ноября 2026 года выполнен отдельный браузерный DNS-опыт. Системный кэш macOS очищен командой dscacheutil -flushcache (код завершения 0); в Chrome использована команда Clear host cache, затем корень ИСУ открыт в новом окне инкогнито. Условия сохранены в artifacts/verification/browser-dns.json. На интерфейсе utun4 записан обмен с резолвером 172.19.0.2; в итоговой трассе оставлены только пакеты имени isu.ifmo.ru.
 
 В browser-dns-isu.pcap находятся два пакета: A-запрос и соответствующий ответ с адресом 77.234.212.21. Совпадение Transaction ID и типа вопроса проверяется анализатором. Это самостоятельная запись браузерного опыта, отличная от внешних запусков nslookup. Поле Question указывает имя сайта, а адрес назначения IPv4 принадлежит резолверу. Отдельная загрузка изображений не исследовалась.
 
@@ -346,7 +346,7 @@ nslookup -type=NS shibaev.test 172.28.22.10
 
 На рисунке @fig:dns раскрыт A-ответ внешнего резолвера из кадра 2 этой трассы. В Answers указаны имя isu.ifmo.ru, тип A, класс IN и адрес 77.234.212.21.
 
-#figure(image("screenshots/wireshark-dns.jpg", width: 100%), caption: [Разрешение имени ИСУ в IPv4-адрес: внешний DNS-ответ]) <fig:dns>
+#figure(image("../artifacts/screenshots/wireshark-dns.jpg", width: 100%), caption: [Разрешение имени ИСУ в IPv4-адрес: внешний DNS-ответ]) <fig:dns>
 
 == Анализ ARP
 
@@ -376,7 +376,7 @@ ip neigh flush dev eth0
 
 Эти поля раскрыты в запросе кадра 2 на рисунке @fig:arp: искомый Target IP равен 172.28.20.254, а Target MAC пока заполнен нулями. Адрес получателя самого Ethernet-кадра при этом широковещательный.
 
-#figure(image("screenshots/wireshark-arp.jpg", width: 100%), caption: [Поля ARP-запроса MAC-адреса ближайшего маршрутизатора]) <fig:arp>
+#figure(image("../artifacts/screenshots/wireshark-arp.jpg", width: 100%), caption: [Поля ARP-запроса MAC-адреса ближайшего маршрутизатора]) <fig:arp>
 
 == Анализ FTP
 
@@ -410,7 +410,7 @@ $ p = 117 times 256 + 53 = 30005. $ <eq:pasv>
 
 Ответ 227 с аргументами пассивного режима показан на рисунке @fig:ftp. В списке рядом отобраны пакет с содержимым файла и сообщение о завершении передачи.
 
-#figure(image("screenshots/wireshark-ftp.jpg", width: 100%), caption: [Ответ PASV, информационный пакет и завершение передачи FTP]) <fig:ftp>
+#figure(image("../artifacts/screenshots/wireshark-ftp.jpg", width: 100%), caption: [Ответ PASV, информационный пакет и завершение передачи FTP]) <fig:ftp>
 
 === Содержание FTP-DATA
 
@@ -426,7 +426,7 @@ DHCP-опыт выполнен в отдельном контейнере кли
 
 В первом цикле логические фазы соответствуют кадрам 1, 6, 7 и 9. В захвате также присутствуют повторные Discover (кадр 2) и Request (кадр 8); они не означают дополнительных фаз выдачи адреса. На рисунке @fig:dhcp-dora показаны измеренные времена первой последовательности. Отсчёт ведётся от первого Discover. Направление стрелки задаёт направление сообщения, а подпись — UDP-порты.
 
-#figure(image("generated/dhcp-dora.svg", width: 100%), caption: [Последовательность первой выдачи адреса DHCP]) <fig:dhcp-dora>
+#figure(image("../artifacts/generated/dhcp-dora.svg", width: 100%), caption: [Последовательность первой выдачи адреса DHCP]) <fig:dhcp-dora>
 
 Discover предназначен для поиска серверов. Request в состоянии выбора подтверждает, какое предложение выбрано: в нём присутствуют запрошенный адрес и идентификатор сервера. Offer предлагает параметры, ACK подтверждает их назначение. Общий формат наследует BOOTP и дополняется DHCP-опциями, среди которых тип сообщения и идентификатор сервера @rfc2131.
 
@@ -440,7 +440,7 @@ Discover предназначен для поиска серверов. Request 
 
 В нём совпадают Transaction ID первой последовательности и адрес клиента 172.28.23.101 в поле Your (client) IP address. UDP-порты равны 67 → 68.
 
-#figure(image("screenshots/wireshark-dhcp.jpg", width: 100%), caption: [DHCP ACK первой выдачи адреса 172.28.23.101]) <fig:dhcp>
+#figure(image("../artifacts/screenshots/wireshark-dhcp.jpg", width: 100%), caption: [DHCP ACK первой выдачи адреса 172.28.23.101]) <fig:dhcp>
 
 === Фильтрация DHCP
 

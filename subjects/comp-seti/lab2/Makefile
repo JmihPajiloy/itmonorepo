@@ -2,23 +2,33 @@ PYTHON ?= .venv/bin/python
 TYPST ?= typst
 RUN ?= verification/runs/new-run
 
-.PHONY: setup experiments check check-stand report stop
+.PHONY: help setup experiments check check-stand report stop
+
+help:
+	@printf '%s\n' \
+	  'make setup — установить зависимости или собрать образ стенда' \
+	  'make experiments — выполнить опыты в новый каталог RUN' \
+	  'make check — проверить сохранённые трассы, результаты в artifacts/generated/' \
+	  'make check-stand — проверить трассы стенда из каталога RUN' \
+	  'make report — собрать report/report.pdf' \
+	  'make stop — остановить стенд'
+
 setup:
 	python3 -m venv .venv
-	.venv/bin/python -m pip install -r requirements.txt
+	.venv/bin/python -m pip install -r artifacts/requirements.txt
 
 experiments:
-	$(PYTHON) run_stand.py --output-root "$(RUN)"
+	$(PYTHON) artifacts/run_stand.py --output-root "$(RUN)"
 
 check:
-	$(PYTHON) analyze.py
-	$(PYTHON) analyze_media.py
+	$(PYTHON) artifacts/analyze.py
+	$(PYTHON) artifacts/analyze_media.py
 
 check-stand:
-	$(PYTHON) analyze.py --run-root "$(RUN)" --stand-only
+	$(PYTHON) artifacts/analyze.py --run-root "$(RUN)" --stand-only
 
 report: check
-	$(TYPST) compile --root ../../.. report.typ report.pdf
+	$(TYPST) compile --root ../../.. report/report.typ report/report.pdf
 
 stop:
-	docker compose stop
+	docker compose -f artifacts/compose.yaml stop

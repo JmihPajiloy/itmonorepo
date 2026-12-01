@@ -1,13 +1,13 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/comp-seti-title-page.typ": comp-seti-title-page
+#import "/subjects/comp-seti/title-page.typ": comp-seti-title-page
 
 #set document(title: "Основы администрирования маршрутизируемых компьютерных сетей",
   author: "Шибаев Иван Дмитриевич")
 #show: gost.with(hide-title: true)
 
-#let plan = json("generated/plan.json")
-#let evidence = json("verification/results.json")
-#let traceroutes = json("verification/traceroute.json")
+#let plan = json("../artifacts/generated/plan.json")
+#let evidence = json("../artifacts/verification/results.json")
+#let traceroutes = json("../artifacts/verification/traceroute.json")
 #let addresses(key) = plan.at(key).map(row => (
   (row.at(0), row.at(1), row.at(3), row.at(5)),
   ("", row.at(2), row.at(4), row.at(6)),
@@ -99,7 +99,7 @@ VirtualBox из методички. Все опыты выполняются с�
 fe80::/64 приведены в сохранённых выводах «ip -6 addr».
 
 #figure(
-  image("generated/topology-1.svg", width: 88%),
+  image("../artifacts/generated/topology-1.svg", width: 88%),
   caption: [Топология общей части и варианта 1],
 ) <fig:topo1>
 
@@ -249,12 +249,12 @@ fd78:60a5:5b2e:1::406:d01. Он тоже принадлежит ПК3, на эт
 К13 в опыте IPv6 соответствует файлу «v1-ipv6-13.pcap».
 
 #figure(
-  image("generated/v1-ipv4.png", width: 100%),
+  image("../artifacts/generated/v1-ipv4.png", width: 100%),
   caption: [Разбор захватов IPv4 варианта 1 по каналам и кадрам],
 ) <fig:v1-ipv4>
 
 #figure(
-  image("generated/v1-ipv6.png", width: 100%),
+  image("../artifacts/generated/v1-ipv6.png", width: 100%),
   caption: [Разбор захватов IPv6 варианта 1 по каналам и кадрам],
 ) <fig:v1-ipv6>
 
@@ -269,7 +269,7 @@ fd78:60a5:5b2e:1::406:d01. Он тоже принадлежит ПК3, на эт
 При запуске ping параметр «-I» фиксирует адрес lo источника.
 
 #figure(
-  image("generated/topology-6.svg", width: 89%),
+  image("../artifacts/generated/topology-6.svg", width: 89%),
   caption: [Полносвязная топология варианта 6],
 ) <fig:topo6>
 
@@ -363,12 +363,12 @@ IPv4 с ПК3. Например, для ПК3 → ПК1 адрес 4.6.34.1 пр
 с сопоставлением кадров для 24 обменов сохранены в «results.json».
 
 #figure(
-  image("generated/v2-ipv4.png", width: 100%),
+  image("../artifacts/generated/v2-ipv4.png", width: 100%),
   caption: [Пути запросов и ответов от ПК3 по захватам IPv4],
 ) <fig:v2-ipv4>
 
 #figure(
-  image("generated/v2-ipv6.png", width: 100%),
+  image("../artifacts/generated/v2-ipv6.png", width: 100%),
   caption: [Пути запросов и ответов от ПК3 по захватам IPv6],
 ) <fig:v2-ipv6>
 

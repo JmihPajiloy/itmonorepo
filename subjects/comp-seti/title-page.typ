@@ -1,4 +1,4 @@
-#import "itmo-signed-title-page.typ": itmo-signed-title-page
+#import "../../templates/itmo-signed-title-page.typ": itmo-signed-title-page
 
 #let comp-seti-title-page(
   number,

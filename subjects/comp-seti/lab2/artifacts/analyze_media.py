@@ -220,7 +220,7 @@ with (OUT / 'media-audio-streams.csv').open('w', newline='') as stream:
     writer.writeheader()
     writer.writerows(audio_streams)
 
-os.environ.setdefault('MPLCONFIGDIR', str(ROOT / '.venv/matplotlib-cache'))
+os.environ.setdefault('MPLCONFIGDIR', str(ROOT.parent / '.venv/matplotlib-cache'))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

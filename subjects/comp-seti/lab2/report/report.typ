@@ -1,5 +1,5 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/comp-seti-title-page.typ": comp-seti-title-page
+#import "/subjects/comp-seti/title-page.typ": comp-seti-title-page
 
 #show: gost.with(hide-title: true)
 
