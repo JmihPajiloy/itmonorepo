@@ -1,11 +1,15 @@
 PYTHON ?= python3
 TYPST ?= typst
 
-.PHONY: check report
+.PHONY: help check report
+
+help:
+	@printf '%s\n' \
+	  'make check — сверить сохранённые журналы и иллюстрации' \
+	  'make report — собрать report/report.pdf'
 
 check:
-	$(PYTHON) verify.py
+	$(PYTHON) artifacts/verify.py
 
 report: check
-	$(TYPST) compile --root ../../.. report.typ report.pdf
-
+	$(TYPST) compile --root ../../.. report/report.typ report/report.pdf

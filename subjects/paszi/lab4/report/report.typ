@@ -1,5 +1,5 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/title-page.typ": title-page
+#import "../../title-page.typ": title-page
 
 #show: gost.with(hide-title: true, text-size: (default: 14pt, small: 14pt))
 #set text(font: "Times New Roman", size: 14pt)
@@ -9,17 +9,15 @@
 #show figure: set block(breakable: false)
 #show figure.where(kind: table): it => block(breakable: false, it)
 #show table.cell: set par(justify: false)
-#let results = json("verification/summary.json")
-#let ui = json("verification/ui.json")
-#let shot(file, caption, width: 100%) = figure(image("screenshots/" + file, width: width), caption: caption)
+#let results = json("../artifacts/verification/summary.json")
+#let ui = json("../artifacts/verification/ui.json")
+#let shot(file, caption, width: 100%) = figure(image("../artifacts/screenshots/" + file, width: width), caption: caption)
 
 #set par(justify: false)
 #title-page(
-  "Программно-аппаратные средства защиты информации",
   "4",
   "Регистрация пользователя и модели разграничения доступа. Вариант 2",
   "Шибаев Иван Дмитриевич",
-  none,
   group: "N3352",
   coauthors: ("Малышев Григорий Игоревич",),
   footer: align(center)[Санкт-Петербург #linebreak() 2026],
@@ -40,7 +38,7 @@
 
 Состав сервисов показан на рисунке @fig:architecture. Frontend написан на React и TypeScript с компонентами shadcn/ui. Маршруты «/register», «/login» и «/workspace» определены в App.tsx. Корневой адрес перенаправляет на регистрацию. Компонент RequireAuth проверяет сеанс при открытии рабочей страницы. Vite собирает статические файлы, которые Nginx передаёт браузеру. Запросы с префиксом «/api» Nginx перенаправляет в FastAPI. Backend использует SQLAlchemy и драйвер psycopg для обращения к PostgreSQL.
 
-#figure(image("diagrams/architecture.svg", width: 100%), caption: [Взаимодействие сервисов Docker Compose]) <fig:architecture>
+#figure(image("../artifacts/diagrams/architecture.svg", width: 100%), caption: [Взаимодействие сервисов Docker Compose]) <fig:architecture>
 
 Для frontend и backend подготовлены отдельные Dockerfile. PostgreSQL использует именованный том, поэтому остановка и повторный запуск контейнеров сохраняют данные. На хост опубликован только адрес 127.0.0.1:8084. Порты backend и БД доступны внутри сети Compose.
 
@@ -96,7 +94,7 @@
 - ARGON2_PARALLELISM — 4;
 - длина соли — 16 байт, длина хэша — 32 байта.
 
-Настройки времени, памяти и параллелизма вынесены в окружение. HASH_SCHEME допускает только значение «argon2id». Тест проверяет префикс и параметры сохранённого хэша, успешную проверку исходного пароля и различие хэшей одинаковых паролей двух пользователей благодаря отдельным солям. Сведения о формате хэшей из работающей БД сохранены в файле «verification/database.txt» без открытых паролей.
+Настройки времени, памяти и параллелизма вынесены в окружение. HASH_SCHEME допускает только значение «argon2id». Тест проверяет префикс и параметры сохранённого хэша, успешную проверку исходного пароля и различие хэшей одинаковых паролей двух пользователей благодаря отдельным солям. Сведения о формате хэшей из работающей БД сохранены в файле «artifacts/verification/database.txt» без открытых паролей.
 
 == Вход и определение пользователя
 
@@ -132,8 +130,8 @@ POST «/api/auth/logout» отзывает сеанс в PostgreSQL и удал�
 
 #figure(
   stack(dir: ttb, spacing: 4mm,
-    image("screenshots/15-denied-notice.png", width: 145mm),
-    image("screenshots/16-denied-detail.png", width: 145mm),
+    image("../artifacts/screenshots/15-denied-notice.png", width: 145mm),
+    image("../artifacts/screenshots/16-denied-detail.png", width: 145mm),
   ), caption: [Отказ в чтении пользователю без назначенных прав],
 ) <fig:denied>
 

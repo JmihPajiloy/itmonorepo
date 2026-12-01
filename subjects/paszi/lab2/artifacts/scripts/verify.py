@@ -4,7 +4,8 @@ import hashlib
 import json
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+SCREENSHOTS = ROOT / 'report' / 'assets' / 'screenshots'
 
 def require(condition, message):
     if not condition:
@@ -14,17 +15,17 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
-    manifest = json.loads((ROOT / 'screenshots/sources.json').read_text())
+    manifest = json.loads((SCREENSHOTS / 'sources.json').read_text())
     for entry in manifest['sources']:
-        path = ROOT / entry['file']
+        path = ROOT / 'task' / entry['file']
         require(path.is_file(), f'Нет источника: {path}')
         require(digest(path) == entry['sha256'], f'Исходный PDF изменился: {path.name}')
     images = {x['file']: x for x in manifest['images']}
     for name, entry in images.items():
-        path = ROOT / 'screenshots' / name
+        path = SCREENSHOTS / name
         require(path.is_file(), f'Нет иллюстрации: {name}')
         require(digest(path) == entry['sha256'], f'Изображение изменилось: {name}')
-    report = (ROOT / 'report.typ').read_text()
+    report = (ROOT / 'report' / 'report.typ').read_text()
     used = re.findall(r'#shot\("([^"]+)"', report)
     for name in used:
         require(name in images, f'Нет происхождения иллюстрации: {name}')
@@ -34,7 +35,7 @@ def main():
         require('@' + label in report, f'Нет ссылки на {label}')
     for label in re.findall(r'@((?:fig|tab):[\w-]+)', report):
         require(label in labels, f'Не определена метка {label}')
-    bibliography = (ROOT / 'references.bib').read_text()
+    bibliography = (ROOT / 'report' / 'references.bib').read_text()
     for key in re.findall(r'@\w+\{([^,]+),', bibliography):
         require('@' + key in report, f'Нет ссылки на источник {key}')
     require('= Dallas Lock' in report and '= Secret Net' in report, 'Отсутствует часть работы')

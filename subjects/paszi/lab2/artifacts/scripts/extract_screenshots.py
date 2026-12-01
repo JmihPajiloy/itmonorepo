@@ -4,20 +4,20 @@ import hashlib
 import json
 import pymupdf
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCES = [('report.example.pdf', 'example'), ('task.pdf', 'task')]
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 def main():
-    output = ROOT / 'screenshots'
+    output = ROOT / 'report' / 'assets' / 'screenshots'
     output.mkdir(exist_ok=True)
     items = []
     sources = []
     for source, prefix in SOURCES:
-        document = pymupdf.open(ROOT / source)
-        sources.append(dict(file=source, sha256=sha256((ROOT / source).read_bytes())))
+        document = pymupdf.open(ROOT / 'task' / source)
+        sources.append(dict(file=source, sha256=sha256((ROOT / 'task' / source).read_bytes())))
         for page_number, page in enumerate(document, 1):
             for index, info in enumerate(page.get_image_info(xrefs=True), 1):
                 if min(info['width'], info['height']) < 100:

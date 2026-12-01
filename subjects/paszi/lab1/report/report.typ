@@ -1,5 +1,4 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/title-page.typ": title-page
 
 #show: gost.with(hide-title: true)
 #[
@@ -48,7 +47,7 @@
 Фактический вывод команд определения версии ОС, ядра, среды виртуализации и сетевого адреса показан на рисунке @fig:terminal-system.
 
 #figure(
-  image("screenshots/01-system.png", width: 100%),
+  image("../artifacts/screenshots/01-system.png", width: 100%),
   caption: [Определение версии ОС, ядра и среды виртуализации в терминале Parrot OS],
 ) <fig:terminal-system>
 
@@ -193,7 +192,7 @@ AppArmor в Parrot OS штатно загружен и ограничивает 
 Вывод проверки ACL, расширенного атрибута и разграничения чтения приведён на рисунке @fig:terminal-access. Читатель получает содержимое файла, а постороннему субъекту ядро возвращает отказ в доступе.
 
 #figure(
-  image("screenshots/02-access.png", width: 100%),
+  image("../artifacts/screenshots/02-access.png", width: 100%),
   caption: [Проверка ACL, учебной метки и отказа постороннему субъекту],
 ) <fig:terminal-access>
 
@@ -212,7 +211,7 @@ OpenSSH настроен на вход только по открытому кл
 Состояние служб, итоговые параметры OpenSSH и входная цепочка nftables показаны на рисунке @fig:terminal-network.
 
 #figure(
-  image("screenshots/03-services-network.png", width: 100%),
+  image("../artifacts/screenshots/03-services-network.png", width: 100%),
   caption: [Проверка активных служб, параметров OpenSSH и правил nftables],
 ) <fig:terminal-network>
 
@@ -257,11 +256,11 @@ ALL IMPLEMENTED CHECKS PASSED
 Фрагмент фактической проверки правил аудита, базы AIDE, резервных копий и общего результата представлен на рисунке @fig:terminal-integrity.
 
 #figure(
-  image("screenshots/04-audit-integrity.png", width: 100%),
+  image("../artifacts/screenshots/04-audit-integrity.png", width: 100%),
   caption: [Правила аудита, контроль AIDE и совпадение резервных копий],
 ) <fig:terminal-integrity>
 
-Исходное состояние сохранено в «verification/baseline.txt», полный вывод успешной проверки — в «verification/result.txt». Локальная команда проверки отчёта дополнительно контролирует наличие ключевых подтверждений и ссылок на источники.
+Исходное состояние сохранено в «artifacts/verification/baseline.txt», полный вывод успешной проверки — в «artifacts/verification/result.txt». Локальная команда проверки отчёта дополнительно контролирует наличие ключевых подтверждений и ссылок на источники.
 
 = Оценка соответствия
 

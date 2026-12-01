@@ -6,7 +6,7 @@ import json
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
-assert sha256((root / "task.pdf").read_bytes()).hexdigest() == "f33b16ce50f67c11b974c0ae5f50114a3bd3761b9c72836a468025e0c513d757", "Изменилось исходное задание"
+assert sha256((root.parent / "task" / "task.pdf").read_bytes()).hexdigest() == "f33b16ce50f67c11b974c0ae5f50114a3bd3761b9c72836a468025e0c513d757", "Изменилось исходное задание"
 suites = ET.parse(root / "verification/pytest.xml").getroot()
 cases = suites.findall(".//testcase")
 assert len(cases) >= 5 and not suites.findall(".//failure") and not suites.findall(".//error")
@@ -35,7 +35,7 @@ for file in sorted((root / "screenshots").iterdir()):
 assert len(shots) == 16 and "11-git-branch.jpg" in shots
 result = {
     "checked_at": datetime.now(timezone.utc).isoformat(),
-    "task_sha256": sha256((root / "task.pdf").read_bytes()).hexdigest(),
+    "task_sha256": sha256((root.parent / "task" / "task.pdf").read_bytes()).hexdigest(),
     "pytest_passed": len(cases), "pytest_failed": 0,
     "ui_checks_passed": len(ui["checks"]), "ui_executed_at": ui["executed_at"],
     "screenshots_sha256": shots,

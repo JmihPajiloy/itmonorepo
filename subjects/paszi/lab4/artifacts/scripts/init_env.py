@@ -8,7 +8,7 @@ content = (root / ".env.example").read_text()
 content = content.replace("replace-with-random-password", secrets.token_hex(24))
 content = content.replace("replace-with-a-random-key-at-least-32-characters", secrets.token_hex(32))
 try:
-    descriptor = os.open(root / ".env", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    descriptor = os.open(root.parent / ".env", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
 except FileExistsError:
     print(".env уже существует; сохранён без изменений")
 else:

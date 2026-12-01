@@ -2,13 +2,19 @@ PYTHON ?= python3
 TYPST ?= typst
 EXTRACT_PYTHON ?= .venv/bin/python
 
-.PHONY: check report screenshots
+.PHONY: help check report screenshots
+
+help:
+	@printf '%s\n' \
+	  'make check — сверить PDF, иллюстрации и внутренние ссылки' \
+	  'make report — собрать report/report.pdf' \
+	  'make screenshots — подготовить иллюстрации для отчёта'
 
 check:
-	$(PYTHON) scripts/verify.py
+	$(PYTHON) artifacts/scripts/verify.py
 
 report: check
-	$(TYPST) compile --root ../../.. report.typ report.pdf
+	$(TYPST) compile --root ../../.. report/report.typ report/report.pdf
 
 screenshots:
-	$(EXTRACT_PYTHON) scripts/extract_screenshots.py
+	$(EXTRACT_PYTHON) artifacts/scripts/extract_screenshots.py

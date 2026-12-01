@@ -1,11 +1,10 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/title-page.typ": title-page
 
 #show: gost.with(hide-title: true)
 #show figure: set block(breakable: false)
 #show table.cell: set par(justify: false)
 #let shot(file, caption, width: 100%) = figure(
-  image("screenshots/" + file, width: width), caption: caption,
+  image("assets/screenshots/" + file, width: width), caption: caption,
 )
 #[
   #set page(margin: 0mm)

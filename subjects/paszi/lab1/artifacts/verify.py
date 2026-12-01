@@ -44,7 +44,7 @@ require(
     ],
 )
 require(
-    "report.typ",
+    "../report/report.typ",
     [
         '#bibliography("references.bib")',
         "@fstec-1992",

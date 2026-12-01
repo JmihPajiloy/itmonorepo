@@ -2,15 +2,18 @@
 # Запуск из любой папки. Приложение и БД работают в Docker.
 set -eu
 
-LAB_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+LAB_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$LAB_DIR"
+compose() {
+    docker compose --env-file "$LAB_DIR/.env" -f "$LAB_DIR/artifacts/docker-compose.yml" "$@"
+}
 OPEN_BROWSER=1
 STOP=0
 
 usage() {
     printf '%s\n' \
-        'Запуск: ./start.sh [--no-browser]' \
-        'Остановка с сохранением данных: ./start.sh --stop'
+        'Запуск: ./artifacts/start.sh [--no-browser]' \
+        'Остановка с сохранением данных: ./artifacts/start.sh --stop'
 }
 
 for argument in "$@"; do
@@ -47,7 +50,7 @@ if [ "$STOP" -eq 1 ]; then
     elif ! docker info >/dev/null 2>&1; then
         printf '%s\n' 'Docker сейчас не запущен.'
     else
-        docker compose down
+        compose down
         printf '\n%s\n' 'Лабораторная остановлена. Пользователи и документы сохранены.'
     fi
     exit 0
@@ -84,17 +87,17 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 printf '\n%s\n' 'ПАСЗИ · лабораторная 4 · вариант 2'
-python3 scripts/init_env.py
+python3 artifacts/scripts/init_env.py
 printf '\n%s\n' 'Собираю и запускаю приложение. Первый запуск может занять несколько минут.'
-if ! docker compose up --build -d --wait --wait-timeout 180; then
+if ! compose up --build -d --wait --wait-timeout 180; then
     printf '\n%s\n' \
         'Запуск не завершён. Сообщение Docker находится выше.' \
-        'Для просмотра журнала из папки лабораторной: docker compose logs backend frontend' >&2
+        'Для просмотра журнала из папки лабораторной: make logs' >&2
     exit 1
 fi
 
 # Используем фактически опубликованный адрес, в том числе при изменённом FRONTEND_PORT.
-APP_ADDRESS=$(docker compose port frontend 80)
+APP_ADDRESS=$(compose port frontend 80)
 APP_URL="http://$APP_ADDRESS/register"
 python3 - "http://$APP_ADDRESS/api/health" <<'PY'
 import json
@@ -112,14 +115,14 @@ for attempt in range(30):
         pass
     time.sleep(1)
 else:
-    sys.exit("Контейнеры запущены, но приложение не ответило. Выполните docker compose logs backend frontend.")
+    sys.exit("Контейнеры запущены, но приложение не ответило. Выполните make logs.")
 PY
 
 printf '\nГотово! Откройте: %s\n' "$APP_URL"
 printf '%s\n' \
     'Зарегистрируйтесь или войдите в существующую учётную запись.' \
     'Окно терминала можно закрыть: приложение продолжит работать.' \
-    'Для остановки запустите stop.command или ./start.sh --stop.'
+    'Для остановки запустите stop.command или ./artifacts/start.sh --stop.'
 
 if [ "$OPEN_BROWSER" -eq 1 ]; then
     case "$(uname -s)" in
