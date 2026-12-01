@@ -51,7 +51,7 @@ EDGES = [
 
 
 def check():
-    report = (ROOT / "report.typ").read_text(encoding="utf-8")
+    report = (ROOT.parent / "report" / "report.typ").read_text(encoding="utf-8")
     assert len(NODES) >= 10
     assert list(NODES) == [f"S{i}" for i in range(1, len(NODES) + 1)]
     assert list(RELATIONS) == [f"R{i}" for i in range(1, len(RELATIONS) + 1)]
@@ -60,7 +60,7 @@ def check():
                for s, r, t, *_ in EDGES)
     counts = Counter(r for _, r, _, *_ in EDGES)
     assert sum(n >= 2 for n in counts.values()) >= 3
-    assert report.index("= Опубликованный текст") < report.index('image("network.svg"') < report.index("== Суждения отношения")
+    assert report.index("= Опубликованный текст") < report.index('image("../artifacts/network.svg"') < report.index("== Суждения отношения")
     assert report.count("Я тебя съем") == 2
     assert report.count("Я тебе песенку спою") == 2
     assert report.count("Я у дедушки ушел") == 2

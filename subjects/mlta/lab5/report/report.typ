@@ -1,5 +1,5 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/mlta-title-page.typ": mlta-title-page
+#import "/subjects/mlta/title-page.typ": mlta-title-page
 
 #set document(
   title: "Практическая работа № 5. Конъюнктивные нормальные формы",
@@ -77,7 +77,7 @@ $ F_3 ≡ ¬p ∧ (¬q ∨ ¬r). $ <eq:reduced>
 
 Перебор дизъюнктов подтвердил, что $¬p$ и $¬q ∨ ¬r$ — все простые импликаты $F_3$. В таблице @tab:truth значения каждой исходной формулы и её полученной формы (со штрихом) совпадают на всех восьми наборах.
 
-#let rows = json("verification/truth-table.json")
+#let rows = json("../artifacts/verification/truth-table.json")
 #figure(
   table(
     columns: (1fr,) * 9,

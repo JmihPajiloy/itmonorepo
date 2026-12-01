@@ -1,5 +1,4 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/title-page.typ": title-page
 
 #show: gost.with(hide-title: true)
 #show figure: set block(breakable: false)
@@ -25,14 +24,14 @@
 Второй и третий шаги выполнены по видоизменению признака. На каждом шаге полученные виды не пересекаются и исчерпывают делимое понятие.
 
 #figure(
-  image("diagrams/tree.svg", width: 92%),
+  image("../artifacts/diagrams/tree.svg", width: 92%),
   caption: [Древовидная схема классификации игральных карт],
 ) <fig:tree>
 
 Круговая схема на рисунке @fig:circle показывает те же деления. Каждый следующий цветной слой есть только у ветви, которая делится дальше. Цвета шагов на обеих схемах совпадают; площади секторов условны.
 
 #figure(
-  image("diagrams/circle.svg", width: 100%),
+  image("../artifacts/diagrams/circle.svg", width: 100%),
   caption: [Круговая схема классификации игральных карт],
 ) <fig:circle>
 

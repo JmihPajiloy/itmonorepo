@@ -1,7 +1,12 @@
-.PHONY: check report
+.PHONY: help check report
+
+help:
+	@printf '%s\n' \
+	  'make check — вычислить таблицу истинности в artifacts/verification/' \
+	  'make report — собрать report/report.pdf'
 
 check:
-	python3 check.py
+	python3 artifacts/check.py
 
 report: check
-	typst compile --root ../../.. report.typ report.pdf
+	typst compile --root ../../.. report/report.typ report/report.pdf

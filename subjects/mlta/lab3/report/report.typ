@@ -1,5 +1,4 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/title-page.typ": title-page
 
 #show: gost.with(hide-title: true)
 #show figure: set block(breakable: false)
@@ -42,7 +41,7 @@
 *Круги Эйлера:* на рисунке @fig:task20 круг $S$ включён в $M$, а $M$ не пересекается с $P$. Следовательно, $S$ и $P$ не пересекаются.
 
 #figure(
-  image("diagrams/task20.svg", width: 100%),
+  image("../artifacts/diagrams/task20.svg", width: 100%),
   caption: [Круги Эйлера для задачи № 20],
 ) <fig:task20>
 
@@ -83,7 +82,7 @@
 *Круги Эйлера:* на рисунке @fig:task21 круг $S$ включён в $M$, а $M$ — в $P$. Поэтому $S$ включён в $P$.
 
 #figure(
-  image("diagrams/task21.svg", width: 100%),
+  image("../artifacts/diagrams/task21.svg", width: 100%),
   caption: [Круги Эйлера для задачи № 21],
 ) <fig:task21>
 

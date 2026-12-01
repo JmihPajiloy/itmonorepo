@@ -1,15 +1,17 @@
 # Практическая работа № 1 — виды делений понятия
 
+[Команды](Makefile) · [Задание](task/) · [Отчёт](report/) · [Решение и результаты](artifacts/) · [Сценарий показа](demo/README.md)
+
 В работе классифицировано одно неединичное понятие «карты стандартной колоды из 52 карт без джокеров». Выбор отличается от понятия «транспортные средства» в выданном примере отчёта. Первый шаг — дихотомическое деление по цвету масти; второй и третий шаги на ветви красных карт масти червей выполнены по видоизменению признака.
 
 ## Состав работы
 
-- `report.typ` — редактируемый исходник отчёта;
-- `report.pdf` — собранный отчёт;
-- `diagrams/generate.py` — редактируемый генератор схем;
-- `diagrams/tree.svg` — древовидная векторная схема;
-- `diagrams/circle.svg` — круговая векторная схема;
-- `requirements.txt` — закреплённая версия Matplotlib.
+- `report/report.typ` — редактируемый исходник отчёта;
+- `report/report.pdf` — собранный отчёт;
+- `artifacts/diagrams/generate.py` — редактируемый генератор схем;
+- `artifacts/diagrams/tree.svg` — древовидная векторная схема;
+- `artifacts/diagrams/circle.svg` — круговая векторная схема;
+- `artifacts/requirements.txt` — закреплённая версия Matplotlib.
 
 SVG сохраняют векторный формат для печати. Генератор Matplotlib проверяет положение и размер подписей перед экспортом.
 
@@ -27,7 +29,7 @@ make report SUBJECT=mlta LAB=lab1
 ```sh
 cd subjects/mlta/lab1
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r artifacts/requirements.txt
 cd ../../..
 make report SUBJECT=mlta LAB=lab1
 ```

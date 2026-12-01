@@ -1,5 +1,5 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/mlta-title-page.typ": mlta-title-page
+#import "/subjects/mlta/title-page.typ": mlta-title-page
 
 #set document(
   title: "Практическая работа № 4. Формализация рассуждения",
@@ -28,7 +28,7 @@
 На рисунке @fig:network показана сеть с занятия. Каждая стрелка направлена от Порфирия к объекту действия.
 
 #figure(
-  image("network.svg", width: 100%, alt: "Порфирий S₁ связан с картиной S₂ отношением R₁ писать, с алкоголем S₃ отношением R₂ пить и с деньгами S₄ отношением R₃ давать."),
+  image("../artifacts/network.svg", width: 100%, alt: "Порфирий S₁ связан с картиной S₂ отношением R₁ писать, с алкоголем S₃ отношением R₂ пить и с деньгами S₄ отношением R₃ давать."),
   caption: [Семантическая сеть по тексту о Порфирии],
 ) <fig:network>
 
@@ -75,7 +75,7 @@ $ F = A ∧ B = (¬p → (q ∧ ¬r)) ∧ (p → (¬q ∧ r)). $ <eq:formula>
 
 В таблице @tab:truth буква «И» обозначает истину, «Л» — ложь. Импликация ложна только при истинной посылке и ложном следствии.
 
-#let rows = json("verification/truth-table.json")
+#let rows = json("../artifacts/verification/truth-table.json")
 #figure(
   table(
     columns: (1fr, 1fr, 1fr, 2fr, 2fr, 1fr, 1fr, 1fr),

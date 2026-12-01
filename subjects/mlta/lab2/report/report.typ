@@ -46,7 +46,7 @@
 = Семантическая сеть
 
 #figure(
-  image("network.svg", width: 100%),
+  image("../artifacts/network.svg", width: 100%),
   caption: [Семантическая сеть по опубликованному фрагменту сказки «Колобок»],
 ) <fig:network>
 
