@@ -1,19 +1,21 @@
 # Лабораторная работа № 3 по ИББД
 
+[Команды](Makefile) · [Задание](task/) · [Отчёт](report/) · [Решение и результаты](artifacts/) · [Сценарий показа](demo/README.md)
+
 Шибаев Иван Дмитриевич, Малышев Григорий Игоревич, N3352.
 Тема: «Разработка примитивной системы защиты на уровне СУБД».
 База данных — `workshop` из [ЛР2](../lab2/README.md) (PostgreSQL 14).
 
 ## Результаты
 
-- `report.pdf` / `report.typ` — отчёт, `task.pdf` — задание.
-- `sql/01_audit.sql` — журнал `change_log`, функция `log_change()` (SECURITY DEFINER), триггеры на 9 таблиц.
-- `sql/02_secrets.sql` — таблица `access_secret`, pgcrypto `pgp_sym_encrypt` AES-256,
+- `report/report.pdf` / `report/report.typ` — отчёт, `task/task.pdf` — задание.
+- `artifacts/sql/01_audit.sql` — журнал `change_log`, функция `log_change()` (SECURITY DEFINER), триггеры на 9 таблиц.
+- `artifacts/sql/02_secrets.sql` — таблица `access_secret`, pgcrypto `pgp_sym_encrypt` AES-256,
   ключ = SHA-256 от индивидуального пароля (в БД не хранится).
-- `sql/03_roles.sql` — групповые роли `reception_role`, `restorer_role`, учётные записи
+- `artifacts/sql/03_roles.sql` — групповые роли `reception_role`, `restorer_role`, учётные записи
   `reception_orlova`, `restorer_smirnov`, `restorer_volkova`; столбцовые привилегии и RLS.
-- `demo/` — сценарии демонстраций; `verification/` — их фактические выводы.
-- `check.sh` — пересобирает БД ЛР2, применяет ЛР3 и выполняет демонстрации.
+- `demo/sql/` — сценарии демонстраций; `artifacts/verification/` — их фактические выводы.
+- `artifacts/check.sh` — пересобирает БД ЛР2, применяет ЛР3 и выполняет демонстрации.
 
 ## Команды
 
@@ -31,7 +33,7 @@ make report SUBJECT=ibbd LAB=lab3
 | `IBBD_RESTORER_PASSWORD` | пароль `restorer_smirnov`, `restorer_volkova` | `restorer-demo-pass` |
 
 `IBBD_OUT` перенаправляет выводы проверок (используется ЛР4 и ЛР5, чтобы не перезаписывать
-`verification/`). `check.sh` удаляет БД `workshop` и роли ЛР3 в учебном кластере.
+`artifacts/verification/`). `artifacts/check.sh` удаляет БД `workshop` и роли ЛР3 в учебном кластере.
 
 ## Границы результата
 

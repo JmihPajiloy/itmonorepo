@@ -5,24 +5,24 @@ PY := .venv/bin/python
 
 help:
 	@printf '%s\n' \
-	  'make venv   - create .venv and install requirements' \
-	  'make check  - rebuild DB, test app, save verification' \
-	  'make shots  - screenshots of the running app (Chrome)' \
-	  'make run    - start app on http://127.0.0.1:5000' \
-	  'make report - build report.pdf'
+	  'make venv — создать .venv и установить зависимости' \
+	  'make check — пересобрать учебную БД и проверить сервис, результаты в artifacts/verification/' \
+	  'make shots — сохранить снимки работающего приложения' \
+	  'make run — запустить Flask на 127.0.0.1:5000' \
+	  'make report — собрать report/report.pdf'
 
 venv:
 	python3 -m venv .venv
-	$(PY) -m pip install -r requirements.txt
+	$(PY) -m pip install -r artifacts/requirements.txt
 
 check:
-	./check.sh
+	./artifacts/check.sh
 
 shots:
-	$(PY) shots.py shots
+	$(PY) artifacts/shots.py artifacts/shots
 
 run:
-	$(PY) -m webapp
+	cd artifacts && $(abspath $(PY)) -m webapp
 
 report:
-	$(TYPST) compile --root ../../.. report.typ report.pdf
+	$(TYPST) compile --root ../../.. report/report.typ report/report.pdf

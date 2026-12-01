@@ -3,10 +3,12 @@ TYPST ?= typst
 .PHONY: help check report
 
 help:
-	@printf '%s\n' 'make check  - backup, random changes, PITR rollback and analysis; save verification output' 'make report - build report.pdf'
+	@printf '%s\n' \
+	  'make check — воспроизвести резервирование и откат, результаты в artifacts/verification/' \
+	  'make report — собрать report/report.pdf'
 
 check:
-	./check.sh
+	./artifacts/check.sh
 
 report:
-	$(TYPST) compile --root ../../.. report.typ report.pdf
+	$(TYPST) compile --root ../../.. report/report.typ report/report.pdf

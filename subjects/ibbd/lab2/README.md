@@ -1,17 +1,19 @@
 # Лабораторная работа № 2 по ИББД
 
+[Команды](Makefile) · [Задание](task/) · [Отчёт](report/) · [Решение и результаты](artifacts/) · [Сценарий показа](demo/README.md)
+
 Шибаев Иван Дмитриевич, Малышев Григорий Игоревич, N3352.
 Тема: «Реализация БД в рамках СУБД».
 Предметная область — мастерская реставрации музыкальных инструментов из [ЛР1](../lab1/README.md).
 
 ## Результаты
 
-- `report.pdf` / `report.typ` — отчёт (Typst Gost `modern-g7-32` 0.2.0).
-- `task.pdf` — исходное задание, `report.example.pdf` — пример отчёта из методички.
-- `sql/01_tables.sql` — 9 таблиц; `02_relations.sql` — внешние ключи; `03_indexes.sql` — индексы;
+- `report/report.pdf` / `report/report.typ` — отчёт (Typst Gost `modern-g7-32` 0.2.0).
+- `task/task.pdf` — исходное задание, `task/report.example.pdf` — пример отчёта из методички.
+- `artifacts/sql/01_tables.sql` — 9 таблиц; `02_relations.sql` — внешние ключи; `03_indexes.sql` — индексы;
   `04_alter.sql` — модификация структуры (`closed_on`); `05_data.sql` — данные (по 8 кортежей);
   `06_views.sql` — 4 представления из ЛР1.
-- `check.sh` — пересоздаёт БД `workshop` и сохраняет выводы проверок в `verification/`.
+- `artifacts/check.sh` — пересоздаёт БД `workshop` и сохраняет выводы проверок в `artifacts/verification/`.
 
 ## Зависимости
 

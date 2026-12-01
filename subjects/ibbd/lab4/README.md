@@ -1,5 +1,7 @@
 # Лабораторная работа № 4 по ИББД
 
+[Команды](Makefile) · [Задание](task/) · [Отчёт](report/) · [Решение и результаты](artifacts/) · [Сценарий показа](demo/README.md)
+
 Шибаев Иван Дмитриевич, Малышев Григорий Игоревич, N3352.
 Тема: «Реализация сервиса для взаимодействия с разработанной базой данных».
 Сервис — многопользовательский веб-интерфейс (Python, Flask, psycopg 3) к БД
@@ -7,17 +9,17 @@
 
 ## Результаты
 
-- `report.pdf` / `report.typ` — отчёт, `task.pdf` — задание,
-  `report.example.pdf` — пример отчёта из методических указаний.
-- `webapp/` — приложение: `auth.py` (вход через СУБД, сеансы, CSRF, SCRAM-верификатор),
+- `report/report.pdf` / `report/report.typ` — отчёт, `task/task.pdf` — задание,
+  `task/report.example.pdf` — пример отчёта из методических указаний.
+- `artifacts/webapp/` — приложение: `auth.py` (вход через СУБД, сеансы, CSRF, SCRAM-верификатор),
   `db.py` (доступные по привилегиям отношения и столбцы, выборка, вставка, изменение,
   удаление), `reports.py` и `sql/*.sql` (сводные запросы с GROUP BY по ролям),
   `__init__.py` (маршруты Flask), `templates/`, `static/`.
-- `sql/01_admin.sql` — роль `admin_role`, учётная запись `workshop_admin`, политики RLS для
+- `artifacts/sql/01_admin.sql` — роль `admin_role`, учётная запись `workshop_admin`, политики RLS для
   администратора, функция регистрации `app_register_user` (SECURITY DEFINER).
-- `check.sh` + `check.py` — пересборка БД и 49 автоматических проверок приложения на
-  настоящей БД; фактические выводы — в `verification/` (`check.txt` и CSV для отчёта).
-- `shots.py` — снимки экрана работающего приложения в Google Chrome (Playwright), `shots/`.
+- `artifacts/check.sh` + `artifacts/check.py` — пересборка БД и 49 автоматических проверок приложения на
+  настоящей БД; фактические выводы — в `artifacts/verification/` (`check.txt` и CSV для отчёта).
+- `artifacts/shots.py` — снимки экрана работающего приложения в Google Chrome (Playwright), `artifacts/shots/`.
 
 Вход выполняется учётной записью PostgreSQL: приложение открывает соединение от имени
 пользователя, поэтому привилегии, столбцовые ограничения, RLS и журнал ЛР3 проверяет СУБД,
@@ -32,7 +34,7 @@
 
 ## Зависимости
 
-- Python 3 (проверено на 3.13.14), пакеты из `requirements.txt` в `.venv/`
+- Python 3 (проверено на 3.13.14), пакеты из `artifacts/requirements.txt` в `.venv/`
   (Flask 3.1.3, psycopg 3.3.6; Playwright 1.63.0 — только для `make shots`).
 - PostgreSQL 14 (`initdb`, `pg_ctl`, `psql`) — общий кластер [tools/pg.sh](../tools/pg.sh).
 - Google Chrome — для снимков экрана; CLI Typst — для отчёта.
@@ -43,13 +45,13 @@
 make venv     # .venv и пакеты
 make check    # пересобрать БД (ЛР2–ЛР4) и проверить приложение
 make run      # http://127.0.0.1:5000
-make shots    # снимки экрана в shots/
-make report   # report.pdf
+make shots    # снимки экрана в artifacts/shots/
+make report   # report/report.pdf
 ```
 
-`make check` вызывает `../lab3/check.sh` с `IBBD_OUT` во временном каталоге (выводы ЛР3 не
+`make check` вызывает `../lab3/artifacts/check.sh` с `IBBD_OUT` во временном каталоге (выводы ЛР3 не
 перезаписываются), удаляет роли прошлого запуска ЛР4 (помечены комментарием `ibbd-lab4:`),
-применяет `sql/01_admin.sql`, очищает журнал и запускает `check.py`. Проверка регистрирует
+применяет `artifacts/sql/01_admin.sql`, очищает журнал и запускает `artifacts/check.py`. Проверка регистрирует
 `reception_petrova` и `restorer_kozlov` (пароль `new-user-demo-pass`) и оставляет их в кластере
 до следующего запуска. `make shots` выполнять после `make check`.
 
