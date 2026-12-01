@@ -28,7 +28,7 @@
 
 ## Зависимости
 
-Для программы: Python 3.9+ и пакеты из `requirements.txt`. Для macOS-приложения нужны штатные `osacompile` и `osascript`; приложение использует тот Python, которым выполнена установка. Не удаляйте и не переносите `.venv`, пока используете установленный просмотрщик. Для отчёта: Typst CLI и `@preview/modern-g7-32:0.2.0` (Typst Gost), Times New Roman и Courier New. Для браузерной проверки дополнительно нужны Node.js 20+, Playwright и Chrome либо Chromium.
+Для программы: Python 3.9+ и пакеты из `requirements.txt`. Для macOS-приложения нужны штатные `osacompile` и `osascript`; приложение использует тот Python, которым выполнена установка. Не удаляйте и не переносите `.venv`, пока используете установленный просмотрщик. Для отчёта нужны Typst CLI с пакетом `@preview/modern-g7-32:0.2.0` (Typst Gost) и шрифт Times New Roman для титульного листа. Для браузерной проверки дополнительно нужны Node.js 20+, Playwright и Chrome либо Chromium.
 
 Из корня репозитория:
 

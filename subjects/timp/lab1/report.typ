@@ -1,17 +1,15 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/title-page.typ": title-page
+#import "/templates/timp-title-page.typ": timp-title-page
 
 #show: gost.with(hide-title: true)
-#show table: set text(size: 10pt)
-#show figure: set block(breakable: false)
 
-#title-page(
-  "Технологии и методы программирования",
+#timp-title-page(
   1,
   [Защита локальной папки с файлами и веб-странички],
   "Шибаев Иван Дмитриевич",
-  "Ищенко Алексей Петрович",
-  group: "N3352",
+  "N3352",
+  2026,
+  instructor: "Ищенко Алексей Петрович",
 )
 
 #outline()

@@ -1,27 +1,20 @@
 #import "@preview/modern-g7-32:0.2.0": gost
-#import "/templates/title-page.typ": title-page
+#import "/templates/timp-title-page.typ": timp-title-page
 
 #show: gost.with(hide-title: true)
-#show figure: it => block(breakable: false, it)
-#show table.cell: set par(justify: false, first-line-indent: 0pt)
-#set table(inset: 6pt)
 #let result = json("verification/checks.json")
 #let stats = json("verification/network-statistics.json")
 #let browser = json("verification/browser-results.json")
 #assert(result.browser_executed, message: "Сначала выполните check-browser")
-#let node(body) = block(width: 100%, stroke: 0.6pt, inset: 9pt)[
-  #set par(justify: false, first-line-indent: 0pt)
-  #align(center, body)
-]
+#let node(body) = block(width: 100%, stroke: 0.6pt, inset: 9pt, align(center, body))
 
-#title-page(
-  "Технологии и методы программирования",
+#timp-title-page(
   3,
   [Защита системной информации и сбор сведений о клиентах],
   "Шибаев Иван Дмитриевич",
-  "Ищенко Алексей Петрович",
-  group: "N3352",
-  footer: align(center)[Санкт-Петербург \ 2026],
+  "N3352",
+  2026,
+  instructor: "Ищенко Алексей Петрович",
 )
 
 #outline()
@@ -169,6 +162,8 @@
   image("verification/browser.png", width: 100%),
   caption: [Страница после успешной передачи сведений],
 ) <fig:browser>
+
+#pagebreak(weak: true)
 
 == Статистика клиентов
 
