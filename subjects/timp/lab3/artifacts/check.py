@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+from unittest.mock import patch
 import uuid
 
 from cryptography.hazmat.primitives import serialization
@@ -75,6 +76,31 @@ def main():
                 install(existing, "Existing", PASSWORD, bind=False)
             protected.extend([existing / "sys.tat", existing / "public.pem"])
             checked("existing_directory_preserves_user_files", (existing / "user.txt").read_text() == "keep")
+            retry = root / "retry"
+            retry.mkdir()
+            keep = retry / "user.txt"
+            keep.write_text("keep")
+            run = subprocess.run
+
+            def fail_viewer(command, *args, **kwargs):
+                if "--verify-only" in command:
+                    raise subprocess.CalledProcessError(1, command)
+                return run(command, *args, **kwargs)
+
+            with redirect_stdout(io.StringIO()), patch("sys_doc.subprocess.run", side_effect=fail_viewer):
+                try:
+                    install(retry, "Retry", PASSWORD, bind=False)
+                except subprocess.CalledProcessError:
+                    pass
+                else:
+                    raise AssertionError("Ожидался сбой контроля установленного просмотрщика")
+            checked("failed_install_rolls_back_only_its_files", list(retry.iterdir()) == [keep]
+                    and keep.read_text() == "keep" and not signature_path("Retry").exists()
+                    and not (root / "state/keys/Retry.pem").exists())
+            with redirect_stdout(io.StringIO()):
+                install(retry, "Retry", PASSWORD, bind=False)
+            protected.extend([retry / "sys.tat", retry / "public.pem"])
+            checked("same_directory_and_section_usable_after_failure", view(retry / "sys.tat", "Retry", PASSWORD) == info)
             denied("reinstallation_does_not_overwrite", lambda: install(destination, "Other", PASSWORD, bind=False))
             denied("wrong_section_rejected", lambda: view(destination / "sys.tat", "Wrong", PASSWORD))
             denied("wrong_password_rejected", lambda: view(destination / "sys.tat", "Шибаев", "wrong-password"))
@@ -126,6 +152,8 @@ def main():
             subprocess.run([sys.executable, str(ROOT / "client.py"), "--output", str(native), "--consent"],
                            check=True, capture_output=True)
             checked("native_export_contains_required_real_fields", json.loads(native.read_text()) == info)
+            denied("same_token_cannot_grant_both_roles",
+                   lambda: CollectorServer(("127.0.0.1", 0), root / "network-share", "c" * 40, "c" * 40))
             server = CollectorServer(("127.0.0.1", 0), root / "network-share", "c" * 40, "a" * 40)
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
@@ -150,6 +178,7 @@ def main():
                 checked("consent_required_on_server", request("POST", "/api/collect", dict(payload, consent=False), "c" * 40)[0] == 400)
                 checked("statistics_requires_separate_admin_token", request("GET", "/api/stats", token="c" * 40)[0] == 401)
                 checked("uuid_path_traversal_rejected", request("POST", "/api/collect", dict(payload, client_id="../../bad"), "c" * 40)[0] == 400)
+                checked("non_string_client_id_rejected", request("POST", "/api/collect", dict(payload, client_id=123), "c" * 40)[0] == 400)
                 checked("body_size_limit", request("POST", "/api/collect", {"padding": "x" * 70000}, "c" * 40)[0] == 413)
                 status, data = request("POST", "/api/collect", payload, "c" * 40, {"X-Forwarded-For": "198.51.100.20"})
                 checked("real_peer_ip_used", status == 201 and json.loads(data)["peer_ip"] == "127.0.0.1")

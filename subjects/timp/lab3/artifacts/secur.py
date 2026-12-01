@@ -11,7 +11,8 @@ import subprocess
 import sys
 
 from cryptography.hazmat.primitives import serialization
-from common import decrypt_info, load_signature, unb64
+from common import load_signature, unb64
+from document_crypto import decrypt_info
 
 
 def verify(path, section):
@@ -36,7 +37,8 @@ def gui_prompt(label, secret=False):
                   'default answer "" with title "Защита sys.tat"' +
                   (' with hidden answer' if secret else '') +
                   '\nreturn text returned of a\nend run')
-        return subprocess.check_output(["/usr/bin/osascript", "-e", script, label], text=True).strip()
+        result = subprocess.check_output(["/usr/bin/osascript", "-e", script, label], text=True)
+        return result.removesuffix("\n")
     from tkinter import Tk, simpledialog
     root = Tk()
     root.withdraw()
@@ -73,8 +75,8 @@ def main():
     base = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
     path = (args.file or base / "sys.tat").resolve()
     try:
-        section = args.section or (gui_prompt("Фамилия — имя раздела подписи:") if args.gui
-                                   else input("Фамилия — имя раздела подписи: ").strip())
+        prompt = "Фамилия — имя раздела подписи: "
+        section = args.section or (gui_prompt(prompt) if args.gui else input(prompt)).strip()
         data = verify(path, section)
         if args.verify_only:
             print("Подпись верна. Файл защищён; открытый текст не выводился.")
@@ -88,7 +90,7 @@ def main():
         else:
             print(message)
         return 0
-    except (Exception, KeyboardInterrupt) as exc:
+    except (Exception, KeyboardInterrupt):
         # Не выводим содержимое файла или секреты даже при ошибке парсинга.
         message = "Доступ запрещён: раздел, подпись, файл или пароль неверны."
         if args.gui:

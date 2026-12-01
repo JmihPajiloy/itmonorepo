@@ -22,8 +22,10 @@ const path = require("node:path");
       await page.goto(process.env.TIMP_TEST_URL);
       await page.waitForFunction(() => document.getElementById("preview").textContent.includes("browser"));
       await page.locator("#token").fill(process.env.TIMP_TEST_COLLECT_TOKEN);
+      await page.locator("#consent").check();
       await page.locator("#native").setInputFiles(process.env.TIMP_TEST_NATIVE);
       await page.waitForFunction(() => document.getElementById("preview").textContent.includes('"username"'));
+      assert.equal(await page.locator("#consent").isChecked(), false, "После смены файла требуется согласие");
       await page.getByRole("button", {name: "Передать сведения"}).click();
       assert.equal(posts, 0, "Форма не должна отправляться без согласия");
       await page.locator("#consent").check();
@@ -53,7 +55,7 @@ const path = require("node:path");
     await page.waitForFunction(() => document.getElementById("status").textContent.startsWith("Ошибка:"));
     await page.screenshot({path: path.join(process.env.TIMP_TEST_OUTPUT, "browser-mobile.png"), fullPage: true});
     await context.close();
-    checks.push("four_isolated_contexts", "consent_required", "real_native_file_upload",
+    checks.push("four_isolated_contexts", "consent_required", "file_change_resets_consent", "real_native_file_upload",
                 "repeat_submission", "wrong_token_rejected", "mobile_no_overflow", "no_javascript_errors");
     fs.writeFileSync(path.join(process.env.TIMP_TEST_OUTPUT, "browser-results.json"), JSON.stringify({
       browser: "Chromium " + browser.version(), execution: "four browser contexts on one physical host",

@@ -7,23 +7,30 @@ from pathlib import Path
 import platform
 import plistlib
 import shlex
+import shutil
 import subprocess
 import sys
+import tempfile
 
 UTI = "ru.itmo.timp.lab3.system-info"
 APP_ID = "ru.itmo.timp.lab3.viewer"
 PROG_ID = "ITMO.TIMP.SystemInfo.1"
 
 
-def make_mac_app(destination):
+def make_mac_app(destination, rollback):
     app = destination / "SystemInfoViewer.app"
     command = shlex.join([sys.executable, str(destination / "secur.py"), "--gui"])
     script = ('on run\ndo shell script ' + json.dumps(command + " " + shlex.quote(str(destination / "sys.tat")), ensure_ascii=False) +
               '\nend run\non open documentList\nrepeat with aFile in documentList\n'
               'do shell script ' + json.dumps(command + " ", ensure_ascii=False) +
               ' & quoted form of (POSIX path of aFile)\nend repeat\nend open\n')
-    subprocess.run(["/usr/bin/osacompile", "-o", str(app), "-"], input=script, text=True, check=True,
-                   capture_output=True)
+    with tempfile.TemporaryDirectory(prefix="viewer-", dir=destination) as folder:
+        compiled = Path(folder) / app.name
+        subprocess.run(["/usr/bin/osacompile", "-o", str(compiled), "-"],
+                       input=script, text=True, check=True, capture_output=True)
+        app.mkdir()
+        rollback.callback(shutil.rmtree, app)
+        shutil.copytree(compiled, app, dirs_exist_ok=True, symlinks=True)
     path = app / "Contents/Info.plist"
     info = plistlib.loads(path.read_bytes())
     info.update(CFBundleIdentifier=APP_ID, CFBundleName="SystemInfoViewer",

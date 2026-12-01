@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
-  "pdf_sha256": "35fb4694ac03741cacc0e72d65390705f4e7beb8dbf13adc5fae3194ab2191fb",
-  "pages": 18,
+  "pdf_sha256": "2a4e062237b755c1b9bd2d6567f431dae99b51423fe06a75e45583a538548e92",
+  "pages": 19,
   "visually_reviewed_pages": [
     1,
     2,
@@ -20,11 +20,14 @@
     15,
     16,
     17,
-    18
+    18,
+    19
   ],
-  "result": "Все страницы просмотрены; обрезки, наложения и оторванные подписи не обнаружены.",
+  "result": "Просмотрены все страницы. Таблица результатов обмена по HTTPS целиком помещается на странице 14.",
   "task_preserved_byte_for_byte": true,
   "local_document_links_valid": true,
-  "full_checks_passed": 30,
-  "core_checks_passed": 27
+  "full_checks_passed": 34,
+  "core_checks_passed": 31,
+  "network_clients": 4,
+  "network_records": 5
 }

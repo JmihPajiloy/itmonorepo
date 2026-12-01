@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import socket
 import ssl
 import threading
 import uuid
@@ -24,8 +25,11 @@ WEB_ROOT = Path(__file__).resolve().parent / "web"
 def validate_payload(obj):
     if not isinstance(obj, dict) or obj.get("consent") is not True:
         raise ValueError("Требуется согласие пользователя")
-    client_id = str(uuid.UUID(obj["client_id"]))
-    browser = obj["browser"]
+    client_id = obj.get("client_id")
+    if not isinstance(client_id, str):
+        raise ValueError("Неверный UUID клиента")
+    client_id = str(uuid.UUID(client_id))
+    browser = obj.get("browser")
     if not isinstance(browser, dict):
         raise ValueError("Нет сведений браузера")
     for name in ("user_agent", "platform", "language", "timezone"):
@@ -57,18 +61,31 @@ class CollectorServer(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, address, storage, collect_token, admin_token):
-        super().__init__(address, Handler)
+        if collect_token == admin_token:
+            raise ValueError("Токены участника и администратора должны различаться")
+        if ":" in address[0]:
+            self.address_family = socket.AF_INET6
         self.storage = storage.resolve()
         private_dir(self.storage)
         self.collect_token = collect_token
         self.admin_token = admin_token
         self.storage_lock = threading.Lock()
+        super().__init__(address, Handler)
+
+    def store(self, record):
+        ip_folder = self.storage / record["peer_ip"].replace(":", "_")
+        folder = ip_folder / record["client_id"]
+        data = canonical(record)
+        with self.storage_lock:
+            private_dir(ip_folder)
+            private_dir(folder)
+            write_private(folder / (str(uuid.uuid4()) + ".json"), data)
 
     def statistics(self):
         # Последняя запись на браузерный client_id; повтор не увеличивает число клиентов.
         latest = {}
         for path in sorted(self.storage.glob("*/*/*.json")):
-            obj = json.loads(path.read_text())
+            obj = json.loads(path.read_bytes())
             old = latest.get(obj["client_id"])
             if old is None or obj["received_at"] > old["received_at"]:
                 latest[obj["client_id"]] = obj
@@ -111,7 +128,8 @@ class Handler(BaseHTTPRequestHandler):
             if not self.authorized(self.server.admin_token):
                 return self.reply(401, {"error": "Требуется токен администратора"})
             with self.server.storage_lock:
-                return self.reply(200, self.server.statistics())
+                statistics = self.server.statistics()
+            return self.reply(200, statistics)
         files = {"/": ("index.html", "text/html; charset=utf-8"),
                  "/app.js": ("app.js", "text/javascript; charset=utf-8"),
                  "/style.css": ("style.css", "text/css; charset=utf-8")}
@@ -131,18 +149,19 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > MAX_BODY:
                 return self.reply(413, {"error": "Допустимо 1–65536 байт"})
-            obj = validate_payload(json.loads(self.rfile.read(length)))
+            body = self.rfile.read(length)
+            if len(body) != length:
+                raise ValueError("Тело запроса получено не полностью")
+            obj = validate_payload(json.loads(body))
             # Только адрес TCP-соединения; X-Forwarded-For не является доверенным.
             peer_ip = str(ipaddress.ip_address(self.client_address[0]))
             obj.update(peer_ip=peer_ip, received_at=datetime.now(timezone.utc).isoformat())
-            folder = self.server.storage / peer_ip.replace(":", "_") / obj["client_id"]
-            with self.server.storage_lock:
-                private_dir(folder)
-                write_private(folder / (str(uuid.uuid4()) + ".json"), canonical(obj))
-            self.reply(201, {"saved": True, "complete": obj["native"] is not None,
-                             "peer_ip": peer_ip})
-        except (ValueError, KeyError, TypeError, UnicodeError):
-            self.reply(400, {"error": "Некорректные данные или отсутствует согласие"})
+            self.server.store(obj)
+        except (ValueError, RecursionError):
+            return self.reply(400, {"error": "Некорректные данные или отсутствует согласие"})
+        except OSError:
+            return self.reply(500, {"error": "Серверу не удалось сохранить сведения"})
+        self.reply(201, {"saved": True, "complete": obj["native"] is not None, "peer_ip": peer_ip})
 
 
 def get_token(path):
@@ -151,7 +170,7 @@ def get_token(path):
         if len(token) < 32:
             raise ValueError("Токен должен содержать не менее 32 символов")
         return token
-    private_dir(path.parent)
+    path.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
     token = secrets.token_urlsafe(32)
     write_private(path, token.encode())
     return token
@@ -167,26 +186,31 @@ def main():
     parser.add_argument("--cert", type=Path)
     parser.add_argument("--key", type=Path)
     args = parser.parse_args()
-    if args.bind not in ("127.0.0.1", "::1", "localhost") and not (args.cert and args.key):
+    if bool(args.cert) != bool(args.key):
+        parser.error("--cert и --key указываются вместе")
+    if args.bind not in ("127.0.0.1", "::1", "localhost") and not args.cert:
         parser.error("Для прослушивания локальной сети нужны --cert и --key (HTTPS)")
-    server = CollectorServer((args.bind, args.port), args.storage,
-                             get_token(args.collect_token_file), get_token(args.admin_token_file))
-    scheme = "http"
-    if args.cert and args.key:
-        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        context.minimum_version = ssl.TLSVersion.TLSv1_2
-        context.load_cert_chain(str(args.cert), str(args.key))
-        server.socket = context.wrap_socket(server.socket, server_side=True)
-        scheme = "https"
-    print(f"Стенд: {scheme}://{args.bind}:{server.server_port}/", flush=True)
-    print("Участник вводит токен из " + str(args.collect_token_file), flush=True)
-    print("Статистика /api/stats доступна с отдельным токеном администратора.", flush=True)
+    context = None
     try:
-        server.serve_forever()
+        if args.cert:
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context.minimum_version = ssl.TLSVersion.TLSv1_2
+            context.load_cert_chain(str(args.cert), str(args.key))
+        collect_token = get_token(args.collect_token_file)
+        admin_token = get_token(args.admin_token_file)
+        with CollectorServer((args.bind, args.port), args.storage, collect_token, admin_token) as server:
+            if context:
+                server.socket = context.wrap_socket(server.socket, server_side=True)
+            scheme = "https" if context else "http"
+            host = f"[{args.bind}]" if ":" in args.bind else args.bind
+            print(f"Стенд: {scheme}://{host}:{server.server_port}/", flush=True)
+            print("Участник вводит токен из " + str(args.collect_token_file), flush=True)
+            print("Статистика /api/stats доступна с отдельным токеном администратора.", flush=True)
+            server.serve_forever()
     except KeyboardInterrupt:
         pass
-    finally:
-        server.server_close()
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"Не удалось запустить сервер: {exc}\n")
 
 
 if __name__ == "__main__":

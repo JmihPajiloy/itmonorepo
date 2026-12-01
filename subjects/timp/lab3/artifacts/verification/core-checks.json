@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-11-24T22:55:54.268417+00:00",
+  "executed_at": "2026-12-01T15:35:16.360993+00:00",
   "platform": "macOS-27.2.1-arm64-arm-64bit",
   "python": "3.9.6",
   "checks": [
@@ -17,6 +17,14 @@
     },
     {
       "name": "existing_directory_preserves_user_files",
+      "passed": true
+    },
+    {
+      "name": "failed_install_rolls_back_only_its_files",
+      "passed": true
+    },
+    {
+      "name": "same_directory_and_section_usable_after_failure",
       "passed": true
     },
     {
@@ -84,6 +92,10 @@
       "passed": true
     },
     {
+      "name": "same_token_cannot_grant_both_roles",
+      "passed": true
+    },
+    {
       "name": "collection_token_required",
       "passed": true
     },
@@ -100,6 +112,10 @@
       "passed": true
     },
     {
+      "name": "non_string_client_id_rejected",
+      "passed": true
+    },
+    {
       "name": "body_size_limit",
       "passed": true
     },
@@ -112,7 +128,7 @@
       "passed": true
     }
   ],
-  "passed": 27,
+  "passed": 31,
   "browser_executed": false,
   "windows_executed": false,
   "os_open_registration_executed": false,
