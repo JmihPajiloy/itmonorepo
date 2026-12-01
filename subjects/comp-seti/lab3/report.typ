@@ -4,13 +4,6 @@
 #set document(title: "Основы администрирования маршрутизируемых компьютерных сетей",
   author: "Шибаев Иван Дмитриевич")
 #show: gost.with(hide-title: true)
-#set text(font: "Times New Roman", size: 14pt)
-#show raw: set text(font: "Courier New", size: 14pt)
-#set table(inset: 0pt, column-gutter: 0.65em, row-gutter: 0.45em, stroke: none)
-#show table: set par(justify: false, first-line-indent: 0pt, leading: 0.32em, spacing: 0pt)
-#show figure: set par(first-line-indent: 0pt)
-#show figure.where(kind: table): it => block(breakable: false, it)
-#show raw.where(block: true): set par(first-line-indent: 0pt)
 
 #let plan = json("generated/plan.json")
 #let evidence = json("verification/results.json")
@@ -385,9 +378,12 @@ IPv4 с ПК3. Например, для ПК3 → ПК1 адрес 4.6.34.1 пр
 
 В листингах команды после создания пространств имён приведены
 для выполнения внутри указанного узла. Для запуска из контейнера
-перед ними подставлялось «ip netns exec pcN». Полные журналы
-«commands-v1.txt» и «commands-v6.txt» содержат команды со
-всеми подставленными адресами, интерфейсами и номерами таблиц.
+перед ними подставлялось «ip netns exec pcN». Команды добавления
+маршрутов и правил выбора таблиц приведены в приложении @app:v1
+для общей части и варианта 1, в приложениях @app:v2-ipv4 и @app:v2-ipv6
+для варианта 6. Команды создания интерфейсов, назначения адресов и
+настройки sysctl для всех узлов сохранены в «commands-v1.txt»
+и «commands-v6.txt».
 
 ```sh
 ip netns add pc1
@@ -403,35 +399,6 @@ ip -6 addr add fd78:60a5:5b2e:1::406:d00/127 \
   dev to3 nodad
 sysctl -w net.ipv4.ip_forward=1
 sysctl -w net.ipv6.conf.all.forwarding=1
-ip -4 route add default via 4.6.13.1 dev to3
-ip -6 route add default \
-  via fd78:60a5:5b2e:1::406:d01 dev to3
-```
-
-В варианте 1 на ПК3 в IPv4 применены следующие команды.
-В IPv6 выполнены соответствующие «ip -6 rule» и «ip -6 route»
-с префиксом /128 и адресами из таблицы @tab:v1-pbr.
-
-```sh
-ip -4 rule add priority 101 from 4.6.34.1/32 \
-  iif to4 lookup 101
-ip -4 route add 4.6.23.0/32 via 4.6.13.0 \
-  dev to1 table 101
-```
-
-#pagebreak()
-
-В варианте 6 для потока lo3 → lo1 адрес источника назначен
-на ПК3. Правило выбора таблицы 103 установлено на всех узлах,
-а маршрут ниже показывает следующий hop на ПК3. Полная
-система маршрутов описана в таблице @tab:v2-matrix.
-
-```sh
-ip -4 addr add 4.6.250.3/32 dev lo
-ip -4 rule add priority 103 from 4.6.250.3/32 \
-  lookup 103
-ip -4 route add 4.6.250.1/32 via 4.6.34.1 \
-  dev to4 table 103
 ```
 
 Список правил и содержимое таблиц проверялись командами «ip -4
@@ -445,6 +412,8 @@ rule show», «ip -6 rule show», «ip -4 route show table all»
 tcpdump --immediate-mode -U -s 0 -n -i to3 \
   -w v1-ipv4-13.pcap 'icmp or icmp6'
 ```
+
+#pagebreak()
 
 == Правила фильтрации
 
@@ -485,3 +454,5 @@ iptables -A INPUT -d 4.6.23.0/32 -j DROP
 фильтрации сохранены для воспроизведения и защиты.
 
 #bibliography("references.bib")
+
+#include "routing-appendices.typ"
