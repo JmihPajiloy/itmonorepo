@@ -1,0 +1,252 @@
+{
+  "method": "Исходные встроенные изображения PDF; пиксели не изменялись.",
+  "sources": [
+    {
+      "key": "a",
+      "citation": "ksos-a",
+      "path": "task/peer-reports/N3345/Канте Дико/ЛР3_ПАСЗИ_КантеД.pdf",
+      "sha256": "93b39efb3b0956523f79644c3fb56aaf6aa4c5230674248279aad807d76cfb53",
+      "url": "https://drive.google.com/file/d/1Q2Soj1atXexpVgsFczS2BBsppP9sCZ3G/view"
+    },
+    {
+      "key": "b",
+      "citation": "ksos-b",
+      "path": "task/peer-reports/N3345/Нечаев Даниил/ПАСЗИ_ЛР3_Нечаев_Щигельская.pdf",
+      "sha256": "12c82bd0c9720e04e2d014789dde5fc9d59e0cd72ede53c2427c1eadf63f356c",
+      "url": "https://drive.google.com/file/d/1MIP5hqKYW6zm2f4okmGk30YJjnPsAMf_/view"
+    }
+  ],
+  "images": [
+    {
+      "file": "av-settings.png",
+      "source": "b",
+      "page": 4,
+      "image": 1,
+      "sha256": "7563e5750178e8eb1154542bf30293d20197f14551132d8e86fa8b3bc3796c11"
+    },
+    {
+      "file": "av-methods.png",
+      "source": "b",
+      "page": 5,
+      "image": 1,
+      "sha256": "3fe9fecdd5a0f92c596fb7878b0fbe2ef7c2ec658869f33b1d92e9712b49db6b"
+    },
+    {
+      "file": "eicar-block.png",
+      "source": "a",
+      "page": 7,
+      "image": 2,
+      "sha256": "161706150a5fe9c82152112b97cafde00fa06e4c7061da414a1cd57b92899925"
+    },
+    {
+      "file": "eicar-log.png",
+      "source": "a",
+      "page": 8,
+      "image": 1,
+      "sha256": "407fdfc4212299a173b4901b699e001fcdf8c613c79a8489164d07b823cd0c66"
+    },
+    {
+      "file": "app-settings.png",
+      "source": "b",
+      "page": 9,
+      "image": 1,
+      "sha256": "76fb076ea8260419850cdbdc91bb021b2e262b6ca7214f8d1f50ff3157ee64ce"
+    },
+    {
+      "file": "app-groups.png",
+      "source": "b",
+      "page": 9,
+      "image": 2,
+      "sha256": "f2e5a8eb5490e6303d6b9c3caece5d007a47aaa684a1990f6885591859dd5b5f"
+    },
+    {
+      "file": "app-rule.png",
+      "source": "b",
+      "page": 10,
+      "image": 1,
+      "sha256": "fd4048725c7e684ba850fd279cef24e27c6b9d6331a64d903acf1ab6c8302ae3"
+    },
+    {
+      "file": "app-blocked.png",
+      "source": "b",
+      "page": 10,
+      "image": 2,
+      "sha256": "6a13f0422183db7b9c1e39a97aac04eb97ce6c60e431521e8c576c8804a1ed8a"
+    },
+    {
+      "file": "app-error.png",
+      "source": "b",
+      "page": 10,
+      "image": 3,
+      "sha256": "a3bc99b885c9198ffb269d64d5c4269d9cc095c8f17efeb35bb97dbb52edb2fb"
+    },
+    {
+      "file": "net-before.png",
+      "source": "a",
+      "page": 14,
+      "image": 1,
+      "sha256": "049abdef3db86846f94b1f8c4197a1d6104e8c14da9cb0ded8636d4c0e478f1e"
+    },
+    {
+      "file": "net-rule.png",
+      "source": "a",
+      "page": 15,
+      "image": 1,
+      "sha256": "9a117fb626d87728d2a77e4090f983c7b534d3b2b4a2fcfaeffdb0e8386e6a8b"
+    },
+    {
+      "file": "net-after.png",
+      "source": "a",
+      "page": 16,
+      "image": 1,
+      "sha256": "bcbb0eecb1fa4c020feae1b666d2930b0d887147651a5ad9c4922b27105a53fa"
+    },
+    {
+      "file": "net-log.png",
+      "source": "a",
+      "page": 17,
+      "image": 1,
+      "sha256": "a1906d1b4da8af0c4764fbbfee7b0aa8ff05453e1a78d1aab5a90bfd4aad536c"
+    },
+    {
+      "file": "vault-add.png",
+      "source": "a",
+      "page": 19,
+      "image": 2,
+      "sha256": "7d6e34702a44643700e09c0cfb138f902a06e73cdc88d64c34a51539e2c66fcd"
+    },
+    {
+      "file": "vault-open.png",
+      "source": "a",
+      "page": 20,
+      "image": 1,
+      "sha256": "43460878e4ecf07f4be46845092ecebd1b7e49924399a61868db2f83c75ab752"
+    },
+    {
+      "file": "vault-password.png",
+      "source": "a",
+      "page": 20,
+      "image": 2,
+      "sha256": "b83d2cff46196e3fad7aa0a2b1f531d65c9abf071ba1890c100b2dd994959126"
+    },
+    {
+      "file": "vault-files.png",
+      "source": "a",
+      "page": 21,
+      "image": 1,
+      "sha256": "dcb32d6206d81033b3e266565b80422bc7896fd40e9235fc236dc2f5a265807e"
+    },
+    {
+      "file": "backup-initial-1.png",
+      "source": "b",
+      "page": 17,
+      "image": 1,
+      "sha256": "f9daf1a15ee5fe151431477beecfef5d80e315f9713bd67d413397164c4a97f0"
+    },
+    {
+      "file": "backup-initial-2.png",
+      "source": "b",
+      "page": 17,
+      "image": 2,
+      "sha256": "d804c06a954f8d504bd38390c9d9789ee7f536d4990aab4f125722f9952c13da"
+    },
+    {
+      "file": "backup-csv.png",
+      "source": "b",
+      "page": 17,
+      "image": 3,
+      "sha256": "13bc2dd50ef1a6a334fb024e69673efbf9f87b8ef02ba74e61b4064e8adf4ef3"
+    },
+    {
+      "file": "backup-files.png",
+      "source": "b",
+      "page": 18,
+      "image": 1,
+      "sha256": "1effa0f535b29be0a12fdaaa9972d11c8a62a58e1ef727077277a133abfe9f1d"
+    },
+    {
+      "file": "backup-drive.png",
+      "source": "b",
+      "page": 18,
+      "image": 2,
+      "sha256": "cc62c1f6eaa8acea7556ea8765d0dc44d73be41931acf1658dc9266d75c2d3ec"
+    },
+    {
+      "file": "backup-manual.png",
+      "source": "b",
+      "page": 19,
+      "image": 1,
+      "sha256": "9219f6e920282a0b5dbe867e7c69b7cbd99abc9c7da3ccc3f64981f93c4302d8"
+    },
+    {
+      "file": "backup-storage.png",
+      "source": "b",
+      "page": 19,
+      "image": 2,
+      "sha256": "6a442833e19675c1ffb3af5750e842fd0501ea74195e2b55ed2de874125c3943"
+    },
+    {
+      "file": "backup-created.png",
+      "source": "b",
+      "page": 20,
+      "image": 1,
+      "sha256": "c146aa85aadd1d79cb9f7ea63770157e542e071da09a5b45f3e0cfe874f77b8b"
+    },
+    {
+      "file": "backup-damaged.png",
+      "source": "b",
+      "page": 21,
+      "image": 1,
+      "sha256": "633305665ff23e40b0e2d090f1626ede1cce310b072c68fefdfe9d99492850fb"
+    },
+    {
+      "file": "restore-files.png",
+      "source": "b",
+      "page": 22,
+      "image": 1,
+      "sha256": "45d559be0431de4aee8acae482c8e663d9767849de5462aed2117349de4b15d9"
+    },
+    {
+      "file": "restore-folder.png",
+      "source": "b",
+      "page": 22,
+      "image": 2,
+      "sha256": "76e5e317ef80fcf0263fa9e42ee5d55a7fde9e10d95b6590e5d493122c2b6506"
+    },
+    {
+      "file": "restore-hashes.png",
+      "source": "b",
+      "page": 23,
+      "image": 2,
+      "sha256": "303fc30a53a52084145a77c1dbf5d010d522d48b6e74f33cedb1cd2abece0f5d"
+    },
+    {
+      "file": "web-settings.jpg",
+      "source": "a",
+      "page": 28,
+      "image": 1,
+      "sha256": "23ffe97337f5764b34d6a28779409720e347e00e0412699bb4ce0e3985b186a5"
+    },
+    {
+      "file": "web-phishing.png",
+      "source": "a",
+      "page": 31,
+      "image": 1,
+      "sha256": "b8045a758d389921ab122705c1f851a5920e89a678b1fd8d050e0bbd1937366b"
+    },
+    {
+      "file": "web-download.png",
+      "source": "a",
+      "page": 33,
+      "image": 1,
+      "sha256": "e681fc4cbf3ef4cc02f5cb21c9bd63eef89c8b6a76aec0ca7c784894d9387ea9"
+    },
+    {
+      "file": "web-log.png",
+      "source": "a",
+      "page": 33,
+      "image": 2,
+      "sha256": "191f4cb222d74f075fba055c49f041506c73eb5ac709ae5660e26baa0a000fef"
+    }
+  ]
+}

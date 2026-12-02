@@ -1,0 +1,645 @@
+{
+  "source_folder": "https://drive.google.com/drive/folders/1Mc-aiyCwlBbLA5ChKYVP9XE5fqiTW_cW",
+  "checked_date": "2026-12-02",
+  "groups": [
+    {
+      "id": "1JTeV2r8HwAcaImdH2pkZJkxVBwKBvcY6",
+      "name": "N3345",
+      "mime": "application/vnd.google-apps.folder",
+      "children": [
+        {
+          "id": "1gnG12TWKGdQzsKh_Hw9sYA6_l5IqTKoC",
+          "name": "Гребенникова Юлия",
+          "mime": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1cV2Jx_2eBqLU887dDTwzvd91iZZ-d-BK",
+          "name": "Канте Дико",
+          "mime": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "11_EHrkZK9-hl8it2xIP2TnWnGxI4ig1l",
+          "name": "Нечаев Даниил",
+          "mime": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1gFbKQBgJLQWUddfrUNKiIPLbcmUmYHAR",
+          "name": "Просвитлюк Андрей",
+          "mime": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1bC4aVTdbWvzP3EVJBE_mnHuAfLQaoluB",
+          "name": "Цальцалько Артур",
+          "mime": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1cb80aHJ4XjjMgPeOJHOY0NC6hymympM2",
+          "name": "Чечет Виктория",
+          "mime": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1IaMWt-b4K9gm9UGFjy-AVj183DTpvSfz",
+          "name": "Шамсутдинова Рената",
+          "mime": "application/vnd.google-apps.folder"
+        }
+      ]
+    },
+    {
+      "id": "1uDIVmH82pyeBOTS7A5uk12BF0rT59ngR",
+      "name": "N3346",
+      "mime": "application/vnd.google-apps.folder",
+      "children": []
+    },
+    {
+      "id": "1G2D9NdcnJDed1n3-wU4nbDqs77KGgHYQ",
+      "name": "N3347",
+      "mime": "application/vnd.google-apps.folder",
+      "children": []
+    },
+    {
+      "id": "1RM5-32Z4-VjynWo8CJnwUOega5_ddFA0",
+      "name": "N3348",
+      "mime": "application/vnd.google-apps.folder",
+      "children": [
+        {
+          "id": "1zVymVMiJoiyn9j5VhrTQHEZijNNu8GG2",
+          "name": "Матвеев, Маслак",
+          "mime": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1uptpLxKA3XUiuXD783Y-gaNOfpL2PTs-",
+          "name": "Щигельская Александра",
+          "mime": "application/vnd.google-apps.folder"
+        }
+      ]
+    },
+    {
+      "id": "1iTi9E3oYKlfnxxv_tk6By0qHbWJhlez-",
+      "name": "N3349",
+      "mime": "application/vnd.google-apps.folder",
+      "children": [
+        {
+          "id": "1acY-NXDi7GR_hcOV5yyOaSF5gMaOLtci",
+          "name": "Бочковский Тимофей",
+          "mime": "application/vnd.google-apps.folder"
+        }
+      ]
+    },
+    {
+      "id": "11G5eAY1wTaAe1WZ9XaqfD4PFxbSdgLw_",
+      "name": "N3350",
+      "mime": "application/vnd.google-apps.folder",
+      "children": [
+        {
+          "id": "1vv6nbhjtRB2OeJSVfazXSlm77VJB0iSr",
+          "name": "Пахомов Владимир",
+          "mime": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1hm9fpQENG48s7dcQw66MWEPaVdgB49UC",
+          "name": "Сидоров КИ",
+          "mime": "application/vnd.google-apps.folder"
+        }
+      ]
+    },
+    {
+      "id": "1kAtd4av-yOfTw6QpcmvHPepeZoRuBnRs",
+      "name": "N3351",
+      "mime": "application/vnd.google-apps.folder",
+      "children": []
+    },
+    {
+      "id": "11qq_H13ejg34XcUtz-ydj7_Awkuga2gl",
+      "name": "N3352",
+      "mime": "application/vnd.google-apps.folder",
+      "children": [
+        {
+          "id": "14EmBPAR8zMhGxvIlv1rtu-xIxQnwWmST",
+          "name": "Свиржевский Алексей Денисович",
+          "mime": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ioMhgH_u8pZgXi7zhLQZDZFldF_g3CMR",
+          "name": "Эссака Ндумбе Ава ",
+          "mime": "application/vnd.google-apps.folder"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "path": [
+        "N3345",
+        "Гребенникова Юлия"
+      ],
+      "id": "1gnG12TWKGdQzsKh_Hw9sYA6_l5IqTKoC",
+      "children": []
+    },
+    {
+      "path": [
+        "N3345",
+        "Канте Дико"
+      ],
+      "id": "1cV2Jx_2eBqLU887dDTwzvd91iZZ-d-BK",
+      "children": [
+        {
+          "id": "1d8qwc2PxvShFCMBX2ljR_MEXajrDl_gt",
+          "name": "ЛР1_ПАСЗИ_КанттеД.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1qNw8HeVGEiXLpxgL-DFBXjQ9HotoDY_w",
+          "name": "ЛР2_ПАСЗИ_КантеД.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1Q2Soj1atXexpVgsFczS2BBsppP9sCZ3G",
+          "name": "ЛР3_ПАСЗИ_КантеД.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1XNUiFw6_x14aD1F14wWbDyhUDrF61eTd",
+          "name": "ЛР4_ПАСЗИ_КантеД.pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3345",
+        "Нечаев Даниил"
+      ],
+      "id": "11_EHrkZK9-hl8it2xIP2TnWnGxI4ig1l",
+      "children": [
+        {
+          "id": "1DdVUhWoo5cnHEgiyEDoG6kJ_cz8mK-Go",
+          "name": "ПАСЗИ_ЛР1_Нечаев.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1HHcH6G5ViEviEO66ps040WEQ7kwKRbsH",
+          "name": "ПАСЗИ_ЛР2_Щигельская_Нечаев.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1MIP5hqKYW6zm2f4okmGk30YJjnPsAMf_",
+          "name": "ПАСЗИ_ЛР3_Нечаев_Щигельская.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1FNcAVzhs4RFExzHDVGTpsrGtIcL7Cp-P",
+          "name": "ПАСЗИ_ЛР4_Щигельская_Нечаев.pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3345",
+        "Просвитлюк Андрей"
+      ],
+      "id": "1gFbKQBgJLQWUddfrUNKiIPLbcmUmYHAR",
+      "children": [
+        {
+          "id": "1yHDQ4prMUfmyJ62XjISfa47SESy81h4x",
+          "name": "ЛР1.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "11nYME6C0K-QCAhRCitGBxLN5m_0PkuvS",
+          "name": "ЛР2.pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3345",
+        "Цальцалько Артур"
+      ],
+      "id": "1bC4aVTdbWvzP3EVJBE_mnHuAfLQaoluB",
+      "children": []
+    },
+    {
+      "path": [
+        "N3345",
+        "Чечет Виктория"
+      ],
+      "id": "1cb80aHJ4XjjMgPeOJHOY0NC6hymympM2",
+      "children": [
+        {
+          "id": "1tHEc-fQ1evqtJW89CA6TF1NXKdNWo7DL",
+          "name": "ЛР1.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1W958ZuHddQx385Su6_kh71YObAzfvyLd",
+          "name": "ЛР2.pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3345",
+        "Шамсутдинова Рената"
+      ],
+      "id": "1IaMWt-b4K9gm9UGFjy-AVj183DTpvSfz",
+      "children": [
+        {
+          "id": "1KQCLrpQPMsXsKzXXBCB_8NpwR2dcPClm",
+          "name": "ПАСЗИ_2_ПАА_ШРР.pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3348",
+        "Щигельская Александра"
+      ],
+      "id": "1uptpLxKA3XUiuXD783Y-gaNOfpL2PTs-",
+      "children": [
+        {
+          "id": "12fVnIc43nh8TTr_vQV7ruWUOAgfrZBM0",
+          "name": "ПАСЗИ_ЛР2_Щигельская_Нечаев.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1LOe2G9PYt7PGenHtENfu7eu9cCuMRUxB",
+          "name": "ПАСЗИ_ЛР3_Нечаев_Щигельская.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1JqqKw5Y8puHyxRlTphKC_fwgfBORH09G",
+          "name": "ПАСЗИ_ЛР4_Щигельская_Нечаев.pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3349",
+        "Бочковский Тимофей"
+      ],
+      "id": "1acY-NXDi7GR_hcOV5yyOaSF5gMaOLtci",
+      "children": [
+        {
+          "id": "1f-ahQzWWs9xxbcmbqnrzvsw41ELHuWP5",
+          "name": "ЛР 1.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "14-I5KSMOiFZiZX7NJiFFULKGS08rF3Zq",
+          "name": "ЛР 3.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1aFRwi3AUIKKgK0U8LwrIPohbjuK7KQiM",
+          "name": "ЛР 4.pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3350",
+        "Пахомов Владимир"
+      ],
+      "id": "1vv6nbhjtRB2OeJSVfazXSlm77VJB0iSr",
+      "children": [
+        {
+          "id": "18oYyNbd5q1_bAw8VxlvGr77Oj8dLMLfK",
+          "name": "ПАСЗИ_ЛР1_ПахомовВЮ.pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3350",
+        "Сидоров КИ"
+      ],
+      "id": "1hm9fpQENG48s7dcQw66MWEPaVdgB49UC",
+      "children": [
+        {
+          "id": "1BiY9mYMEjgGCxiDjog2rn7IC9XntHzLl",
+          "name": "Лаб1_ПАСЗИ_СидоровКИ_N3350 (1).pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3352",
+        "Свиржевский Алексей Денисович"
+      ],
+      "id": "14EmBPAR8zMhGxvIlv1rtu-xIxQnwWmST",
+      "children": [
+        {
+          "id": "1wK_KVyOIhqXBypXoHSTUodpxNCYA-dNT",
+          "name": "ЛР №1.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1HDOw-aSY_m6_eG4WRD1BiS8pKEmvfKnl",
+          "name": "ЛР №2.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1Ug15Z7bMtRRvfLfvliyjfqS0wGAFn3Z-",
+          "name": "ЛР №4.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1uuGIWl9GXCr--X-NcRyJ6g3motF8FL2U",
+          "name": "практическое задание (ЛР3).pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    },
+    {
+      "path": [
+        "N3352",
+        "Эссака Ндумбе Ава "
+      ],
+      "id": "1ioMhgH_u8pZgXi7zhLQZDZFldF_g3CMR",
+      "children": [
+        {
+          "id": "1kpSMFsthWH6CWR0LriCqhjKxVj-pUjET",
+          "name": "ЛР1_ПАСЗИ.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1aDWP3KRnf8vq64__5f4JLWsnRAN7yShU",
+          "name": "ЛР2_ПАСЗИ_.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1Pd2ydv6egJ6CZc9uB02dZD3WMXvcznXQ",
+          "name": "ЛР3_ПАСЗИ.pdf",
+          "mime": "application/pdf"
+        },
+        {
+          "id": "1HQXXltJ275Mjpl7y3zcasvuHe_s-sjer",
+          "name": "ЛР4_ПАСЗИ_.pdf",
+          "mime": "application/pdf"
+        }
+      ]
+    }
+  ],
+  "scan_errors": [
+    {
+      "path": [
+        "N3348",
+        "Матвеев, Маслак"
+      ],
+      "id": "1zVymVMiJoiyn9j5VhrTQHEZijNNu8GG2",
+      "error": "Публичная ссылка перенаправляет на вход в Google; содержимое не проверено.",
+      "status": "login_required",
+      "source_url": "https://drive.google.com/drive/folders/1zVymVMiJoiyn9j5VhrTQHEZijNNu8GG2"
+    }
+  ],
+  "reports": [
+    {
+      "id": "1Q2Soj1atXexpVgsFczS2BBsppP9sCZ3G",
+      "name": "ЛР3_ПАСЗИ_КантеД.pdf",
+      "mime": "application/pdf",
+      "folder_path": [
+        "N3345",
+        "Канте Дико"
+      ],
+      "folder_id": "1cV2Jx_2eBqLU887dDTwzvd91iZZ-d-BK",
+      "source_url": "https://drive.google.com/file/d/1Q2Soj1atXexpVgsFczS2BBsppP9sCZ3G/view",
+      "local_path": "N3345/Канте Дико/ЛР3_ПАСЗИ_КантеД.pdf",
+      "bytes": 2296549,
+      "sha256": "93b39efb3b0956523f79644c3fb56aaf6aa4c5230674248279aad807d76cfb53",
+      "pages": 36
+    },
+    {
+      "id": "1MIP5hqKYW6zm2f4okmGk30YJjnPsAMf_",
+      "name": "ПАСЗИ_ЛР3_Нечаев_Щигельская.pdf",
+      "mime": "application/pdf",
+      "folder_path": [
+        "N3345",
+        "Нечаев Даниил"
+      ],
+      "folder_id": "11_EHrkZK9-hl8it2xIP2TnWnGxI4ig1l",
+      "source_url": "https://drive.google.com/file/d/1MIP5hqKYW6zm2f4okmGk30YJjnPsAMf_/view",
+      "local_path": "N3345/Нечаев Даниил/ПАСЗИ_ЛР3_Нечаев_Щигельская.pdf",
+      "bytes": 1165019,
+      "sha256": "12c82bd0c9720e04e2d014789dde5fc9d59e0cd72ede53c2427c1eadf63f356c",
+      "pages": 26
+    },
+    {
+      "id": "1LOe2G9PYt7PGenHtENfu7eu9cCuMRUxB",
+      "name": "ПАСЗИ_ЛР3_Нечаев_Щигельская.pdf",
+      "mime": "application/pdf",
+      "folder_path": [
+        "N3348",
+        "Щигельская Александра"
+      ],
+      "folder_id": "1uptpLxKA3XUiuXD783Y-gaNOfpL2PTs-",
+      "source_url": "https://drive.google.com/file/d/1LOe2G9PYt7PGenHtENfu7eu9cCuMRUxB/view",
+      "local_path": "N3348/Щигельская Александра/ПАСЗИ_ЛР3_Нечаев_Щигельская.pdf",
+      "bytes": 1165019,
+      "sha256": "12c82bd0c9720e04e2d014789dde5fc9d59e0cd72ede53c2427c1eadf63f356c",
+      "pages": 26,
+      "identical_to": "N3345/Нечаев Даниил/ПАСЗИ_ЛР3_Нечаев_Щигельская.pdf"
+    },
+    {
+      "id": "14-I5KSMOiFZiZX7NJiFFULKGS08rF3Zq",
+      "name": "ЛР 3.pdf",
+      "mime": "application/pdf",
+      "folder_path": [
+        "N3349",
+        "Бочковский Тимофей"
+      ],
+      "folder_id": "1acY-NXDi7GR_hcOV5yyOaSF5gMaOLtci",
+      "source_url": "https://drive.google.com/file/d/14-I5KSMOiFZiZX7NJiFFULKGS08rF3Zq/view",
+      "local_path": "N3349/Бочковский Тимофей/ЛР 3.pdf",
+      "bytes": 229413,
+      "sha256": "55b489b6efb867f46a6b3acad9ce506f7465b40eb6893386db0603b2d2cd8a6e",
+      "pages": 7
+    },
+    {
+      "id": "1uuGIWl9GXCr--X-NcRyJ6g3motF8FL2U",
+      "name": "практическое задание (ЛР3).pdf",
+      "mime": "application/pdf",
+      "folder_path": [
+        "N3352",
+        "Свиржевский Алексей Денисович"
+      ],
+      "folder_id": "14EmBPAR8zMhGxvIlv1rtu-xIxQnwWmST",
+      "source_url": "https://drive.google.com/file/d/1uuGIWl9GXCr--X-NcRyJ6g3motF8FL2U/view",
+      "local_path": "N3352/Свиржевский Алексей Денисович/практическое задание (ЛР3).pdf",
+      "bytes": 262842,
+      "sha256": "2ef8ec949b0924360f0934ae5e77170c8df129ae4b46a5cf0cf579c4726e6d01",
+      "pages": 7
+    },
+    {
+      "id": "1Pd2ydv6egJ6CZc9uB02dZD3WMXvcznXQ",
+      "name": "ЛР3_ПАСЗИ.pdf",
+      "mime": "application/pdf",
+      "folder_path": [
+        "N3352",
+        "Эссака Ндумбе Ава "
+      ],
+      "folder_id": "1ioMhgH_u8pZgXi7zhLQZDZFldF_g3CMR",
+      "source_url": "https://drive.google.com/file/d/1Pd2ydv6egJ6CZc9uB02dZD3WMXvcznXQ/view",
+      "local_path": "N3352/Эссака Ндумбе Ава/ЛР3_ПАСЗИ.pdf",
+      "bytes": 2296549,
+      "sha256": "93b39efb3b0956523f79644c3fb56aaf6aa4c5230674248279aad807d76cfb53",
+      "pages": 36,
+      "identical_to": "N3345/Канте Дико/ЛР3_ПАСЗИ_КантеД.pdf"
+    }
+  ],
+  "summary": {
+    "groups_checked": 8,
+    "student_folders_checked": 13,
+    "student_folders_requiring_login": 1,
+    "downloaded_pdfs": 6,
+    "unique_pdfs": 4,
+    "unique_kaspersky_reports": 2,
+    "unique_reports_on_other_topics": 2
+  },
+  "assessments": [
+    {
+      "authors": [
+        "Канте Дико",
+        "Сиссоко Юнусса",
+        "Эссака Ндумбе Ава Кевин Шансе"
+      ],
+      "canonical_file": "N3345/Канте Дико/ЛР3_ПАСЗИ_КантеД.pdf",
+      "topic": "Kaspersky Small Office Security",
+      "pages": 36,
+      "coverage": "Описаны все шесть частей задания; показаны EICAR, блокировка Notepad, Firewall до/после и журнал, Secret Vault, резервное копирование с SHA-256, оба теста AMTSO.",
+      "observations": [
+        {
+          "pages": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "note": "Есть TCP-проверка до/после и события Firewall; отключение или удаление правила после теста в отчёте не описано."
+        },
+        {
+          "pages": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "note": "Показаны создание сейфа, запрос пароля и документы после разблокировки; не разобрана судьба исходных незашифрованных копий."
+        },
+        {
+          "pages": [
+            23,
+            24,
+            25,
+            26
+          ],
+          "note": "Есть исходные хеши, изменение/удаление, восстановление и повторные хеши."
+        }
+      ]
+    },
+    {
+      "authors": [
+        "Нечаев Даниил Дмитриевич",
+        "Щигельская Александра Максимовна"
+      ],
+      "canonical_file": "N3345/Нечаев Даниил/ПАСЗИ_ЛР3_Нечаев_Щигельская.pdf",
+      "topic": "Kaspersky Small Office Security",
+      "pages": 26,
+      "coverage": "Описаны все шесть частей; подробно показаны события защиты, контроль запуска, TCP до/после, резервное копирование и SHA-256.",
+      "observations": [
+        {
+          "pages": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "note": "В первом разделе использован реальный образец Petya вместо безопасного EICAR; отдельно исследованы Safe Browsing и File Anti-Virus."
+        },
+        {
+          "pages": [
+            14
+          ],
+          "note": "Текст заявляет отказ при открытии файла через Проводник, но рисунок 19 показывает диалог разблокировки сейфа с ошибкой пароля. Иллюстрация подтверждает другой сценарий."
+        },
+        {
+          "pages": [
+            15
+          ],
+          "note": "Отдельно разобрано, что исходные копии документов остаются вне сейфа."
+        },
+        {
+          "pages": [
+            24,
+            26
+          ],
+          "note": "В практическом описании фишинга указан testsafebrowsing.appspot.com, а заключение обобщает тестирование как выполненное на AMTSO."
+        },
+        {
+          "pages": [
+            26
+          ],
+          "note": "Фраза об изменении группы доверия на Block startup смешивает группу доверия и действие запрета запуска."
+        }
+      ]
+    },
+    {
+      "authors": [
+        "Киселева Анна Николаевна",
+        "Гребенникова Юлия Дмитриевна",
+        "Бочковский Тимофей Алексеевич"
+      ],
+      "canonical_file": "N3349/Бочковский Тимофей/ЛР 3.pdf",
+      "topic": "Уязвимость Dallas Lock 8.0",
+      "pages": 7,
+      "coverage": "Другая тема, шесть экспериментов Kaspersky отсутствуют.",
+      "observations": [
+        {
+          "pages": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "note": "Показаны настройка запрета и две попытки чтения, с обычным путём и явным безымянным потоком NTFS. Указана BDU:2016-01520; точный номер сборки и источник карточки уязвимости не приведены."
+        }
+      ]
+    },
+    {
+      "authors": [
+        "Свиржевский Алексей Денисович",
+        "Николаева Виктория Андреевна"
+      ],
+      "canonical_file": "N3352/Свиржевский Алексей Денисович/практическое задание (ЛР3).pdf",
+      "topic": "Уязвимости Secret Net Studio",
+      "pages": 7,
+      "coverage": "Другая тема, шесть экспериментов Kaspersky отсутствуют.",
+      "observations": [
+        {
+          "pages": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "note": "Показаны отказ в обычном режиме и открытие файла в Safe Mode. Вывод об архитектуре программных СЗИ шире описанного эксперимента: версия продукта, конфигурация защиты загрузки и диагностика загруженных драйверов не приведены."
+        },
+        {
+          "pages": [
+            5,
+            6
+          ],
+          "note": "На рисунке успешного открытия показан пустой файл (0 КБ); текущая учётная запись после перезагрузки отдельно не зафиксирована. Это ограничивает доказательство доступа к защищённому содержимому."
+        }
+      ]
+    }
+  ],
+  "assessment_scope": "Анализ текста и иллюстраций скачанных отчётов; эксперименты не воспроизводились, факт зачёта не проверялся."
+}
