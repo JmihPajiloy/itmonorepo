@@ -1,0 +1,82 @@
+{
+  "sha256": "cbac1d9a2fb42abf4f2cd940fcd0157cad19ea71499890fc5f70f0c0d9e7a054",
+  "file_size": 2849792,
+  "salt": "2bq89u79",
+  "salt_va": "0x65d341",
+  "salt_file_offset": "0x25c141",
+  "target_hex": "36 30 41 3d 38 77 31 35",
+  "target_va": "0x65d29d",
+  "target_file_offset": "0x25c09d",
+  "password": "d20eabfl",
+  "forward_matches": true,
+  "unique_in_assignment_alphabet": true,
+  "single_character_mutations_rejected": 280,
+  "bit_string_pairs_checked": 1296,
+  "trace": [
+    {
+      "position": 1,
+      "salt": "2",
+      "salt_minus_48": 2,
+      "target_hex": "36",
+      "password_minus_48": 52,
+      "password": "d"
+    },
+    {
+      "position": 2,
+      "salt": "b",
+      "salt_minus_48": 50,
+      "target_hex": "30",
+      "password_minus_48": 2,
+      "password": "2"
+    },
+    {
+      "position": 3,
+      "salt": "q",
+      "salt_minus_48": 65,
+      "target_hex": "41",
+      "password_minus_48": 0,
+      "password": "0"
+    },
+    {
+      "position": 4,
+      "salt": "8",
+      "salt_minus_48": 8,
+      "target_hex": "3d",
+      "password_minus_48": 53,
+      "password": "e"
+    },
+    {
+      "position": 5,
+      "salt": "9",
+      "salt_minus_48": 9,
+      "target_hex": "38",
+      "password_minus_48": 49,
+      "password": "a"
+    },
+    {
+      "position": 6,
+      "salt": "u",
+      "salt_minus_48": 69,
+      "target_hex": "77",
+      "password_minus_48": 50,
+      "password": "b"
+    },
+    {
+      "position": 7,
+      "salt": "7",
+      "salt_minus_48": 7,
+      "target_hex": "31",
+      "password_minus_48": 54,
+      "password": "f"
+    },
+    {
+      "position": 8,
+      "salt": "9",
+      "salt_minus_48": 9,
+      "target_hex": "35",
+      "password_minus_48": 60,
+      "password": "l"
+    }
+  ],
+  "verification_kind": "static reconstruction and Python model"
+}

@@ -1,0 +1,26 @@
+  40317e:      	push	0x65d29d
+  403183:      	lea	edx, [ebp - 0x18]
+  403186:      	push	edx
+  403187:      	call	0x65b454
+  40318c:      	add	esp, 0x8
+  40318f:      	inc	dword ptr [ebp - 0x2c]
+  403192:      	lea	ecx, [ebp - 0x18]
+  403195:      	push	ecx
+  403196:      	push	0x669638
+  40319b:      	call	0x65b524
+  40403e:      	push	0x669638
+  404043:      	push	0x65d220
+  404048:      	call	0x65b5c0
+  40404d:      	add	esp, 0x8
+  404050:      	test	al, al
+  404052:      	je	0x4040c6
+  404453:      	push	0x65d341
+  404458:      	lea	eax, [ebp - 0xc]
+  40445b:      	push	eax
+  40445c:      	call	0x65b454
+  404461:      	add	esp, 0x8
+  404464:      	inc	dword ptr [ebp - 0x24]
+  404467:      	mov	edx, dword ptr [eax]
+  404469:      	mov	ecx, dword ptr [ebp - 0x44]
+  40446c:      	mov	eax, dword ptr [ecx + 0x3d0]
+  404472:      	call	0x52e684
