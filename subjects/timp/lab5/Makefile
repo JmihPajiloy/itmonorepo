@@ -1,4 +1,4 @@
-PYTHON ?= python3
+PYTHON ?= $(or $(wildcard .venv/bin/python),python3)
 TYPST ?= typst
 
 .PHONY: help check report run
