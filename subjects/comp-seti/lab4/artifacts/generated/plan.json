@@ -1,0 +1,156 @@
+{
+  "vlans": [
+    {
+      "id": 90,
+      "name": "IT",
+      "network": "10.90.0.0",
+      "gateway": "10.90.0.1",
+      "dhcp": [
+        "10.90.0.10",
+        "10.90.0.100"
+      ]
+    },
+    {
+      "id": 100,
+      "name": "ACCOUNTING",
+      "network": "10.100.0.0",
+      "gateway": "10.100.0.1",
+      "dhcp": [
+        "10.100.0.10",
+        "10.100.0.100"
+      ]
+    },
+    {
+      "id": 110,
+      "name": "SALES",
+      "network": "10.110.0.0",
+      "gateway": "10.110.0.1",
+      "dhcp": [
+        "10.110.0.10",
+        "10.110.0.100"
+      ]
+    }
+  ],
+  "pcs": [
+    {
+      "name": "PC1",
+      "vlan": 90,
+      "switch": "IOU1",
+      "port": 2,
+      "static": "10.90.0.200"
+    },
+    {
+      "name": "PC2",
+      "vlan": 90,
+      "switch": "IOU2",
+      "port": 3,
+      "static": "10.90.0.201"
+    },
+    {
+      "name": "PC3",
+      "vlan": 110,
+      "switch": "IOU2",
+      "port": 1,
+      "static": "10.110.0.200"
+    },
+    {
+      "name": "PC4",
+      "vlan": 100,
+      "switch": "IOU3",
+      "port": 1,
+      "static": "10.100.0.200"
+    }
+  ],
+  "links": [
+    {
+      "a": "R1",
+      "port_a": "Ethernet0/0",
+      "b": "IOU1",
+      "port_b": "Ethernet0/0",
+      "mode": "trunk",
+      "vlans": [
+        90,
+        100,
+        110
+      ]
+    },
+    {
+      "a": "IOU1",
+      "port_a": "Ethernet0/1",
+      "b": "IOU2",
+      "port_b": "Ethernet0/0",
+      "mode": "trunk",
+      "vlans": [
+        90,
+        100,
+        110
+      ]
+    },
+    {
+      "a": "IOU2",
+      "port_a": "Ethernet0/2",
+      "b": "IOU3",
+      "port_b": "Ethernet0/0",
+      "mode": "trunk",
+      "vlans": [
+        90,
+        100,
+        110
+      ]
+    },
+    {
+      "a": "IOU1",
+      "port_a": "Ethernet0/2",
+      "b": "PC1",
+      "port_b": "eth0",
+      "mode": "access",
+      "vlans": [
+        90
+      ]
+    },
+    {
+      "a": "IOU2",
+      "port_a": "Ethernet0/3",
+      "b": "PC2",
+      "port_b": "eth0",
+      "mode": "access",
+      "vlans": [
+        90
+      ]
+    },
+    {
+      "a": "IOU2",
+      "port_a": "Ethernet0/1",
+      "b": "PC3",
+      "port_b": "eth0",
+      "mode": "access",
+      "vlans": [
+        110
+      ]
+    },
+    {
+      "a": "IOU3",
+      "port_a": "Ethernet0/1",
+      "b": "PC4",
+      "port_b": "eth0",
+      "mode": "access",
+      "vlans": [
+        100
+      ]
+    }
+  ],
+  "management": [
+    {
+      "switch": "IOU1",
+      "address": "10.90.0.2"
+    },
+    {
+      "switch": "IOU2",
+      "address": "10.90.0.3"
+    },
+    {
+      "switch": "IOU3",
+      "address": "10.90.0.4"
+    }
+  ]
+}

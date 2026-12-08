@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 504" role="img">
+  <title>Топология VLAN варианта 2</title>
+  <desc>R1, IOU1, IOU2 и IOU3 образуют каскад. PC1 на IOU1 и PC2 на IOU2 входят в VLAN 90.
+    PC3 на IOU2 входит в VLAN 110, PC4 на IOU3 входит в VLAN 100.</desc>
+  <defs>
+    <g id="router" stroke="#22394c" stroke-width="2" fill="none">
+      <circle r="24" fill="white"/>
+      <path d="M-15 0h30m-5-5 5 5-5 5m-20-10-5 5 5 5M0-15v30m-5-5 5 5 5-5m-10-20 5-5 5 5"/>
+    </g>
+    <g id="switch" stroke="#22394c" stroke-width="2" fill="none">
+      <rect x="-35" y="-17" width="70" height="34" fill="white"/>
+      <path d="M-23-6h46m-5-4 5 4-5 4M23 6h-46m5-4-5 4 5 4"/>
+    </g>
+    <g id="pc" stroke="#262626" stroke-width="1.7" fill="none">
+      <rect x="-21" width="42" height="26" fill="white"/>
+      <path d="M0 26v8m-13 0h26"/>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#262626">
+    <path d="M462 41h31" stroke="#22394c" stroke-width="2.6"/>
+    <text x="504" y="47">Транк 802.1Q</text>
+    <text x="504" y="68">VLAN 90, 100, 110</text>
+    <path d="M462 90h31" stroke="#262626" stroke-width="1.35"/>
+    <text x="504" y="96">Порт доступа</text>
+    <rect x="416" y="382" width="221" height="70" fill="none"
+      stroke="#555" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="526.5" y="474" text-anchor="middle">VLAN 90</text>
+    <text x="526.5" y="496" text-anchor="middle">10.90.0.0/16</text>
+    <rect x="37" y="382" width="96" height="70" fill="none"
+      stroke="#555" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="85" y="474" text-anchor="middle">VLAN 100</text>
+    <text x="85" y="496" text-anchor="middle">10.100.0.0/16</text>
+    <rect x="167" y="382" width="96" height="70" fill="none"
+      stroke="#555" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="215" y="474" text-anchor="middle">VLAN 110</text>
+    <text x="215" y="496" text-anchor="middle">10.110.0.0/16</text>
+    <path d="M344 72V130" fill="none" stroke="#22394c" stroke-width="2.6"/>
+    <text x="356" y="88" text-anchor="start">Et0/0</text>
+    <text x="356" y="122" text-anchor="start">Et0/0</text>
+    <path d="M309 147H215V219" fill="none" stroke="#22394c" stroke-width="2.6"/>
+    <text x="296" y="137" text-anchor="end">Et0/1</text>
+    <text x="226" y="209" text-anchor="start">Et0/0</text>
+    <path d="M180 236H85V297" fill="none" stroke="#22394c" stroke-width="2.6"/>
+    <text x="170" y="226" text-anchor="end">Et0/2</text>
+    <text x="96" y="287" text-anchor="start">Et0/0</text>
+    <path d="M379 147H589V391" fill="none" stroke="#262626" stroke-width="1.35"/>
+    <text x="391" y="137" text-anchor="start">Et0/2</text>
+    <text x="601" y="370" text-anchor="start">eth0</text>
+    <path d="M250 236H464V391" fill="none" stroke="#262626" stroke-width="1.35"/>
+    <text x="262" y="226" text-anchor="start">Et0/3</text>
+    <text x="476" y="370" text-anchor="start">eth0</text>
+    <path d="M215 253V391" fill="none" stroke="#262626" stroke-width="1.35"/>
+    <text x="226" y="275" text-anchor="start">Et0/1</text>
+    <text x="226" y="370" text-anchor="start">eth0</text>
+    <path d="M85 331V391" fill="none" stroke="#262626" stroke-width="1.35"/>
+    <text x="75" y="348" text-anchor="end">Et0/1</text>
+    <text x="96" y="370" text-anchor="start">eth0</text>
+    <use href="#router" x="344" y="48"/>
+    <text x="381" y="54" text-anchor="start" font-weight="bold">R1</text>
+    <use href="#switch" x="344" y="147"/>
+    <text x="300" y="169" text-anchor="end" font-weight="bold">IOU1</text>
+    <use href="#switch" x="215" y="236"/>
+    <text x="171" y="260" text-anchor="end" font-weight="bold">IOU2</text>
+    <use href="#switch" x="85" y="314"/>
+    <text x="130" y="320" text-anchor="start" font-weight="bold">IOU3</text>
+    <use href="#pc" x="589" y="391"/>
+    <text x="589" y="444" text-anchor="middle" font-weight="bold">PC1</text>
+    <use href="#pc" x="464" y="391"/>
+    <text x="464" y="444" text-anchor="middle" font-weight="bold">PC2</text>
+    <use href="#pc" x="215" y="391"/>
+    <text x="215" y="444" text-anchor="middle" font-weight="bold">PC3</text>
+    <use href="#pc" x="85" y="391"/>
+    <text x="85" y="444" text-anchor="middle" font-weight="bold">PC4</text>
+  </g>
+</svg>

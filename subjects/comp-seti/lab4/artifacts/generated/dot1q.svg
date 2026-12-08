@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 183" role="img">
+  <title>Формат Ethernet-кадра с тегом 802.1Q</title>
+  <desc>Четырёхбайтовый тег расположен после MAC-адреса источника. Поле TCI содержит PCP, DEI и VID.</desc>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#182c44">
+    <path d="M250 30V23h60m88 0h60v7" fill="none" stroke="#1c5487" stroke-width="1.5"/>
+    <text x="354" y="28" fill="#164476" font-weight="bold">802.1Q</text>
+    <g fill="#f2f5f8" stroke="#8697a8" stroke-width="1.2">
+      <rect x="2" y="37" width="120" height="60" rx="5"/>
+      <rect x="126" y="37" width="120" height="60" rx="5"/>
+      <rect x="462" y="37" width="118" height="60" rx="5"/>
+      <rect x="584" y="37" width="92" height="60" rx="5"/>
+      <rect x="680" y="37" width="78" height="60" rx="5"/>
+    </g>
+    <g stroke="#1c5487" stroke-width="1.5">
+      <rect x="250" y="37" width="100" height="60" rx="5" fill="#eaf3fc"/>
+      <rect x="354" y="37" width="104" height="60" rx="5" fill="#1c5487"/>
+    </g>
+    <text x="62" y="62">MAC-адрес</text><text x="62" y="84">получателя</text>
+    <text x="186" y="62">MAC-адрес</text><text x="186" y="84">источника</text>
+    <text x="300" y="62" font-weight="bold">TPID</text><text x="300" y="84">0x8100</text>
+    <text x="406" y="62" font-weight="bold" fill="#fff">TCI</text><text x="406" y="84" fill="#fff">16 бит</text>
+    <text x="521" y="73">EtherType</text><text x="630" y="73">Данные</text><text x="719" y="73">FCS</text>
+    <path d="M406 97v24m-140 10v-10h320v10" fill="none" stroke="#1c5487" stroke-width="1.5"/>
+    <g fill="#eaf3fc" stroke="#a6c4df">
+      <rect x="266" y="132" width="89" height="46" rx="5"/>
+      <rect x="359" y="132" width="86" height="46" rx="5"/>
+      <rect x="449" y="132" width="137" height="46" rx="5"/>
+    </g>
+    <text x="310.5" y="151" font-weight="bold">PCP</text><text x="310.5" y="171" font-size="16">3 бита</text>
+    <text x="402" y="151" font-weight="bold">DEI</text><text x="402" y="171" font-size="16">1 бит</text>
+    <text x="517.5" y="151" font-weight="bold">VID</text><text x="517.5" y="171" font-size="16">12 бит</text>
+  </g>
+</svg>

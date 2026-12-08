@@ -1,0 +1,25 @@
+# Вычислительный сервер GNS3 (второй сервер в схеме «GUI на macOS — узлы в контейнере»).
+# Имя узла и MAC-адрес eth0 фиксированы: лицензия IOL привязана к ним.
+services:
+  compute:
+    build: .
+    # Базовый образ существует только для linux/amd64
+    platform: linux/amd64
+    image: comp-seti-lab4-compute:2.2.63
+    container_name: comp-seti-lab4-compute
+    hostname: gns3-lab4
+    mac_address: "02:42:04:04:04:04"
+    restart: unless-stopped
+    ports:
+      # API сервера для контроллера на macOS
+      - "127.0.0.1:3081:3080/tcp"
+      # Консоли узлов (диапазон console_start_port_range — console_end_port_range)
+      - "127.0.0.1:5000-5100:5000-5100/tcp"
+    volumes:
+      # Образы и рабочие файлы переживают пересоздание контейнера
+      - gns3-data:/home/gns3/GNS3
+      - gns3-config:/home/gns3/.config/GNS3
+
+volumes:
+  gns3-data:
+  gns3-config:
