@@ -2,6 +2,7 @@
 #import "/subjects/timp/title-page.typ": timp-title-page
 
 #show: gost.with(hide-title: true)
+#set text(font: "Times New Roman", lang: "ru")
 
 #timp-title-page(
   2,
