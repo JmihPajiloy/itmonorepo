@@ -1,4 +1,4 @@
-"""Явный экспорт сведений клиента для передачи через страницу учебного стенда."""
+"""Локальный экспорт полного набора сведений клиента с явным согласием."""
 import argparse
 import json
 from pathlib import Path
@@ -16,7 +16,6 @@ def main():
                     "компьютера, процессор, память и ОС.\n")
     write_private(args.output, json.dumps(system_info(), ensure_ascii=False, indent=2).encode())
     print("Сведения сохранены локально: " + str(args.output.resolve()))
-    print("Откройте страницу стенда, выберите этот файл и подтвердите передачу.")
 
 
 if __name__ == "__main__":

@@ -45,11 +45,14 @@ def issue_certificate(folder):
     )
 
 
-def api(route, token, payload=None):
+def api(route, payload=None, *, token=None):
+    headers = {"Content-Type": "application/json"}
+    if token is not None:
+        headers["Authorization"] = "Bearer " + token
     request = Request(
         URL + route,
         data=json.dumps(payload).encode("utf-8") if payload is not None else None,
-        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+        headers=headers,
     )
     context = ssl.create_default_context(cafile="/server.crt")
     with urlopen(request, context=context, timeout=10) as response:
@@ -75,7 +78,7 @@ def client(repeat):
     }
     own_ip = socket.gethostbyname(socket.gethostname())
     for _ in range(repeat):
-        status, result = api("collect", os.environ["TIMP_CHECK_TOKEN"], payload)
+        status, result = api("collect", payload)
         if status != 201 or result != {"saved": True, "complete": True, "peer_ip": own_ip}:
             raise RuntimeError(f"Сервер не подтвердил полную запись от {own_ip}")
     return {"peer_ip": own_ip, "client_id": payload["client_id"], "records": repeat}
@@ -107,11 +110,10 @@ def run_experiment(image):
     with tempfile.TemporaryDirectory(prefix="timp3-tls-") as temp, ExitStack() as cleanup:
         config = Path(temp)
         issue_certificate(config)
-        tokens = {role: secrets.token_urlsafe(32) for role in ("collect", "admin")}
-        for role, token in tokens.items():
-            path = config / (role + ".token")
-            path.write_text(token, encoding="ascii")
-            path.chmod(0o600)
+        admin_token = secrets.token_urlsafe(32)
+        token_path = config / "admin.token"
+        token_path.write_text(admin_token, encoding="ascii")
+        token_path.chmod(0o600)
         docker("network", "create", "--internal", name)
         cleanup.callback(docker, "network", "rm", name)
         docker("volume", "create", name)
@@ -125,7 +127,7 @@ def run_experiment(image):
             *mount(name, "/data", kind="volume", readonly=False),
             image, "python", "-B", "/app/collector.py", "--bind", "0.0.0.0",
             "--cert", "/config/server.crt", "--key", "/config/server.key", "--storage", "/data",
-            "--collect-token-file", "/config/collect.token", "--admin-token-file", "/config/admin.token",
+            "--admin-token-file", "/config/admin.token",
         )
         cleanup.callback(docker, "rm", "-f", name)
         wait_for_server(name)
@@ -136,14 +138,13 @@ def run_experiment(image):
             docker("run", "--detach", "--name", container, *guest, *shared, image, "sleep", "300")
             cleanup.callback(docker, "rm", "-f", container)
             clients.append(json.loads(docker(
-                "exec", "--env", "TIMP_CHECK_TOKEN", container,
+                "exec", container,
                 "python", "-B", "/app/check_network.py", "client", str(count),
-                env=dict(os.environ, TIMP_CHECK_TOKEN=tokens["collect"]),
             )))
         stats = json.loads(docker(
-            "run", "--rm", *guest, *shared, "--env", "TIMP_CHECK_TOKEN",
+            "run", "--rm", *guest, *shared, "--env", "TIMP_CHECK_ADMIN_TOKEN",
             image, "python", "-B", "/app/check_network.py", "stats",
-            env=dict(os.environ, TIMP_CHECK_TOKEN=tokens["admin"]),
+            env=dict(os.environ, TIMP_CHECK_ADMIN_TOKEN=admin_token),
         ))
         stored = json.loads(docker(
             "run", "--rm", *guest, "--network", "none", *mount(name, "/data", kind="volume"),
@@ -167,7 +168,8 @@ def run_experiment(image):
         "records_by_ip": {address: len(stored[address]) for address in addresses},
         "statistics": stats,
     }
-    path = ROOT / "verification/container-network.json"
+    path = ROOT / "verification/current/container-network.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"HTTPS: {stats['clients']} клиента с разными IP, {result['records']} записей на общем томе.")
 
@@ -183,7 +185,7 @@ def main():
     elif args.mode == "client":
         print(json.dumps(client(args.repeat)))
     elif args.mode == "stats":
-        print(json.dumps(api("stats", os.environ["TIMP_CHECK_TOKEN"])[1]))
+        print(json.dumps(api("stats", token=os.environ["TIMP_CHECK_ADMIN_TOKEN"])[1]))
     else:
         print(json.dumps(volume_summary()))
 

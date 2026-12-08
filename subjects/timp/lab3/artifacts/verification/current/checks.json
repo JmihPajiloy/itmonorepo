@@ -1,0 +1,164 @@
+{
+  "executed_at": "2026-12-03T11:23:23.948093+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.9.6",
+  "checks": [
+    {
+      "name": "new_directory_and_signed_encrypted_file",
+      "passed": true
+    },
+    {
+      "name": "no_plaintext_system_fields_in_sys_tat",
+      "passed": true
+    },
+    {
+      "name": "encrypted_private_key_outside_installation",
+      "passed": true
+    },
+    {
+      "name": "existing_directory_preserves_user_files",
+      "passed": true
+    },
+    {
+      "name": "failed_install_rolls_back_only_its_files",
+      "passed": true
+    },
+    {
+      "name": "same_directory_and_section_usable_after_failure",
+      "passed": true
+    },
+    {
+      "name": "reinstallation_does_not_overwrite",
+      "passed": true
+    },
+    {
+      "name": "wrong_section_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_password_rejected",
+      "passed": true
+    },
+    {
+      "name": "other_file_path_rejected",
+      "passed": true
+    },
+    {
+      "name": "macos_immutable_blocks_write",
+      "passed": true
+    },
+    {
+      "name": "macos_immutable_blocks_delete",
+      "passed": true
+    },
+    {
+      "name": "macos_immutable_blocks_rename",
+      "passed": true
+    },
+    {
+      "name": "changed_document_rejected",
+      "passed": true
+    },
+    {
+      "name": "changed_signature_rejected",
+      "passed": true
+    },
+    {
+      "name": "substituted_public_key_rejected",
+      "passed": true
+    },
+    {
+      "name": "installed_viewer_cli_and_fail_closed",
+      "passed": true
+    },
+    {
+      "name": "macos_open_application_built",
+      "passed": true
+    },
+    {
+      "name": "test_did_not_register_open",
+      "passed": true
+    },
+    {
+      "name": "native_export_requires_consent",
+      "passed": true
+    },
+    {
+      "name": "no_export_before_consent",
+      "passed": true
+    },
+    {
+      "name": "native_export_contains_required_real_fields",
+      "passed": true
+    },
+    {
+      "name": "consent_required_on_server",
+      "passed": true
+    },
+    {
+      "name": "statistics_requires_admin_token",
+      "passed": true
+    },
+    {
+      "name": "uuid_path_traversal_rejected",
+      "passed": true
+    },
+    {
+      "name": "non_string_client_id_rejected",
+      "passed": true
+    },
+    {
+      "name": "body_size_limit",
+      "passed": true
+    },
+    {
+      "name": "rejected_submissions_not_saved",
+      "passed": true
+    },
+    {
+      "name": "collection_without_token",
+      "passed": true
+    },
+    {
+      "name": "real_peer_ip_used",
+      "passed": true
+    },
+    {
+      "name": "admin_can_read_statistics",
+      "passed": true
+    },
+    {
+      "name": "raw_records_not_exposed_over_http",
+      "passed": true
+    },
+    {
+      "name": "four_clients_sent_browser_fields_only",
+      "passed": true
+    },
+    {
+      "name": "repeat_submission_deduplicated",
+      "passed": true
+    },
+    {
+      "name": "network_records_grouped_by_real_ip",
+      "passed": true
+    }
+  ],
+  "passed": 35,
+  "browser_executed": true,
+  "windows_executed": false,
+  "os_open_registration_executed": false,
+  "reboot_executed": false,
+  "network_statistics": {
+    "clients": 4,
+    "complete_clients": 0,
+    "peer_ips": [
+      "127.0.0.1"
+    ],
+    "os_counts": {},
+    "cpu_counts": {},
+    "memory_gib": null,
+    "logical_cpus": null
+  },
+  "task_sha256": "2749eeafd1a4b54b0bf32e5acb5552ab73be88bd6044d3a9f47e3ea029ce031b"
+}

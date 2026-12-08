@@ -1,0 +1,11 @@
+{
+  "clients": 4,
+  "complete_clients": 0,
+  "peer_ips": [
+    "127.0.0.1"
+  ],
+  "os_counts": {},
+  "cpu_counts": {},
+  "memory_gib": null,
+  "logical_cpus": null
+}

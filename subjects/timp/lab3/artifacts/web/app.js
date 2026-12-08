@@ -1,15 +1,6 @@
 "use strict";
-const byId = id => document.getElementById(id);
-const form = byId("form");
-const fileInput = byId("native");
-const consent = byId("consent");
-const status = byId("status");
-const submit = form.querySelector("button");
-let clientId = localStorage.getItem("timp-lab3-client-id");
-if (!clientId) {
-  clientId = crypto.randomUUID();
-  localStorage.setItem("timp-lab3-client-id", clientId);
-}
+const send = document.getElementById("send");
+const preview = document.getElementById("preview");
 const browser = {
   user_agent: navigator.userAgent,
   platform: navigator.platform,
@@ -18,50 +9,50 @@ const browser = {
   logical_cpus: navigator.hardwareConcurrency || null,
   memory_gib: navigator.deviceMemory || null
 };
-let native = null;
-const preview = () => { byId("preview").textContent = JSON.stringify({browser, native}, null, 2); };
-preview();
-fileInput.addEventListener("change", async () => {
-  native = null;
-  consent.checked = false;
-  status.textContent = "Данные ещё не передавались.";
-  const file = fileInput.files[0];
-  if (!file) return preview();
-  fileInput.disabled = submit.disabled = true;
-  try {
-    if (file.size > 32768) throw new Error("Файл слишком большой");
-    native = JSON.parse(await file.text());
-    if (!native || typeof native !== "object" || Array.isArray(native)) {
-      throw new Error("Ожидается JSON-объект");
-    }
-  } catch {
-    native = null;
-    status.textContent = "Не удалось прочитать JSON. Выберите файл client-info.json.";
-    fileInput.value = "";
-  } finally {
-    preview();
-    fileInput.disabled = submit.disabled = false;
+
+const fields = [
+  ["IP-адрес", "Определит сервер по соединению"],
+  ["Браузер", browser.user_agent],
+  ["Платформа", browser.platform],
+  ["Язык", browser.language],
+  ["Часовой пояс", browser.timezone],
+  ["Логические ядра", browser.logical_cpus],
+  ["Память, ГиБ", browser.memory_gib],
+  ["Случайный ID", "Для учёта повторных отправок"]
+];
+for (const [label, value] of fields) {
+  const term = document.createElement("dt");
+  term.textContent = label;
+  const description = document.createElement("dd");
+  description.textContent = value ?? "Недоступно";
+  preview.append(term, description);
+}
+
+function createClientId() {
+  if (typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
   }
-});
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!consent.checked || submit.disabled) return;
-  fileInput.disabled = submit.disabled = true;
-  status.textContent = "Передача…";
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40; // Версия UUID 4.
+  bytes[8] = (bytes[8] & 0x3f) | 0x80; // Вариант RFC 9562.
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
   try {
+    let clientId = localStorage.getItem("timp-lab3-client-id");
+    if (!clientId) {
+      clientId = createClientId();
+      localStorage.setItem("timp-lab3-client-id", clientId);
+    }
     const response = await fetch("/api/collect", {
       method: "POST",
-      headers: {"Content-Type": "application/json", "Authorization": "Bearer " + byId("token").value},
-      body: JSON.stringify({client_id: clientId, consent: true, browser, native})
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({client_id: clientId, consent: true, browser, native: null})
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Ошибка сервера");
-    status.textContent = result.complete
-      ? "Сохранено. Переданы сведения браузера и все обязательные поля компьютера."
-      : "Сохранено. Переданы только сведения браузера; обязательные поля компьютера отсутствуют.";
   } catch (error) {
-    status.textContent = "Ошибка: " + error.message;
-  } finally {
-    fileInput.disabled = submit.disabled = false;
   }
 });

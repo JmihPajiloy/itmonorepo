@@ -60,14 +60,11 @@ def validate_payload(obj):
 class CollectorServer(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, address, storage, collect_token, admin_token):
-        if collect_token == admin_token:
-            raise ValueError("Токены участника и администратора должны различаться")
+    def __init__(self, address, storage, admin_token):
         if ":" in address[0]:
             self.address_family = socket.AF_INET6
         self.storage = storage.resolve()
         private_dir(self.storage)
-        self.collect_token = collect_token
         self.admin_token = admin_token
         self.storage_lock = threading.Lock()
         super().__init__(address, Handler)
@@ -141,8 +138,6 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path != "/api/collect":
             return self.reply(404, {"error": "Не найдено"})
-        if not self.authorized(self.server.collect_token):
-            return self.reply(401, {"error": "Неверный токен участника"})
         try:
             if self.headers.get_content_type() != "application/json":
                 return self.reply(415, {"error": "Нужен application/json"})
@@ -181,31 +176,26 @@ def main():
     parser.add_argument("--bind", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8763)
     parser.add_argument("--storage", type=Path, default=Path("work/network-share"))
-    parser.add_argument("--collect-token-file", type=Path, default=Path("work/collect.token"))
     parser.add_argument("--admin-token-file", type=Path, default=Path("work/admin.token"))
-    parser.add_argument("--cert", type=Path)
-    parser.add_argument("--key", type=Path)
+    parser.add_argument("--cert", type=Path, help="сертификат для запуска по HTTPS")
+    parser.add_argument("--key", type=Path, help="закрытый ключ сертификата HTTPS")
     args = parser.parse_args()
     if bool(args.cert) != bool(args.key):
         parser.error("--cert и --key указываются вместе")
-    if args.bind not in ("127.0.0.1", "::1", "localhost") and not args.cert:
-        parser.error("Для прослушивания локальной сети нужны --cert и --key (HTTPS)")
     context = None
     try:
         if args.cert:
             context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             context.minimum_version = ssl.TLSVersion.TLSv1_2
             context.load_cert_chain(str(args.cert), str(args.key))
-        collect_token = get_token(args.collect_token_file)
         admin_token = get_token(args.admin_token_file)
-        with CollectorServer((args.bind, args.port), args.storage, collect_token, admin_token) as server:
+        with CollectorServer((args.bind, args.port), args.storage, admin_token) as server:
             if context:
                 server.socket = context.wrap_socket(server.socket, server_side=True)
             scheme = "https" if context else "http"
             host = f"[{args.bind}]" if ":" in args.bind else args.bind
             print(f"Стенд: {scheme}://{host}:{server.server_port}/", flush=True)
-            print("Участник вводит токен из " + str(args.collect_token_file), flush=True)
-            print("Статистика /api/stats доступна с отдельным токеном администратора.", flush=True)
+            print("Файл токена для /api/stats: " + str(args.admin_token_file), flush=True)
             server.serve_forever()
     except KeyboardInterrupt:
         pass

@@ -1,0 +1,40 @@
+{
+  "executed_at": "2026-12-03T11:23:26.913765+00:00",
+  "image": "python:3.12.12-slim-bookworm",
+  "transport": "HTTPS, certificate and hostname verified",
+  "network": "isolated Docker bridge",
+  "storage": "Docker volume verified from a separate read-only container",
+  "records": 5,
+  "records_by_ip": {
+    "172.22.0.3": 2,
+    "172.22.0.4": 1,
+    "172.22.0.5": 1,
+    "172.22.0.6": 1
+  },
+  "statistics": {
+    "clients": 4,
+    "complete_clients": 4,
+    "cpu_counts": {
+      "aarch64": 4
+    },
+    "logical_cpus": {
+      "max": 15,
+      "mean": 15.0,
+      "min": 15
+    },
+    "memory_gib": {
+      "max": 7.747528076171875,
+      "mean": 7.747528076171875,
+      "min": 7.747528076171875
+    },
+    "os_counts": {
+      "Linux": 4
+    },
+    "peer_ips": [
+      "172.22.0.3",
+      "172.22.0.4",
+      "172.22.0.5",
+      "172.22.0.6"
+    ]
+  }
+}

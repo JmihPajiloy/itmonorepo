@@ -2,6 +2,7 @@
 #import "/subjects/timp/title-page.typ": timp-title-page
 
 #show: gost.with(hide-title: true)
+#set text(font: "Times New Roman", lang: "ru")
 #let result = json("../artifacts/verification/checks.json")
 #let stats = json("../artifacts/verification/network-statistics.json")
 #let browser = json("../artifacts/verification/browser-results.json")

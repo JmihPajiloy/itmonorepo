@@ -29,7 +29,7 @@ from secur import verify, view
 from sys_doc import install
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "verification"
+OUTPUT = ROOT / "verification" / "current"
 PASSWORD = "test-only-password-2026"
 
 
@@ -53,7 +53,7 @@ def main():
         else:
             raise AssertionError("Доступ не запрещён: " + name)
 
-    OUTPUT.mkdir(exist_ok=True)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="timp-lab3-") as temp:
         root = Path(temp)
         previous = os.environ.get("TIMP_SYS_HOME")
@@ -152,9 +152,8 @@ def main():
             subprocess.run([sys.executable, str(ROOT / "client.py"), "--output", str(native), "--consent"],
                            check=True, capture_output=True)
             checked("native_export_contains_required_real_fields", json.loads(native.read_text()) == info)
-            denied("same_token_cannot_grant_both_roles",
-                   lambda: CollectorServer(("127.0.0.1", 0), root / "network-share", "c" * 40, "c" * 40))
-            server = CollectorServer(("127.0.0.1", 0), root / "network-share", "c" * 40, "a" * 40)
+            admin_token = "a" * 40
+            server = CollectorServer(("127.0.0.1", 0), root / "network-share", admin_token)
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
@@ -174,25 +173,29 @@ def main():
                 payload = {"client_id": str(uuid.uuid4()), "consent": True, "native": info,
                            "browser": {"user_agent": "HTTP API test", "platform": platform.system(),
                                        "language": "ru", "timezone": "Europe/Moscow"}}
-                checked("collection_token_required", request("POST", "/api/collect", payload)[0] == 401)
-                checked("consent_required_on_server", request("POST", "/api/collect", dict(payload, consent=False), "c" * 40)[0] == 400)
-                checked("statistics_requires_separate_admin_token", request("GET", "/api/stats", token="c" * 40)[0] == 401)
-                checked("uuid_path_traversal_rejected", request("POST", "/api/collect", dict(payload, client_id="../../bad"), "c" * 40)[0] == 400)
-                checked("non_string_client_id_rejected", request("POST", "/api/collect", dict(payload, client_id=123), "c" * 40)[0] == 400)
-                checked("body_size_limit", request("POST", "/api/collect", {"padding": "x" * 70000}, "c" * 40)[0] == 413)
-                status, data = request("POST", "/api/collect", payload, "c" * 40, {"X-Forwarded-For": "198.51.100.20"})
+                checked("consent_required_on_server", request("POST", "/api/collect", dict(payload, consent=False))[0] == 400)
+                checked("statistics_requires_admin_token", request("GET", "/api/stats")[0] == 401
+                        and request("GET", "/api/stats", token="wrong")[0] == 401)
+                checked("uuid_path_traversal_rejected", request("POST", "/api/collect", dict(payload, client_id="../../bad"))[0] == 400)
+                checked("non_string_client_id_rejected", request("POST", "/api/collect", dict(payload, client_id=123))[0] == 400)
+                checked("body_size_limit", request("POST", "/api/collect", {"padding": "x" * 70000})[0] == 413)
+                checked("rejected_submissions_not_saved", not list((root / "network-share").iterdir()))
+                status, data = request("POST", "/api/collect", payload, extra={"X-Forwarded-For": "198.51.100.20"})
+                checked("collection_without_token", status == 201 and json.loads(data)["complete"])
                 checked("real_peer_ip_used", status == 201 and json.loads(data)["peer_ip"] == "127.0.0.1")
+                status, data = request("GET", "/api/stats", token=admin_token)
+                checked("admin_can_read_statistics", status == 200 and json.loads(data)["clients"] == 1)
                 checked("raw_records_not_exposed_over_http", request("GET", "/network-share/127.0.0.1")[0] == 404)
                 # API-проверка удаляется до браузерного опыта: в статистике будут ровно его клиенты.
                 import shutil
                 shutil.rmtree(root / "network-share/127.0.0.1")
                 if args.browser:
                     browser_env = dict(os.environ, TIMP_TEST_URL=f"http://127.0.0.1:{server.server_port}/",
-                        TIMP_TEST_COLLECT_TOKEN="c" * 40, TIMP_TEST_NATIVE=str(native), TIMP_TEST_OUTPUT=str(OUTPUT))
+                        TIMP_TEST_OUTPUT=str(OUTPUT))
                     subprocess.run([os.environ.get("NODE", "node"), str(ROOT / "check_browser.cjs")],
                                    env=browser_env, check=True, timeout=120)
                     stats = server.statistics()
-                    checked("four_browser_clients_have_all_required_fields", stats["clients"] == 4 and stats["complete_clients"] == 4)
+                    checked("four_clients_sent_browser_fields_only", stats["clients"] == 4 and stats["complete_clients"] == 0)
                     checked("repeat_submission_deduplicated", len(list((root / "network-share").glob("*/*/*.json"))) == 5)
                     checked("network_records_grouped_by_real_ip", stats["peer_ips"] == ["127.0.0.1"])
                     (OUTPUT / "network-statistics.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
@@ -218,7 +221,7 @@ def main():
                 os.environ.pop("TIMP_SYS_HOME", None)
             else:
                 os.environ["TIMP_SYS_HOME"] = previous
-    print(f"Пройдено {len(checks)} проверок. Результат: verification/{result_file}")
+    print(f"Пройдено {len(checks)} проверок. Результат: {(OUTPUT / result_file).relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

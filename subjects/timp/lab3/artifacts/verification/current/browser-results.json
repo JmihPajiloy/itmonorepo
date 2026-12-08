@@ -1,0 +1,44 @@
+{
+  "browser": "Chromium 158.0.8127.89",
+  "execution": "four browser contexts on one physical host",
+  "clients": [
+    {
+      "client": 1,
+      "client_id": "ea6d1153-df17-4eef-a83d-43df64665f89",
+      "result": "saved",
+      "same_host": true
+    },
+    {
+      "client": 2,
+      "client_id": "79712060-7e5e-402c-bc2f-f7aab3f9cd75",
+      "result": "saved",
+      "same_host": true
+    },
+    {
+      "client": 3,
+      "client_id": "494a2faa-4eb7-4a01-b430-75491a182312",
+      "result": "saved",
+      "same_host": true
+    },
+    {
+      "client": 4,
+      "client_id": "4a9cb314-101f-450d-893f-03f7d1a3a8e4",
+      "result": "saved",
+      "same_host": true
+    }
+  ],
+  "checks": [
+    "four_isolated_contexts",
+    "no_input_controls",
+    "no_submission_on_open_or_reload",
+    "preview_without_submission",
+    "consent_by_button",
+    "browser_only_submission",
+    "uuid_without_randomUUID",
+    "repeat_submission",
+    "no_participant_token",
+    "mobile_no_overflow",
+    "no_javascript_errors"
+  ],
+  "actual_hardware_profiles": 1
+}
