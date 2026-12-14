@@ -1,0 +1,298 @@
+Dec 12 11:34:51 dnsmasq[193]: started, version 2.91 DNS disabled
+Dec 12 11:34:51 dnsmasq[193]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 12 11:34:51 dnsmasq-dhcp[193]: DHCP, IP range 10.110.0.10 -- 10.110.0.100, lease time 1h
+Dec 12 11:34:51 dnsmasq-dhcp[193]: DHCP, IP range 10.100.0.10 -- 10.100.0.100, lease time 1h
+Dec 12 11:34:51 dnsmasq-dhcp[193]: DHCP, IP range 10.90.0.10 -- 10.90.0.100, lease time 1h
+Dec 12 11:34:51 dnsmasq-dhcp[193]: 1587762038 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:34:51 dnsmasq-dhcp[193]: 1587762038 client provides name: VPCS
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 DHCPDISCOVER(tap-r1.90) 00:50:79:66:68:00 
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 tags: v90, tap-r1.90
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 DHCPOFFER(tap-r1.90) 10.90.0.62 00:50:79:66:68:00 
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 next server: 10.90.0.1
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  1 option: 53 message-type  2
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 58 T1  30m
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 client provides name: VPCS
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 DHCPDISCOVER(tap-r1.90) 00:50:79:66:68:00 
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 tags: v90, tap-r1.90
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 DHCPOFFER(tap-r1.90) 10.90.0.62 00:50:79:66:68:00 
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 next server: 10.90.0.1
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  1 option: 53 message-type  2
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 58 T1  30m
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:34:54 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 client provides name: VPCS
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 DHCPREQUEST(tap-r1.90) 10.90.0.62 00:50:79:66:68:00 
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 tags: v90, tap-r1.90
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 DHCPACK(tap-r1.90) 10.90.0.62 00:50:79:66:68:00 VPCS
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 next server: 10.90.0.1
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 sent size:  1 option: 53 message-type  5
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 58 T1  30m
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:34:55 dnsmasq-dhcp[193]: 1587762038 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:35:00 dnsmasq-dhcp[193]: 1176447507 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:35:00 dnsmasq-dhcp[193]: 1176447507 client provides name: VPCS
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 DHCPDISCOVER(tap-r1.90) 00:50:79:66:68:01 
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 tags: v90, tap-r1.90
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 DHCPOFFER(tap-r1.90) 10.90.0.63 00:50:79:66:68:01 
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 next server: 10.90.0.1
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  1 option: 53 message-type  2
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 58 T1  30m
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 client provides name: VPCS
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 DHCPDISCOVER(tap-r1.90) 00:50:79:66:68:01 
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 tags: v90, tap-r1.90
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 DHCPOFFER(tap-r1.90) 10.90.0.63 00:50:79:66:68:01 
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 next server: 10.90.0.1
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  1 option: 53 message-type  2
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 58 T1  30m
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:35:03 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 client provides name: VPCS
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 DHCPREQUEST(tap-r1.90) 10.90.0.63 00:50:79:66:68:01 
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 tags: v90, tap-r1.90
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 DHCPACK(tap-r1.90) 10.90.0.63 00:50:79:66:68:01 VPCS
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 next server: 10.90.0.1
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 sent size:  1 option: 53 message-type  5
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 58 T1  30m
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:35:04 dnsmasq-dhcp[193]: 1176447507 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:35:09 dnsmasq-dhcp[193]: 2093680176 available DHCP range: 10.110.0.10 -- 10.110.0.100
+Dec 12 11:35:09 dnsmasq-dhcp[193]: 2093680176 client provides name: VPCS
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 DHCPDISCOVER(tap-r1.110) 00:50:79:66:68:02 
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 tags: v110, tap-r1.110
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 DHCPOFFER(tap-r1.110) 10.110.0.64 00:50:79:66:68:02 
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 next server: 10.110.0.1
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  1 option: 53 message-type  2
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 54 server-identifier  10.110.0.1
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 58 T1  30m
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 28 broadcast  10.110.255.255
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option:  3 router  10.110.0.1
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 available DHCP range: 10.110.0.10 -- 10.110.0.100
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 client provides name: VPCS
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 DHCPDISCOVER(tap-r1.110) 00:50:79:66:68:02 
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 tags: v110, tap-r1.110
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 DHCPOFFER(tap-r1.110) 10.110.0.64 00:50:79:66:68:02 
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 next server: 10.110.0.1
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  1 option: 53 message-type  2
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 54 server-identifier  10.110.0.1
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 58 T1  30m
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 28 broadcast  10.110.255.255
+Dec 12 11:35:12 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option:  3 router  10.110.0.1
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 available DHCP range: 10.110.0.10 -- 10.110.0.100
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 client provides name: VPCS
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 DHCPREQUEST(tap-r1.110) 10.110.0.64 00:50:79:66:68:02 
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 tags: v110, tap-r1.110
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 DHCPACK(tap-r1.110) 10.110.0.64 00:50:79:66:68:02 VPCS
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 next server: 10.110.0.1
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 sent size:  1 option: 53 message-type  5
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 54 server-identifier  10.110.0.1
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 58 T1  30m
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option: 28 broadcast  10.110.255.255
+Dec 12 11:35:13 dnsmasq-dhcp[193]: 2093680176 sent size:  4 option:  3 router  10.110.0.1
+Dec 12 11:35:18 dnsmasq-dhcp[193]: 4059075852 available DHCP range: 10.100.0.10 -- 10.100.0.100
+Dec 12 11:35:18 dnsmasq-dhcp[193]: 4059075852 client provides name: VPCS
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 DHCPDISCOVER(tap-r1.100) 00:50:79:66:68:03 
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 tags: v100, tap-r1.100
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 DHCPOFFER(tap-r1.100) 10.100.0.65 00:50:79:66:68:03 
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 next server: 10.100.0.1
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  1 option: 53 message-type  2
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 54 server-identifier  10.100.0.1
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 58 T1  30m
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 28 broadcast  10.100.255.255
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option:  3 router  10.100.0.1
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 available DHCP range: 10.100.0.10 -- 10.100.0.100
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 client provides name: VPCS
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 DHCPDISCOVER(tap-r1.100) 00:50:79:66:68:03 
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 tags: v100, tap-r1.100
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 DHCPOFFER(tap-r1.100) 10.100.0.65 00:50:79:66:68:03 
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 next server: 10.100.0.1
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  1 option: 53 message-type  2
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 54 server-identifier  10.100.0.1
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 58 T1  30m
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 28 broadcast  10.100.255.255
+Dec 12 11:35:21 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option:  3 router  10.100.0.1
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 available DHCP range: 10.100.0.10 -- 10.100.0.100
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 client provides name: VPCS
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 DHCPREQUEST(tap-r1.100) 10.100.0.65 00:50:79:66:68:03 
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 tags: v100, tap-r1.100
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 DHCPACK(tap-r1.100) 10.100.0.65 00:50:79:66:68:03 VPCS
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 next server: 10.100.0.1
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 sent size:  1 option: 53 message-type  5
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 54 server-identifier  10.100.0.1
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 58 T1  30m
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option: 28 broadcast  10.100.255.255
+Dec 12 11:35:22 dnsmasq-dhcp[193]: 4059075852 sent size:  4 option:  3 router  10.100.0.1
+Dec 12 11:47:09 dnsmasq[27]: started, version 2.91 DNS disabled
+Dec 12 11:47:09 dnsmasq[27]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 12 11:47:09 dnsmasq-dhcp[27]: DHCP, IP range 10.110.0.10 -- 10.110.0.100, lease time 1h
+Dec 12 11:47:09 dnsmasq-dhcp[27]: DHCP, IP range 10.100.0.10 -- 10.100.0.100, lease time 1h
+Dec 12 11:47:09 dnsmasq-dhcp[27]: DHCP, IP range 10.90.0.10 -- 10.90.0.100, lease time 1h
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 client provides name: VPCS
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 DHCPDISCOVER(tap-r1.90) 00:50:79:66:68:00 
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 tags: v90, tap-r1.90
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 DHCPOFFER(tap-r1.90) 10.90.0.62 00:50:79:66:68:00 
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 next server: 10.90.0.1
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  1 option: 53 message-type  2
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 58 T1  30m
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 client provides name: VPCS
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 DHCPDISCOVER(tap-r1.90) 00:50:79:66:68:01 
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 tags: v90, tap-r1.90
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 DHCPOFFER(tap-r1.90) 10.90.0.63 00:50:79:66:68:01 
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 next server: 10.90.0.1
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  1 option: 53 message-type  2
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 58 T1  30m
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:47:19 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 available DHCP range: 10.110.0.10 -- 10.110.0.100
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 client provides name: VPCS
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 DHCPDISCOVER(tap-r1.110) 00:50:79:66:68:02 
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 tags: v110, tap-r1.110
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 DHCPOFFER(tap-r1.110) 10.110.0.64 00:50:79:66:68:02 
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 next server: 10.110.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  1 option: 53 message-type  2
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 54 server-identifier  10.110.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 58 T1  30m
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 28 broadcast  10.110.255.255
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option:  3 router  10.110.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 available DHCP range: 10.100.0.10 -- 10.100.0.100
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 client provides name: VPCS
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 DHCPDISCOVER(tap-r1.100) 00:50:79:66:68:03 
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 tags: v100, tap-r1.100
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 DHCPOFFER(tap-r1.100) 10.100.0.65 00:50:79:66:68:03 
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 next server: 10.100.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  1 option: 53 message-type  2
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 54 server-identifier  10.100.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 58 T1  30m
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 28 broadcast  10.100.255.255
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option:  3 router  10.100.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 client provides name: VPCS
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 DHCPREQUEST(tap-r1.90) 10.90.0.62 00:50:79:66:68:00 
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 tags: v90, tap-r1.90
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 DHCPACK(tap-r1.90) 10.90.0.62 00:50:79:66:68:00 VPCS
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 next server: 10.90.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  1 option: 53 message-type  5
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 58 T1  30m
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 available DHCP range: 10.90.0.10 -- 10.90.0.100
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 client provides name: VPCS
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 DHCPREQUEST(tap-r1.90) 10.90.0.63 00:50:79:66:68:01 
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 tags: v90, tap-r1.90
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 DHCPACK(tap-r1.90) 10.90.0.63 00:50:79:66:68:01 VPCS
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 next server: 10.90.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  1 option: 53 message-type  5
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 54 server-identifier  10.90.0.1
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 58 T1  30m
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option: 28 broadcast  10.90.255.255
+Dec 12 11:47:20 dnsmasq-dhcp[27]: 3546089023 sent size:  4 option:  3 router  10.90.0.1
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 available DHCP range: 10.110.0.10 -- 10.110.0.100
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 client provides name: VPCS
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 DHCPREQUEST(tap-r1.110) 10.110.0.64 00:50:79:66:68:02 
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 tags: v110, tap-r1.110
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 DHCPACK(tap-r1.110) 10.110.0.64 00:50:79:66:68:02 VPCS
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 next server: 10.110.0.1
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  1 option: 53 message-type  5
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 54 server-identifier  10.110.0.1
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 58 T1  30m
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 28 broadcast  10.110.255.255
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option:  3 router  10.110.0.1
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 available DHCP range: 10.100.0.10 -- 10.100.0.100
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 client provides name: VPCS
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 DHCPREQUEST(tap-r1.100) 10.100.0.65 00:50:79:66:68:03 
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 tags: v100, tap-r1.100
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 DHCPACK(tap-r1.100) 10.100.0.65 00:50:79:66:68:03 VPCS
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 next server: 10.100.0.1
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  1 option: 53 message-type  5
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 54 server-identifier  10.100.0.1
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 51 lease-time  1h
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 58 T1  30m
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 59 T2  52m30s
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option:  1 netmask  255.255.0.0
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option: 28 broadcast  10.100.255.255
+Dec 12 11:47:21 dnsmasq-dhcp[27]: 3941775148 sent size:  4 option:  3 router  10.100.0.1

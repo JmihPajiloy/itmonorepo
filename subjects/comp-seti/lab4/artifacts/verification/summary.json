@@ -1,0 +1,236 @@
+{
+  "pings": {
+    "l2-pc1-pc2": 3,
+    "l2-pc1-pc3": 0,
+    "l2-pc1-pc4": 0,
+    "routed-pc1-pc2": 3,
+    "routed-pc1-pc3": 3,
+    "routed-pc1-pc4": 3,
+    "routed-pc2-pc1": 3,
+    "routed-pc2-pc3": 3,
+    "routed-pc2-pc4": 3,
+    "routed-pc3-pc1": 3,
+    "routed-pc3-pc2": 3,
+    "routed-pc3-pc4": 3,
+    "routed-pc4-pc1": 3,
+    "routed-pc4-pc2": 3,
+    "routed-pc4-pc3": 3,
+    "dhcp-ping-pc1-pc2": 3,
+    "dhcp-ping-pc1-pc3": 3,
+    "dhcp-ping-pc1-pc4": 3,
+    "dhcp-ping-pc2-pc1": 3,
+    "dhcp-ping-pc2-pc3": 3,
+    "dhcp-ping-pc2-pc4": 3,
+    "dhcp-ping-pc3-pc1": 3,
+    "dhcp-ping-pc3-pc2": 3,
+    "dhcp-ping-pc3-pc4": 3,
+    "dhcp-ping-pc4-pc1": 3,
+    "dhcp-ping-pc4-pc2": 3,
+    "dhcp-ping-pc4-pc3": 3
+  },
+  "router": {
+    "leases": {
+      "PC1": {
+        "address": "10.90.0.62",
+        "gateway": "10.90.0.1",
+        "vlan": 90
+      },
+      "PC2": {
+        "address": "10.90.0.63",
+        "gateway": "10.90.0.1",
+        "vlan": 90
+      },
+      "PC3": {
+        "address": "10.110.0.64",
+        "gateway": "10.110.0.1",
+        "vlan": 110
+      },
+      "PC4": {
+        "address": "10.100.0.65",
+        "gateway": "10.100.0.1",
+        "vlan": 100
+      }
+    }
+  },
+  "captures": {
+    "trunk_tags": [
+      90,
+      100,
+      110
+    ],
+    "trunk_pairs": {
+      "PC1->PC3": {
+        "samples": [
+          {
+            "frames": [
+              18,
+              21
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          },
+          {
+            "frames": [
+              25,
+              26
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          },
+          {
+            "frames": [
+              29,
+              30
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          }
+        ]
+      },
+      "PC1->PC4": {
+        "samples": [
+          {
+            "frames": [
+              36,
+              39
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          },
+          {
+            "frames": [
+              42,
+              43
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          },
+          {
+            "frames": [
+              46,
+              47
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          }
+        ]
+      },
+      "PC3->PC4": {
+        "samples": [
+          {
+            "frames": [
+              107,
+              108
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          },
+          {
+            "frames": [
+              111,
+              112
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          },
+          {
+            "frames": [
+              116,
+              117
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          }
+        ]
+      },
+      "PC4->PC2": {
+        "samples": [
+          {
+            "frames": [
+              136,
+              137
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          },
+          {
+            "frames": [
+              140,
+              141
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          },
+          {
+            "frames": [
+              145,
+              146
+            ],
+            "ttl": [
+              64,
+              63
+            ]
+          }
+        ]
+      }
+    },
+    "dhcp_dora": [
+      {
+        "vlan": 90,
+        "transaction": "0x5ea35376",
+        "mac": "00:50:79:66:68:00",
+        "addresses": [
+          "10.90.0.62"
+        ]
+      },
+      {
+        "vlan": 90,
+        "transaction": "0x461f2a13",
+        "mac": "00:50:79:66:68:01",
+        "addresses": [
+          "10.90.0.63"
+        ]
+      },
+      {
+        "vlan": 110,
+        "transaction": "0x7ccb0630",
+        "mac": "00:50:79:66:68:02",
+        "addresses": [
+          "10.110.0.64"
+        ]
+      },
+      {
+        "vlan": 100,
+        "transaction": "0xf1f0950c",
+        "mac": "00:50:79:66:68:03",
+        "addresses": [
+          "10.100.0.65"
+        ]
+      }
+    ],
+    "trunk_frames": 356,
+    "access_frames": 102
+  }
+}

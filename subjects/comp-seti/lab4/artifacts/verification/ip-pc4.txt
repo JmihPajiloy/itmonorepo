@@ -1,0 +1,11 @@
+PC4> show ip
+NAME        : VPCS[1]
+IP/MASK     : 10.100.0.65/16
+GATEWAY     : 10.100.0.1
+DNS         : 
+DHCP SERVER : 10.100.0.1
+DHCP LEASE  : 3599, 3600/1800/3150
+MAC         : 00:50:79:66:68:03
+LPORT       : 20020
+RHOST:PORT  : 127.0.0.1:20021
+MTU         : 1500

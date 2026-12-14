@@ -1,0 +1,2 @@
+PC2> ip dhcp
+DDORA IP 10.90.0.63/16 GW 10.90.0.1

@@ -1,0 +1,261 @@
+{
+  "aliases": {
+    "A": [
+      "imp",
+      [
+        "or",
+        "p",
+        "q"
+      ],
+      [
+        "and",
+        "q",
+        "r"
+      ]
+    ],
+    "B": [
+      "or",
+      [
+        "and",
+        [
+          "and",
+          "p",
+          "q"
+        ],
+        "r"
+      ],
+      [
+        "imp",
+        "q",
+        "r"
+      ]
+    ],
+    "T": [
+      "and",
+      [
+        "and",
+        "p",
+        "q"
+      ],
+      "r"
+    ],
+    "C": [
+      "imp",
+      "q",
+      "r"
+    ]
+  },
+  "nodes": [
+    {
+      "formula": [
+        "imp",
+        [
+          "or",
+          "p",
+          "q"
+        ],
+        [
+          "and",
+          "q",
+          "r"
+        ]
+      ],
+      "rule": "id",
+      "refs": [],
+      "label": "A"
+    },
+    {
+      "formula": [
+        "or",
+        [
+          "and",
+          [
+            "and",
+            "p",
+            "q"
+          ],
+          "r"
+        ],
+        [
+          "imp",
+          "q",
+          "r"
+        ]
+      ],
+      "rule": "id",
+      "refs": [],
+      "label": "B"
+    },
+    {
+      "formula": "q",
+      "rule": "id",
+      "refs": [],
+      "label": "q"
+    },
+    {
+      "formula": [
+        "and",
+        [
+          "and",
+          "p",
+          "q"
+        ],
+        "r"
+      ],
+      "rule": "id",
+      "refs": [],
+      "label": "T"
+    },
+    {
+      "formula": "r",
+      "rule": "andE",
+      "refs": [
+        4
+      ],
+      "side": 1
+    },
+    {
+      "formula": [
+        "imp",
+        "q",
+        "r"
+      ],
+      "rule": "id",
+      "refs": [],
+      "label": "C"
+    },
+    {
+      "formula": "r",
+      "rule": "impE",
+      "refs": [
+        6,
+        3
+      ]
+    },
+    {
+      "formula": "r",
+      "rule": "orE",
+      "refs": [
+        2,
+        5,
+        7
+      ],
+      "left": [
+        "and",
+        [
+          "and",
+          "p",
+          "q"
+        ],
+        "r"
+      ],
+      "right": [
+        "imp",
+        "q",
+        "r"
+      ]
+    },
+    {
+      "formula": [
+        "imp",
+        "q",
+        "r"
+      ],
+      "rule": "impI",
+      "refs": [
+        8
+      ],
+      "discharge": "q"
+    },
+    {
+      "formula": "p",
+      "rule": "id",
+      "refs": [],
+      "label": "p"
+    },
+    {
+      "formula": [
+        "or",
+        "p",
+        "q"
+      ],
+      "rule": "orI",
+      "refs": [
+        10
+      ],
+      "side": 0
+    },
+    {
+      "formula": [
+        "and",
+        "q",
+        "r"
+      ],
+      "rule": "impE",
+      "refs": [
+        1,
+        11
+      ]
+    },
+    {
+      "formula": "q",
+      "rule": "andE",
+      "refs": [
+        12
+      ],
+      "side": 0
+    },
+    {
+      "formula": "r",
+      "rule": "impE",
+      "refs": [
+        9,
+        13
+      ]
+    },
+    {
+      "formula": [
+        "imp",
+        "p",
+        "r"
+      ],
+      "rule": "impI",
+      "refs": [
+        14
+      ],
+      "discharge": "p"
+    },
+    {
+      "formula": [
+        "imp",
+        "p",
+        "q"
+      ],
+      "rule": "impI",
+      "refs": [
+        13
+      ],
+      "discharge": "p"
+    },
+    {
+      "formula": [
+        "and",
+        [
+          "imp",
+          "p",
+          "q"
+        ],
+        [
+          "imp",
+          "q",
+          "r"
+        ]
+      ],
+      "rule": "andI",
+      "refs": [
+        16,
+        9
+      ]
+    }
+  ]
+}

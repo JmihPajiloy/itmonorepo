@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "formula_count": 6,
+  "source_statements_matched": true,
+  "free_variables": [],
+  "domain_sizes": [
+    1,
+    2
+  ],
+  "checks": [
+    {
+      "task": 20,
+      "formula": "∀x ((P(x) ∧ U(x)) ⊃ ¬L(x))",
+      "interpretations_checked": 1056
+    },
+    {
+      "task": 20,
+      "formula": "∀x ((P(x) ∧ H(x)) ⊃ ¬S(x))",
+      "interpretations_checked": 1056
+    },
+    {
+      "task": 21,
+      "formula": "∀x ((M(x) ∧ A(x)) ⊃ V(x))",
+      "interpretations_checked": 272
+    },
+    {
+      "task": 21,
+      "formula": "∀x ((M(x) ∧ ¬A(x)) ⊃ ¬W(x))",
+      "interpretations_checked": 272
+    },
+    {
+      "task": 22,
+      "formula": "G(a, b, c)",
+      "interpretations_checked": 8196
+    },
+    {
+      "task": 22,
+      "formula": "E(b)",
+      "interpretations_checked": 8196
+    }
+  ],
+  "scope": "Конечные интерпретации и структура формул; соответствие смыслу русского текста проверяется отдельно вручную."
+}

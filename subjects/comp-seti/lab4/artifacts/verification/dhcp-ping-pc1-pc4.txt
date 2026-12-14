@@ -1,0 +1,4 @@
+PC1> ping 10.100.0.65 -c 3
+84 bytes from 10.100.0.65 icmp_seq=1 ttl=63 time=1.655 ms
+84 bytes from 10.100.0.65 icmp_seq=2 ttl=63 time=1.518 ms
+84 bytes from 10.100.0.65 icmp_seq=3 ttl=63 time=2.317 ms

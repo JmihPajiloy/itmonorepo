@@ -1,0 +1,6 @@
+ip route
+default via 172.17.0.1 dev eth0 
+10.90.0.0/16 dev tap-r1.90 proto kernel scope link src 10.90.0.1 
+10.100.0.0/16 dev tap-r1.100 proto kernel scope link src 10.100.0.1 
+10.110.0.0/16 dev tap-r1.110 proto kernel scope link src 10.110.0.1 
+172.17.0.0/16 dev eth0 proto kernel scope link src 172.17.0.2

@@ -1,0 +1,8 @@
+{
+  "gns3": {
+    "local": false,
+    "version": "2.2.63"
+  },
+  "kernel": "Linux be35588d89b5 7.0.14-linuxkit #1 SMP PREEMPT Fri Sep 18 10:19:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "dnsmasq": "Dnsmasq version 2.91  Copyright (c) 2000-2025 Simon Kelley"
+}

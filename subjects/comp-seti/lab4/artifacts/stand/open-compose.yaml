@@ -1,0 +1,16 @@
+name: comp-seti-lab4-open
+services:
+  server:
+    build: .
+    image: comp-seti-lab4-compute:2.2.63
+    platform: linux/amd64
+    container_name: comp-seti-lab4-open
+    user: root
+    cap_add: [NET_ADMIN, NET_RAW]
+    security_opt: [systempaths=unconfined]
+    ports:
+      - "127.0.0.1:3082:3080"
+      - "127.0.0.1:5200-5299:5200-5299"
+    volumes:
+      - "../:/lab"
+    command: [sh, /lab/stand/start-open.sh]

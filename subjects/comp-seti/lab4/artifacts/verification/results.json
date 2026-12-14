@@ -1,0 +1,275 @@
+{
+  "checks": [
+    {
+      "id": "l2-pc1-pc2",
+      "title": "PC1 → 10.90.0.201",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC1",
+      "target": "10.90.0.201"
+    },
+    {
+      "id": "l2-pc1-pc3",
+      "title": "PC1 → 10.110.0.200",
+      "expected": "0",
+      "observed": 0,
+      "passed": true,
+      "source": "PC1",
+      "target": "10.110.0.200"
+    },
+    {
+      "id": "l2-pc1-pc4",
+      "title": "PC1 → 10.100.0.200",
+      "expected": "0",
+      "observed": 0,
+      "passed": true,
+      "source": "PC1",
+      "target": "10.100.0.200"
+    },
+    {
+      "id": "routed-PC1-PC2",
+      "title": "PC1 → 10.90.0.201",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC1",
+      "target": "10.90.0.201"
+    },
+    {
+      "id": "routed-PC1-PC3",
+      "title": "PC1 → 10.110.0.200",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC1",
+      "target": "10.110.0.200"
+    },
+    {
+      "id": "routed-PC1-PC4",
+      "title": "PC1 → 10.100.0.200",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC1",
+      "target": "10.100.0.200"
+    },
+    {
+      "id": "routed-PC2-PC1",
+      "title": "PC2 → 10.90.0.200",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC2",
+      "target": "10.90.0.200"
+    },
+    {
+      "id": "routed-PC2-PC3",
+      "title": "PC2 → 10.110.0.200",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC2",
+      "target": "10.110.0.200"
+    },
+    {
+      "id": "routed-PC2-PC4",
+      "title": "PC2 → 10.100.0.200",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC2",
+      "target": "10.100.0.200"
+    },
+    {
+      "id": "routed-PC3-PC1",
+      "title": "PC3 → 10.90.0.200",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC3",
+      "target": "10.90.0.200"
+    },
+    {
+      "id": "routed-PC3-PC2",
+      "title": "PC3 → 10.90.0.201",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC3",
+      "target": "10.90.0.201"
+    },
+    {
+      "id": "routed-PC3-PC4",
+      "title": "PC3 → 10.100.0.200",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC3",
+      "target": "10.100.0.200"
+    },
+    {
+      "id": "routed-PC4-PC1",
+      "title": "PC4 → 10.90.0.200",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC4",
+      "target": "10.90.0.200"
+    },
+    {
+      "id": "routed-PC4-PC2",
+      "title": "PC4 → 10.90.0.201",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC4",
+      "target": "10.90.0.201"
+    },
+    {
+      "id": "routed-PC4-PC3",
+      "title": "PC4 → 10.110.0.200",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC4",
+      "target": "10.110.0.200"
+    },
+    {
+      "id": "lease-PC1",
+      "title": "DHCP PC1",
+      "expected": "VLAN 90, /16",
+      "observed": "10.90.0.62",
+      "passed": true
+    },
+    {
+      "id": "lease-PC2",
+      "title": "DHCP PC2",
+      "expected": "VLAN 90, /16",
+      "observed": "10.90.0.63",
+      "passed": true
+    },
+    {
+      "id": "lease-PC3",
+      "title": "DHCP PC3",
+      "expected": "VLAN 110, /16",
+      "observed": "10.110.0.64",
+      "passed": true
+    },
+    {
+      "id": "lease-PC4",
+      "title": "DHCP PC4",
+      "expected": "VLAN 100, /16",
+      "observed": "10.100.0.65",
+      "passed": true
+    },
+    {
+      "id": "dhcp-ping-PC1-PC2",
+      "title": "PC1 → 10.90.0.63",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC1",
+      "target": "10.90.0.63"
+    },
+    {
+      "id": "dhcp-ping-PC1-PC3",
+      "title": "PC1 → 10.110.0.64",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC1",
+      "target": "10.110.0.64"
+    },
+    {
+      "id": "dhcp-ping-PC1-PC4",
+      "title": "PC1 → 10.100.0.65",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC1",
+      "target": "10.100.0.65"
+    },
+    {
+      "id": "dhcp-ping-PC2-PC1",
+      "title": "PC2 → 10.90.0.62",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC2",
+      "target": "10.90.0.62"
+    },
+    {
+      "id": "dhcp-ping-PC2-PC3",
+      "title": "PC2 → 10.110.0.64",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC2",
+      "target": "10.110.0.64"
+    },
+    {
+      "id": "dhcp-ping-PC2-PC4",
+      "title": "PC2 → 10.100.0.65",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC2",
+      "target": "10.100.0.65"
+    },
+    {
+      "id": "dhcp-ping-PC3-PC1",
+      "title": "PC3 → 10.90.0.62",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC3",
+      "target": "10.90.0.62"
+    },
+    {
+      "id": "dhcp-ping-PC3-PC2",
+      "title": "PC3 → 10.90.0.63",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC3",
+      "target": "10.90.0.63"
+    },
+    {
+      "id": "dhcp-ping-PC3-PC4",
+      "title": "PC3 → 10.100.0.65",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC3",
+      "target": "10.100.0.65"
+    },
+    {
+      "id": "dhcp-ping-PC4-PC1",
+      "title": "PC4 → 10.90.0.62",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC4",
+      "target": "10.90.0.62"
+    },
+    {
+      "id": "dhcp-ping-PC4-PC2",
+      "title": "PC4 → 10.90.0.63",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC4",
+      "target": "10.90.0.63"
+    },
+    {
+      "id": "dhcp-ping-PC4-PC3",
+      "title": "PC4 → 10.110.0.64",
+      "expected": "3",
+      "observed": 3,
+      "passed": true,
+      "source": "PC4",
+      "target": "10.110.0.64"
+    }
+  ]
+}

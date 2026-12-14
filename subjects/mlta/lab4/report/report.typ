@@ -5,10 +5,8 @@
   title: "Практическая работа № 4. Формализация рассуждения",
   author: "Шибаев Иван Дмитриевич",
 )
-#show: gost.with(hide-title: true, add-pagebreaks: false)
-#set text(font: "Times New Roman")
-#show figure: set block(breakable: false)
-#show table.cell: set align(center)
+#show: gost.with(hide-title: true)
+#set text(font: "Times New Roman", lang: "ru")
 
 #mlta-title-page(
   4,
@@ -35,7 +33,6 @@
 = Обозначения понятий
 
 #block[
-  #set par(first-line-indent: 0pt)
   *Безотносительные понятия (узлы)* \
   $S_1$ — Порфирий. \
   $S_2$ — картина. \
@@ -44,19 +41,15 @@
 ]
 
 #block[
-  #set par(first-line-indent: 0pt)
   *Соотносительные понятия (связи)* \
   $R_1$ — писать ($S_1 → S_2$). \
   $R_2$ — пить ($S_1 → S_3$). \
   $R_3$ — давать ($S_1 → S_4$).
 ]
 
-#pagebreak(weak: true)
-
 = Пропозициональные переменные
 
 #block[
-  #set par(first-line-indent: 0pt)
   «Порфирий действительно пишет картину» ($S_1 R_1 S_2$) $= p$. \
   «Порфирий пьёт алкоголь» ($S_1 R_2 S_3$) $= q$. \
   «Порфирий может дать деньги взаймы» ($S_1 R_3 S_4$) $= r$.
@@ -79,8 +72,6 @@ $ F = A ∧ B = (¬p → (q ∧ ¬r)) ∧ (p → (¬q ∧ r)). $ <eq:formula>
 #figure(
   table(
     columns: (1fr, 1fr, 1fr, 2fr, 2fr, 1fr, 1fr, 1fr),
-    inset: (x: 4pt, y: 3pt),
-    stroke: 0.5pt,
     table.header($p$, $q$, $r$, $q ∧ ¬r$, $¬q ∧ r$, $A$, $B$, $F$),
     ..rows.flatten(),
   ),
@@ -89,4 +80,4 @@ $ F = A ∧ B = (¬p → (q ∧ ¬r)) ∧ (p → (¬q ∧ r)). $ <eq:formula>
 
 = Вывод
 
-При $p = "И"$ должно выполняться $¬q ∧ r$, а при $p = "Л"$ — $q ∧ ¬r$. Поэтому $F$ истинна ровно на двух наборах $(p, q, r)$ — $("И", "Л", "И")$ и $("Л", "И", "Л")$. На остальных шести наборах формула ложна.
+При истинном $p$ должно выполняться $¬q ∧ r$, а при ложном $p$ — $q ∧ ¬r$. Поэтому $F$ истинна ровно на двух наборах $(p, q, r)$ — (И, Л, И) и (Л, И, Л). На остальных шести наборах формула ложна.

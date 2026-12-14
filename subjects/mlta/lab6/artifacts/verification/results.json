@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "proof_lines": 17,
+  "logical_rule_applications": 11,
+  "valuations": 8,
+  "F2_equivalent_to_q_implies_r": true,
+  "F1_entails_F2": true,
+  "conclusions": [
+    "(p ⊃ q)",
+    "(q ⊃ r)",
+    "(p ⊃ r)"
+  ],
+  "proof": [
+    {
+      "number": 1,
+      "sequent": "A ⊢ ((p ∨ q) ⊃ (q ∧ r))",
+      "reason": "Тождество"
+    },
+    {
+      "number": 2,
+      "sequent": "B ⊢ (((p ∧ q) ∧ r) ∨ (q ⊃ r))",
+      "reason": "Тождество"
+    },
+    {
+      "number": 3,
+      "sequent": "q ⊢ q",
+      "reason": "Тождество"
+    },
+    {
+      "number": 4,
+      "sequent": "T ⊢ ((p ∧ q) ∧ r)",
+      "reason": "Тождество"
+    },
+    {
+      "number": 5,
+      "sequent": "T ⊢ r",
+      "reason": "УК, 4"
+    },
+    {
+      "number": 6,
+      "sequent": "C ⊢ (q ⊃ r)",
+      "reason": "Тождество"
+    },
+    {
+      "number": 7,
+      "sequent": "C, q ⊢ r",
+      "reason": "УИ, 6, 3"
+    },
+    {
+      "number": 8,
+      "sequent": "B, q ⊢ r",
+      "reason": "УД, 2, 5, 7; сняты T, C"
+    },
+    {
+      "number": 9,
+      "sequent": "B ⊢ (q ⊃ r)",
+      "reason": "ВИ, 8; снято q"
+    },
+    {
+      "number": 10,
+      "sequent": "p ⊢ p",
+      "reason": "Тождество"
+    },
+    {
+      "number": 11,
+      "sequent": "p ⊢ (p ∨ q)",
+      "reason": "ВД, 10"
+    },
+    {
+      "number": 12,
+      "sequent": "A, p ⊢ (q ∧ r)",
+      "reason": "УИ, 1, 11"
+    },
+    {
+      "number": 13,
+      "sequent": "A, p ⊢ q",
+      "reason": "УК, 12"
+    },
+    {
+      "number": 14,
+      "sequent": "A, B, p ⊢ r",
+      "reason": "УИ, 9, 13"
+    },
+    {
+      "number": 15,
+      "sequent": "A, B ⊢ (p ⊃ r)",
+      "reason": "ВИ, 14; снято p"
+    },
+    {
+      "number": 16,
+      "sequent": "A ⊢ (p ⊃ q)",
+      "reason": "ВИ, 13; снято p"
+    },
+    {
+      "number": 17,
+      "sequent": "A, B ⊢ ((p ⊃ q) ∧ (q ⊃ r))",
+      "reason": "ВК, 16, 9"
+    }
+  ],
+  "truth_table": [
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ]
+}
